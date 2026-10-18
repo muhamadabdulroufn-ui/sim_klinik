@@ -1,0 +1,586 @@
+{
+  "schema": "clarification-questions/v1",
+  "generated_at": "2026-10-18T04:49:39Z",
+  "user_input": "Saya ingin membangun ulang Sistem Informasi KLIK Pratama UNUSA menggunakan Laravel 13 (PHP 8.3+). Tampilan dan fitur harus sama persis dengan prototipe React yang sudah saya buat. Kerjakan bertahap dan jelaskan setiap langkah. Stack: Laravel 13, Blade + Alpine.js tanpa React/Vue (boleh Livewire 3); Tailwind CSS v4 lewat Vite; MySQL; migrations, seeders, Eloquent, Form Request, Policy/Middleware; autentikasi email/password tanpa role manual, role dari akun; storage public. Desain teal, terang/gelap, ID/EN, responsif. Halaman publik landing, kalkulator kesehatan 9 kartu, jam, skrining darurat, chatbot Nusa. Role super_admin/admin/dokter/member, pendaftaran dan akun demo. Dashboard admin dan dokter dengan CRUD, antrean, rekam medis SOAP, jadwal. Struktur database minimal users, services, opening_hours, settings, queues, medical_records, doctor_schedules. Output instalasi, migrations, models, routes, controllers, requests, layouts, components, views, CSS, JS, langkah composer run dev.",
+  "title": "Prototipe React ke Laravel 13",
+  "assessment_snapshot": {
+    "intro": "Workspace yang tersedia saat ini berisi aplikasi Laravel 13.34 dengan kerangka Blade dasar; berkas sumber atau screenshot prototipe React tidak ditemukan pada resources yang diperiksa.",
+    "bullets": [
+      "Stack target dan kebutuhan fitur Laravel/Blade/Alpine/Tailwind 4 dijelaskan terperinci dalam permintaan.",
+      "Spesifikasi warna, responsif, tema, bahasa, kalkulator, autentikasi, peran dan dashboard admin/dokter tersedia; referensi visual aktual untuk mencocokkan prototipe belum tersedia.",
+      "Aplikasi memiliki koneksi MySQL lokal yang dapat dijangkau, tetapi tujuan basis data untuk skema klinik baru dan kebutuhan pemindahan data lama belum dipastikan."
+    ]
+  },
+  "proposed_outcome": "Bangun aplikasi KLIK Pratama UNUSA di lokasi proyek yang ada dengan Laravel 13, Blade, Alpine.js, Tailwind CSS 4, dan MySQL; implementasikan halaman publik, skrining, chatbot, autentikasi berbasis peran, administrasi, antrean dan rekam medis, sambil menjaga spesifikasi visual yang diberikan dan mengonfirmasi referensi prototipe serta strategi data sebelum perubahan skema.",
+  "scope": [
+    "frontend",
+    "backend",
+    "generic"
+  ],
+  "status": "answered",
+  "questions": [
+    {
+      "id": "F1",
+      "kit": "frontend",
+      "field": "target.framework",
+      "title": "Framework antarmuka target",
+      "question": "Konfirmasi teknologi antarmuka yang akan digunakan untuk membangun ulang prototipe.",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Blade + Alpine.js (Laravel 13)",
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "Blade + Alpine.js (Laravel 13)",
+      "answer": {
+        "value": "Blade + Alpine.js (Laravel 13)",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Blade + Alpine.js (Laravel 13)",
+          "label": "Blade + Alpine.js (Laravel 13)"
+        },
+        {
+          "value": "Livewire 3 + Blade (Laravel 13)",
+          "label": "Livewire 3 + Blade (Laravel 13)"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F2",
+      "kit": "frontend",
+      "field": "target.component_library",
+      "title": "Komponen dan styling",
+      "question": "Pilihan komponen dan styling mana yang harus menjadi dasar implementasi antarmuka?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Tailwind CSS v4 dan komponen Blade kustom",
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "Tailwind CSS v4 dan komponen Blade kustom",
+      "answer": {
+        "value": "Tailwind CSS v4 dan komponen Blade kustom",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Tailwind CSS v4 dan komponen Blade kustom",
+          "label": "Tailwind CSS v4 dan komponen Blade kustom"
+        },
+        {
+          "value": "Tailwind CSS v4 dan DaisyUI",
+          "label": "Tailwind CSS v4 dan DaisyUI"
+        },
+        {
+          "value": "Tailwind CSS v4 dan Flowbite",
+          "label": "Tailwind CSS v4 dan Flowbite"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F3",
+      "kit": "frontend",
+      "field": "visual.screenshots",
+      "title": "Referensi prototipe",
+      "question": "Berikan path berkas atau URL screenshot/rekaman prototipe React (idealnya landing page desktop/mobile serta dashboard admin dan dokter), atau lokasi/source prototipe yang dapat diperiksa untuk pencocokan visual.",
+      "importance": "required",
+      "impact": 5,
+      "recommended": null,
+      "default": null,
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": null,
+        "source": "skipped"
+      },
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "F4",
+      "kit": "frontend",
+      "field": "visual.design_system",
+      "title": "Sistem desain",
+      "question": "Konfirmasi sumber acuan visual untuk warna, tipografi, jarak, sudut, dan komponen.",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Gunakan spesifikasi visual pada prompt; cocokkan detail dengan prototipe jika referensinya disediakan",
+      "default": "match existing pixel-by-pixel using extracted CSS custom properties",
+      "prefilled": true,
+      "prefilled_value": "Gunakan spesifikasi visual pada prompt; cocokkan detail dengan prototipe jika referensinya disediakan",
+      "answer": {
+        "value": "Gunakan spesifikasi visual pada prompt; cocokkan detail dengan prototipe jika referensinya disediakan",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Gunakan spesifikasi visual pada prompt; cocokkan detail dengan prototipe jika referensinya disediakan",
+          "label": "Gunakan spesifikasi visual pada prompt; cocokkan detail dengan prototipe jika referensinya disediakan"
+        },
+        {
+          "value": "Utamakan screenshot/prototipe React sebagai sumber kebenaran jika berbeda dari prompt",
+          "label": "Utamakan screenshot/prototipe React sebagai sumber kebenaran jika berbeda dari prompt"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F5",
+      "kit": "frontend",
+      "field": "compliance.accessibility",
+      "title": "Aksesibilitas",
+      "question": "Standar aksesibilitas apa yang perlu dipenuhi antarmuka?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "WCAG 2.1 AA",
+      "default": "WCAG 2.1 AA",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "WCAG 2.1 AA",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "WCAG 2.1 AA",
+          "label": "WCAG 2.1 AA"
+        },
+        {
+          "value": "WCAG 2.2 AA",
+          "label": "WCAG 2.2 AA"
+        },
+        {
+          "value": "Tidak ada target formal",
+          "label": "Tidak ada target formal"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F6",
+      "kit": "frontend",
+      "field": "compatibility.browsers",
+      "title": "Browser target",
+      "question": "Browser dan versi apa yang menjadi target dukungan?",
+      "importance": "recommended",
+      "impact": 2,
+      "recommended": "Browser modern evergreen (Chrome, Firefox, Safari, Edge — 2 versi utama terbaru)",
+      "default": "modern evergreen (Chrome, Firefox, Safari, Edge — latest 2 major versions)",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "modern evergreen (Chrome, Firefox, Safari, Edge — latest 2 major versions)",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Browser modern evergreen (Chrome, Firefox, Safari, Edge — 2 versi utama terbaru)",
+          "label": "Browser modern evergreen (Chrome, Firefox, Safari, Edge — 2 versi utama terbaru)"
+        },
+        {
+          "value": "Chrome dan Edge versi terbaru",
+          "label": "Chrome dan Edge versi terbaru"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F7",
+      "kit": "frontend",
+      "field": "responsive.breakpoints",
+      "title": "Strategi responsif",
+      "question": "Konfirmasi strategi breakpoint dan perilaku layout responsif.",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "Mobile-first; bottom navigation hanya di bawah 640px; samakan breakpoint lain dengan prototipe",
+      "default": "mobile-first using existing breakpoints detected from codebase",
+      "prefilled": true,
+      "prefilled_value": "Mobile-first; bottom navigation hanya di bawah 640px; samakan breakpoint lain dengan prototipe",
+      "answer": {
+        "value": "Mobile-first; bottom navigation hanya di bawah 640px; samakan breakpoint lain dengan prototipe",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Mobile-first; bottom navigation hanya di bawah 640px; samakan breakpoint lain dengan prototipe",
+          "label": "Mobile-first; bottom navigation hanya di bawah 640px; samakan breakpoint lain dengan prototipe"
+        },
+        {
+          "value": "Ikuti breakpoint default Tailwind CSS v4",
+          "label": "Ikuti breakpoint default Tailwind CSS v4"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F8",
+      "kit": "frontend",
+      "field": "i18n.locales",
+      "title": "Bahasa antarmuka",
+      "question": "Konfirmasi bahasa yang harus tersedia di antarmuka.",
+      "importance": "optional",
+      "impact": 2,
+      "recommended": "id (Bahasa Indonesia)",
+      "default": "preserve current locales; keep existing i18n library if present",
+      "prefilled": true,
+      "prefilled_value": "id (Bahasa Indonesia), en (English)",
+      "answer": {
+        "value": [
+          "id (Bahasa Indonesia), en (English)"
+        ],
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "id (Bahasa Indonesia)",
+          "label": "id (Bahasa Indonesia)"
+        },
+        {
+          "value": "en (English)",
+          "label": "en (English)"
+        }
+      ],
+      "allow_other": true,
+      "type": "multi_select"
+    },
+    {
+      "id": "F9",
+      "kit": "frontend",
+      "field": "state_mgmt.preference",
+      "title": "State antarmuka",
+      "question": "Bagaimana state antarmuka lokal seperti kalkulator, modal, tema, dan bahasa sebaiknya dikelola?",
+      "importance": "optional",
+      "impact": 2,
+      "recommended": "Alpine.js; tema di localStorage dan bahasa di session Laravel",
+      "default": "preserve existing pattern if identifiable; otherwise recommend minimal (component state + server-state library)",
+      "prefilled": true,
+      "prefilled_value": "Alpine.js; tema di localStorage dan bahasa di session Laravel",
+      "answer": {
+        "value": "Alpine.js; tema di localStorage dan bahasa di session Laravel",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Alpine.js; tema di localStorage dan bahasa di session Laravel",
+          "label": "Alpine.js; tema di localStorage dan bahasa di session Laravel"
+        },
+        {
+          "value": "Livewire 3 untuk state UI dan server",
+          "label": "Livewire 3 untuk state UI dan server"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "F10",
+      "kit": "frontend",
+      "field": "routing.preference",
+      "title": "Strategi routing",
+      "question": "Konfirmasi bagaimana navigasi dan URL aplikasi akan dikelola.",
+      "importance": "optional",
+      "impact": 2,
+      "recommended": "Laravel named routes dan Blade",
+      "default": "use the de-facto router for the chosen target framework",
+      "prefilled": true,
+      "prefilled_value": "Laravel named routes dan Blade",
+      "answer": {
+        "value": "Laravel named routes dan Blade",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Laravel named routes dan Blade",
+          "label": "Laravel named routes dan Blade"
+        },
+        {
+          "value": "Livewire 3 dengan routing Laravel",
+          "label": "Livewire 3 dengan routing Laravel"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B1",
+      "kit": "backend",
+      "field": "target.framework",
+      "title": "Framework backend target",
+      "question": "Konfirmasi framework dan versi backend yang akan dipakai.",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Laravel 13 (PHP 8.3+)",
+      "default": null,
+      "prefilled": true,
+      "prefilled_value": "Laravel 13 (PHP 8.3+)",
+      "answer": {
+        "value": "Laravel 13 (PHP 8.3+)",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Laravel 13 (PHP 8.3+)",
+          "label": "Laravel 13 (PHP 8.3+)"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B2",
+      "kit": "backend",
+      "field": "api.contract_preservation",
+      "title": "Kontrak API lama",
+      "question": "Apakah endpoint dan payload backend yang sudah ada perlu tetap kompatibel?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Tidak ada kontrak lama yang perlu dipertahankan; boleh merancang ulang",
+      "default": "must preserve",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "must preserve",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Tidak ada kontrak lama yang perlu dipertahankan; boleh merancang ulang",
+          "label": "Tidak ada kontrak lama yang perlu dipertahankan; boleh merancang ulang"
+        },
+        {
+          "value": "Harus mempertahankan kontrak API lama",
+          "label": "Harus mempertahankan kontrak API lama"
+        },
+        {
+          "value": "Boleh berubah dengan versioning",
+          "label": "Boleh berubah dengan versioning"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B3",
+      "kit": "backend",
+      "field": "data.migration_strategy",
+      "title": "Tujuan basis data dan data lama",
+      "question": "Bagaimana skema klinik baru sebaiknya ditempatkan dan bagaimana data yang sudah ada ditangani? Migrasi skema tidak akan dijalankan sebelum targetnya dikonfirmasi.",
+      "importance": "required",
+      "impact": 5,
+      "recommended": "Database MySQL baru yang terpisah; tanpa impor data lama",
+      "default": "TBD / assess in research phase",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "TBD / assess in research phase",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Database MySQL baru yang terpisah; tanpa impor data lama",
+          "label": "Database MySQL baru yang terpisah; tanpa impor data lama"
+        },
+        {
+          "value": "Tambahkan skema klinik ke database saat ini; pertahankan semua tabel/data yang sudah ada",
+          "label": "Tambahkan skema klinik ke database saat ini; pertahankan semua tabel/data yang sudah ada"
+        },
+        {
+          "value": "Perlu rencana impor/migrasi data lama ke skema baru",
+          "label": "Perlu rencana impor/migrasi data lama ke skema baru"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B4",
+      "kit": "backend",
+      "field": "auth.framework",
+      "title": "Implementasi autentikasi",
+      "question": "Pilihan implementasi autentikasi session untuk login email dan password?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": "Laravel Breeze (Blade)",
+      "default": "preserve existing auth mechanism; detect from codebase",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "preserve existing auth mechanism; detect from codebase",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Laravel Breeze (Blade)",
+          "label": "Laravel Breeze (Blade)"
+        },
+        {
+          "value": "Autentikasi session manual sesuai kebutuhan aplikasi",
+          "label": "Autentikasi session manual sesuai kebutuhan aplikasi"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "B5",
+      "kit": "backend",
+      "field": "nfr.sla",
+      "title": "Target performa dan ketersediaan",
+      "question": "Apakah ada target SLA, latency, throughput, atau ketersediaan yang perlu dijadikan kriteria?",
+      "importance": "recommended",
+      "impact": 2,
+      "recommended": null,
+      "default": "match current production baseline; no regression",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "match current production baseline; no regression",
+        "source": "default"
+      },
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "G1",
+      "kit": "generic",
+      "field": "success.definition",
+      "title": "Definisi selesai",
+      "question": "Apa kriteria penerimaan utama untuk menyatakan pembangunan ulang ini selesai?",
+      "importance": "required",
+      "impact": 5,
+      "recommended": null,
+      "default": "feature parity with the current system; all existing user-facing behaviors preserved",
+      "prefilled": true,
+      "prefilled_value": "Seluruh fitur dalam spesifikasi berjalan; tampilan dan alur sesuai prototipe React; validasi/test lulus.",
+      "answer": {
+        "value": "Seluruh fitur dalam spesifikasi berjalan; tampilan dan alur sesuai prototipe React; validasi/test lulus.",
+        "source": "user"
+      },
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "G2",
+      "kit": "generic",
+      "field": "out_of_scope",
+      "title": "Batasan cakupan",
+      "question": "Adakah bagian yang secara tegas tidak boleh diubah atau dikerjakan?",
+      "importance": "recommended",
+      "impact": 3,
+      "recommended": null,
+      "default": "no explicit exclusions; agent will infer from project structure",
+      "prefilled": true,
+      "prefilled_value": "Tidak menggunakan React atau Vue; cakupan fitur mengikuti permintaan.",
+      "answer": {
+        "value": "Tidak menggunakan React atau Vue; cakupan fitur mengikuti permintaan.",
+        "source": "user"
+      },
+      "depends_on": null,
+      "type": "text"
+    },
+    {
+      "id": "G3",
+      "kit": "generic",
+      "field": "existing_tests.posture",
+      "title": "Kebijakan test yang ada",
+      "question": "Bagaimana kebijakan terhadap test yang sudah ada saat implementasi selesai?",
+      "importance": "recommended",
+      "impact": 2,
+      "recommended": "Semua test yang ada harus tetap lulus",
+      "default": "must pass",
+      "prefilled": false,
+      "prefilled_value": null,
+      "answer": {
+        "value": "must pass",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "Semua test yang ada harus tetap lulus",
+          "label": "Semua test yang ada harus tetap lulus"
+        },
+        {
+          "value": "Test lama boleh ditulis ulang dengan cakupan setara",
+          "label": "Test lama boleh ditulis ulang dengan cakupan setara"
+        },
+        {
+          "value": "Abaikan test lama dan buat cakupan baru",
+          "label": "Abaikan test lama dan buat cakupan baru"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G4",
+      "kit": "generic",
+      "field": "target.output_location",
+      "title": "Lokasi hasil pembangunan ulang",
+      "question": "Di mana hasil pembangunan ulang harus diletakkan?",
+      "importance": "required",
+      "impact": 4,
+      "recommended": "in-place",
+      "default": "new sibling directory: sim_klinik-new",
+      "prefilled": true,
+      "prefilled_value": "in-place",
+      "answer": {
+        "value": "in-place",
+        "source": "user"
+      },
+      "depends_on": null,
+      "options": [
+        {
+          "value": "in-place",
+          "label": "Di repository/proyek ini (in-place)"
+        },
+        {
+          "value": "sim_klinik-new",
+          "label": "Di folder saudara baru sim_klinik-new"
+        }
+      ],
+      "allow_other": true,
+      "type": "single_select"
+    },
+    {
+      "id": "G5",
+      "kit": "generic",
+      "field": "constraints.additional",
+      "title": "Batasan tambahan",
+      "question": "Persyaratan, pengecualian, dependensi, atau aturan operasional tambahan apa yang perlu diketahui?",
+      "importance": "optional",
+      "impact": 1,
+      "recommended": null,
+      "default": "None beyond the decisions listed in this specification.",
+      "prefilled": true,
+      "prefilled_value": "None beyond the decisions listed in this specification.",
+      "answer": {
+        "value": "None beyond the decisions listed in this specification.",
+        "source": "user"
+      },
+      "depends_on": null,
+      "type": "text"
+    }
+  ]
+}
