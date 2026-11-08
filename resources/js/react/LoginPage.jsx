@@ -7,16 +7,13 @@ import {
     ArrowLeft, 
     Eye, 
     EyeOff, 
-    Sparkles, 
     CheckCircle2, 
-    Award, 
-    HeartPulse, 
-    GraduationCap, 
+    Building2,
     Stethoscope, 
     LogIn, 
     UserPlus,
-    Building2,
-    AlertCircle
+    AlertCircle,
+    MapPin
 } from 'lucide-react';
 
 export default function LoginPage({ onBackToHome, onLoginSuccess, initialTab = 'login' }) {
@@ -44,7 +41,7 @@ export default function LoginPage({ onBackToHome, onLoginSuccess, initialTab = '
     const [regSuccess, setRegSuccess] = useState(false);
     const [regError, setRegError] = useState('');
 
-    // Quick Role Demo Selector (Untuk mempermudah pengujian & evaluasi instan)
+    // Quick Role Demo Selector (Dibuat minimalis & rapi, tidak mencolok)
     const handleQuickRole = (role) => {
         setSelectedRoleDemo(role);
         setLoginError('');
@@ -75,7 +72,6 @@ export default function LoginPage({ onBackToHome, onLoginSuccess, initialTab = '
         setLoginLoading(true);
         setTimeout(() => {
             setLoginLoading(false);
-            // Menentukan role simulasi
             let detectedRole = selectedRoleDemo || 'pasien';
             if (loginIdentifier.includes('dokter') || loginIdentifier.includes('david')) {
                 detectedRole = 'dokter';
@@ -100,7 +96,7 @@ export default function LoginPage({ onBackToHome, onLoginSuccess, initialTab = '
             } else {
                 alert(`Login berhasil sebagai: ${detectedRole.toUpperCase()}`);
             }
-        }, 800);
+        }, 600);
     };
 
     const handleRegisterSubmit = (e) => {
@@ -126,131 +122,154 @@ export default function LoginPage({ onBackToHome, onLoginSuccess, initialTab = '
                 setActiveTab('login');
                 setLoginIdentifier(regPhone);
                 setLoginPassword(regPassword);
-            }, 1500);
-        }, 900);
+            }, 1200);
+        }, 800);
     };
 
     return (
-        <div className="min-h-screen w-full bg-[#F4F7F5] flex items-center justify-center p-3 sm:p-6 lg:p-8 font-sans antialiased text-[#0E1A14]">
+        <div className="relative min-h-screen w-full flex items-center justify-center p-4 sm:p-8 lg:p-12 font-sans antialiased text-white selection:bg-[#F2B705] selection:text-black overflow-x-hidden">
             
-            {/* Split-Screen Card Container */}
-            <div className="w-full max-w-6xl min-h-[720px] rounded-[2.5rem] sm:rounded-[3.5rem] bg-white shadow-[0_25px_70px_rgba(10,77,46,0.12)] border border-slate-200/80 overflow-hidden grid lg:grid-cols-12">
+            {/* ========================================================
+                1. LATAR BELAKANG FULLSCREEN FOTO KLINIK HD DENGAN OVERLAY SINEMATIK
+                ======================================================== */}
+            <div 
+                className="fixed inset-0 bg-cover bg-center bg-no-repeat -z-20 transition-all duration-700 scale-105"
+                style={{ backgroundImage: "url('/images.jpeg')" }}
+                aria-hidden="true"
+            />
+            {/* Overlay Gradasi Hijau Medis Transparan HD yang membuat foto tetap terlihat jelas dan kontras tinggi */}
+            <div 
+                className="fixed inset-0 -z-10 bg-gradient-to-br from-[#02180E]/85 via-[#06301D]/80 to-[#02180E]/90 backdrop-blur-[2px]" 
+                aria-hidden="true" 
+            />
+
+            {/* Ambient Glow Halus di Sudut Layar */}
+            <div className="pointer-events-none fixed inset-0 -z-5 overflow-hidden">
+                <div className="absolute top-1/4 -left-20 size-96 rounded-full bg-[#7CD66B]/15 blur-[120px]" />
+                <div className="absolute bottom-1/4 -right-20 size-96 rounded-full bg-[#0F7B45]/20 blur-[130px]" />
+            </div>
+
+            {/* ========================================================
+                SPLIT-SCREEN CARD CONTAINER
+                Sisi Kiri: Foto Klinik dengan Overlay
+                Sisi Kanan: Kaca Transparan (Frosted Glass)
+                ======================================================== */}
+            <div className="w-full max-w-5xl rounded-[2rem] sm:rounded-[2.5rem] border border-white/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)] overflow-hidden grid lg:grid-cols-12 backdrop-blur-2xl my-6">
                 
                 {/* ========================================================
-                    SISI KIRI: BRANDING MEDIS INSTITUSI (5 Kolom Desktop)
+                    SISI KIRI: KOTAK FOTO KLINIK DENGAN BRANDING RESMI (5 Kolom)
                     ======================================================== */}
-                <div className="relative lg:col-span-5 bg-gradient-to-br from-[#06301D] via-[#0A4D2E] to-[#0F7B45] text-white p-8 sm:p-12 flex flex-col justify-between overflow-hidden">
-                    {/* Ambient Glow Orbs */}
-                    <div className="pointer-events-none absolute -top-20 -left-20 size-72 rounded-full bg-[#7CD66B]/20 blur-3xl animate-pulse-glow" aria-hidden="true" />
-                    <div className="pointer-events-none absolute -bottom-20 -right-20 size-80 rounded-full bg-[#F2B705]/15 blur-3xl" aria-hidden="true" />
+                <div 
+                    className="relative lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between overflow-hidden bg-cover bg-center text-white"
+                    style={{ backgroundImage: "url('/images.jpeg')" }}
+                >
+                    {/* Lapisan Gradient Hijau Medis pada Kotak Foto Klinik agar tulisan terbaca sempurna */}
+                    <div 
+                        className="absolute inset-0 bg-gradient-to-b from-[#0A4D2E]/90 via-[#06301D]/85 to-[#02180E]/95 backdrop-blur-[1px]" 
+                        aria-hidden="true"
+                    />
 
-                    {/* Logo & Tombol Kembali */}
-                    <div className="relative z-10 flex items-center justify-between gap-4">
+                    {/* Tombol Kembali ke Beranda */}
+                    <div className="relative z-10">
                         <button
                             type="button"
                             onClick={onBackToHome}
-                            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold bg-white/15 hover:bg-white/25 text-white backdrop-blur-md border border-white/20 transition-all duration-200 hover:-translate-x-0.5"
+                            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold bg-white/15 hover:bg-white/25 text-white backdrop-blur-md border border-white/25 transition-all duration-200 hover:-translate-x-0.5 cursor-pointer"
                         >
                             <ArrowLeft className="size-3.5" />
                             <span>Kembali ke Beranda</span>
                         </button>
                     </div>
 
-                    {/* Konten Branding Tengah */}
-                    <div className="relative z-10 my-8">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[#F2B705] text-[11px] font-black uppercase tracking-wider mb-4 shadow-xs">
-                            <Sparkles className="size-3.5 fill-current" />
-                            Portal Layanan Medis Terpadu
-                        </div>
-
-                        <div className="flex items-center gap-3 mb-4">
-                            <div className="size-11 rounded-2xl bg-gradient-to-br from-[#1FA45B] to-[#7CD66B] text-white font-black text-xl flex items-center justify-center shadow-md">
+                    {/* Konten Utama Branding Institusi (Sederhana, Bersih, Tidak AI-Slop) */}
+                    <div className="relative z-10 my-8 sm:my-10 space-y-6">
+                        
+                        {/* Identitas Logo */}
+                        <div className="flex items-center gap-3.5">
+                            <div className="size-12 rounded-2xl bg-gradient-to-br from-[#1FA45B] to-[#7CD66B] text-white font-black text-2xl flex items-center justify-center shadow-lg shadow-[#06301D]/50 border border-white/20">
                                 +
                             </div>
                             <div>
                                 <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white leading-tight">
                                     Klinik Pratama UNUSA
                                 </h1>
-                                <span className="text-xs font-semibold text-emerald-200/90 block">
+                                <p className="text-xs font-semibold text-emerald-200">
                                     Universitas Nahdlatul Ulama Surabaya
-                                </span>
+                                </p>
                             </div>
                         </div>
 
-                        {/* Motto Banner */}
-                        <div className="p-5 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 mb-6 shadow-inner">
-                            <span className="text-[10px] uppercase font-black tracking-widest text-[#F2B705] block mb-1.5">
-                                Motto Pelayanan
-                            </span>
-                            <p className="text-sm font-bold text-white leading-relaxed italic">
+                        {/* Motto Pelayanan */}
+                        <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+                            <p className="text-xs font-medium text-emerald-100 italic leading-relaxed">
                                 “Profesional, Cepat, Tanggap & Menjunjung Tinggi Integritas”
                             </p>
                         </div>
 
-                        {/* Lencana Legalitas & Faskes */}
-                        <div className="space-y-2.5">
-                            <div className="flex items-center gap-2.5 text-xs text-emerald-100/90 font-medium">
+                        {/* Info Faskes Resmi */}
+                        <div className="space-y-3 text-xs text-emerald-100/90 font-medium">
+                            <div className="flex items-center gap-2.5">
                                 <ShieldCheck className="size-4 text-[#7CD66B] shrink-0" />
-                                <span>Kode Faskes BPJS Nasional: <b className="text-white font-mono">0217B166</b></span>
+                                <span>Faskes BPJS FKTP: <b className="text-white font-mono">0217B166</b></span>
                             </div>
-                            <div className="flex items-center gap-2.5 text-xs text-emerald-100/90 font-medium">
-                                <Building2 className="size-4 text-[#7CD66B] shrink-0" />
-                                <span>Area Kampus A UNUSA, Jl. SMEA No. 60, Surabaya</span>
+                            <div className="flex items-center gap-2.5">
+                                <MapPin className="size-4 text-[#7CD66B] shrink-0" />
+                                <span>Jl. SMEA No. 60, Wonokromo, Surabaya</span>
                             </div>
-                            <div className="flex items-center gap-2.5 text-xs text-emerald-100/90 font-medium">
+                            <div className="flex items-center gap-2.5">
                                 <Stethoscope className="size-4 text-[#7CD66B] shrink-0" />
-                                <span>Penanggung Jawab: <b className="text-white">dr. David Sajid Muhammad</b></span>
+                                <span>dr. David Sajid Muhammad (PJ Klinis)</span>
                             </div>
                         </div>
                     </div>
 
-                    {/* Hotline Footer Sisi Kiri */}
+                    {/* Footer Info Sisi Kiri */}
                     <div className="relative z-10 pt-4 border-t border-white/15 flex items-center justify-between text-[11px] text-emerald-200/80">
-                        <span>Direct WA: 0821-4119-0600</span>
-                        <span>Faskes Tingkat Pertama (FKTP)</span>
+                        <span>WA: +62 821-4119-0600</span>
+                        <span>Faskes Tingkat Pertama</span>
                     </div>
                 </div>
 
 
                 {/* ========================================================
-                    SISI KANAN: FORM LOGIN & REGISTRASI (7 Kolom Desktop)
+                    SISI KANAN: KOTAK FORM TRANSPARAN / FROSTED GLASS (7 Kolom)
                     ======================================================== */}
-                <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-between bg-white overflow-y-auto max-h-[850px]">
+                <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-between bg-white/10 backdrop-blur-2xl border-t lg:border-t-0 lg:border-l border-white/20 text-white">
                     
                     <div>
-                        {/* Tab Switcher: Masuk vs Daftar */}
-                        <div className="flex items-center justify-between gap-4 mb-8">
-                            <div className="inline-flex p-1.5 rounded-2xl bg-slate-100/80 border border-slate-200/80 shadow-xs">
+                        {/* Tab Switcher: Sederhana & Elegan */}
+                        <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8">
+                            <div className="inline-flex p-1 rounded-xl bg-black/25 border border-white/15">
                                 <button
                                     type="button"
                                     onClick={() => { setActiveTab('login'); setLoginError(''); }}
-                                    className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-black transition-all duration-200 cursor-pointer ${
+                                    className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold transition-all duration-200 cursor-pointer ${
                                         activeTab === 'login' 
-                                            ? 'bg-[#0A4D2E] text-white shadow-sm' 
-                                            : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                                            ? 'bg-white/25 text-white shadow-sm border border-white/20' 
+                                            : 'text-white/70 hover:text-white'
                                     }`}
                                 >
                                     <LogIn className="size-3.5" />
-                                    <span>Masuk ke Akun</span>
+                                    <span>Masuk SIM</span>
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => { setActiveTab('register'); setRegError(''); }}
-                                    className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-black transition-all duration-200 cursor-pointer ${
+                                    className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold transition-all duration-200 cursor-pointer ${
                                         activeTab === 'register' 
-                                            ? 'bg-[#0A4D2E] text-white shadow-sm' 
-                                            : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                                            ? 'bg-white/25 text-white shadow-sm border border-white/20' 
+                                            : 'text-white/70 hover:text-white'
                                     }`}
                                 >
                                     <UserPlus className="size-3.5" />
-                                    <span>Pendaftaran Pasien Baru</span>
+                                    <span>Daftar Pasien</span>
                                 </button>
                             </div>
 
                             <button
                                 type="button"
                                 onClick={onBackToHome}
-                                className="hidden sm:inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-[#0A4D2E] transition-colors"
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-200 hover:text-white transition-colors cursor-pointer"
                             >
                                 <ArrowLeft className="size-3.5" />
                                 <span>Beranda</span>
@@ -263,91 +282,60 @@ export default function LoginPage({ onBackToHome, onLoginSuccess, initialTab = '
                         {activeTab === 'login' && (
                             <div>
                                 <div className="mb-6">
-                                    <h2 className="text-2xl sm:text-3xl font-black text-[#0E1A14] tracking-tight">
-                                        Selamat Datang Kembali
+                                    <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                                        Masuk ke SIM
                                     </h2>
-                                    <p className="mt-1 text-xs sm:text-sm text-slate-500">
-                                        Masuk untuk melanjutkan antrean, skrining triase mandiri, atau pengelolaan klinik.
+                                    <p className="mt-1 text-xs sm:text-sm text-emerald-100/80">
+                                        Silakan masukkan identitas akun terdaftar Anda.
                                     </p>
-                                </div>
-
-                                {/* QUICK ROLE DEMO SELECTOR (Mempermudah Pengujian Evaluasi) */}
-                                <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/70 mb-6">
-                                    <div className="flex items-center justify-between gap-2 mb-2">
-                                        <span className="text-[11px] font-black uppercase tracking-wider text-[#0F7B45] flex items-center gap-1.5">
-                                            <Sparkles className="size-3" />
-                                            Simulasi Cepat Peran (Demo Mode)
-                                        </span>
-                                        <span className="text-[10px] text-emerald-700/80 font-medium">Klik untuk auto-fill akun</span>
-                                    </div>
-                                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                                        {[
-                                            { role: 'pasien', label: 'Pasien', icon: User },
-                                            { role: 'dokter', label: 'Dokter', icon: Stethoscope },
-                                            { role: 'admin', label: 'Admin', icon: Building2 },
-                                            { role: 'super_admin', label: 'Super Admin', icon: Award },
-                                        ].map((item) => (
-                                            <button
-                                                key={item.role}
-                                                type="button"
-                                                onClick={() => handleQuickRole(item.role)}
-                                                className={`flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
-                                                    selectedRoleDemo === item.role
-                                                        ? 'bg-[#0A4D2E] text-white border-[#0A4D2E] shadow-sm'
-                                                        : 'bg-white text-slate-700 border-emerald-200/80 hover:bg-emerald-100/50'
-                                                }`}
-                                            >
-                                                <item.icon className="size-3" />
-                                                <span>{item.label}</span>
-                                            </button>
-                                        ))}
-                                    </div>
                                 </div>
 
                                 {/* Pesan Error Login */}
                                 {loginError && (
-                                    <div className="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-center gap-2">
-                                        <AlertCircle className="size-4 shrink-0 text-rose-500" />
+                                    <div className="mb-5 p-3 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-100 text-xs font-semibold flex items-center gap-2">
+                                        <AlertCircle className="size-4 shrink-0 text-rose-300" />
                                         <span>{loginError}</span>
                                     </div>
                                 )}
 
                                 <form onSubmit={handleLoginSubmit} className="space-y-4">
+                                    {/* Input Identifier */}
                                     <div>
-                                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                                            Username, NIK, atau Nomor WhatsApp <span className="text-rose-500">*</span>
+                                        <label className="block text-xs font-semibold text-emerald-100 mb-1.5 tracking-wide">
+                                            Email, NIK, atau Nomor WhatsApp <span className="text-[#F2B705]">*</span>
                                         </label>
                                         <div className="relative">
-                                            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-white/50">
                                                 <User className="size-4" />
                                             </div>
                                             <input
                                                 type="text"
                                                 value={loginIdentifier}
                                                 onChange={(e) => setLoginIdentifier(e.target.value)}
-                                                placeholder="Contoh: 082141190600 atau NIK KTP"
-                                                className="w-full rounded-xl pl-10 pr-4 py-3 text-sm bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F7B45] focus:border-[#0F7B45] transition-all"
+                                                placeholder="Contoh: 082141190600 atau email"
+                                                className="w-full rounded-xl pl-10 pr-4 py-3 text-sm bg-white/10 border border-white/20 text-white placeholder:text-white/40 focus:bg-white/20 focus:outline-none focus:ring-2 focus:ring-[#7CD66B]/50 focus:border-[#7CD66B] transition-all"
                                                 required
                                             />
                                         </div>
                                     </div>
 
+                                    {/* Input Kata Sandi */}
                                     <div>
                                         <div className="flex items-center justify-between mb-1.5">
-                                            <label className="block text-xs font-bold text-slate-700">
-                                                Kata Sandi <span className="text-rose-500">*</span>
+                                            <label className="block text-xs font-semibold text-emerald-100 tracking-wide">
+                                                Kata Sandi <span className="text-[#F2B705]">*</span>
                                             </label>
                                             <a 
-                                                href="https://wa.me/6282141190600?text=Halo%20Admin%20Klinik%20UNUSA,%20saya%20lupa%20kata%20sandi%20akun"
+                                                href="https://wa.me/6282141190600?text=Halo%20Admin%20Klinik%20UNUSA,%20saya%20butuh%20bantuan%20kata%20sandi"
                                                 target="_blank"
                                                 rel="noreferrer"
-                                                className="text-xs font-bold text-[#0F7B45] hover:underline"
+                                                className="text-xs font-semibold text-[#F2B705] hover:underline"
                                             >
-                                                Lupa Kata Sandi?
+                                                Lupa Sandi?
                                             </a>
                                         </div>
                                         <div className="relative">
-                                            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-white/50">
                                                 <Lock className="size-4" />
                                             </div>
                                             <input
@@ -355,36 +343,37 @@ export default function LoginPage({ onBackToHome, onLoginSuccess, initialTab = '
                                                 value={loginPassword}
                                                 onChange={(e) => setLoginPassword(e.target.value)}
                                                 placeholder="Masukkan kata sandi akun"
-                                                className="w-full rounded-xl pl-10 pr-11 py-3 text-sm bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F7B45] focus:border-[#0F7B45] transition-all"
+                                                className="w-full rounded-xl pl-10 pr-11 py-3 text-sm bg-white/10 border border-white/20 text-white placeholder:text-white/40 focus:bg-white/20 focus:outline-none focus:ring-2 focus:ring-[#7CD66B]/50 focus:border-[#7CD66B] transition-all"
                                                 required
                                             />
                                             <button
                                                 type="button"
                                                 onClick={() => setShowPassword(!showPassword)}
-                                                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
+                                                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-white/60 hover:text-white cursor-pointer"
                                             >
                                                 {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                                             </button>
                                         </div>
                                     </div>
 
+                                    {/* Ingat Sesi */}
                                     <div className="flex items-center justify-between pt-1">
                                         <label className="flex items-center gap-2 cursor-pointer select-none">
                                             <input
                                                 type="checkbox"
                                                 checked={rememberMe}
                                                 onChange={(e) => setRememberMe(e.target.checked)}
-                                                className="size-4 rounded border-slate-300 text-[#0A4D2E] focus:ring-[#0F7B45]"
+                                                className="size-4 rounded border-white/30 bg-white/10 text-[#0F7B45] focus:ring-[#7CD66B]"
                                             />
-                                            <span className="text-xs font-semibold text-slate-600">Ingat sesi saya</span>
+                                            <span className="text-xs text-emerald-100/90 font-medium">Ingat saya di perangkat ini</span>
                                         </label>
                                     </div>
 
-                                    {/* Tombol Masuk Sesuai Aturan: Kata Kerja + Kata Benda */}
+                                    {/* Tombol Masuk */}
                                     <button
                                         type="submit"
                                         disabled={loginLoading}
-                                        className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-black text-white shadow-lg shadow-[#0A4D2E]/25 transition-all duration-300 hover:scale-[1.01] active:scale-[0.98] cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                                        className="w-full mt-3 inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-black text-white shadow-xl shadow-[#0F7B45]/30 transition-all duration-300 hover:scale-[1.01] active:scale-[0.98] cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                                         style={{ background: 'linear-gradient(135deg, #0A5C36 0%, #1FA45B 60%, #7CD66B 100%)' }}
                                     >
                                         {loginLoading ? (
@@ -400,6 +389,34 @@ export default function LoginPage({ onBackToHome, onLoginSuccess, initialTab = '
                                         )}
                                     </button>
                                 </form>
+
+                                {/* Akses Cepat Uji Coba (Rapi & Minimalis di Bawah Form) */}
+                                <div className="mt-6 pt-5 border-t border-white/15">
+                                    <div className="text-[11px] text-emerald-200/80 mb-2 font-medium">
+                                        Pintasan Uji Coba Akun:
+                                    </div>
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                        {[
+                                            { role: 'pasien', label: 'Pasien' },
+                                            { role: 'dokter', label: 'Dokter' },
+                                            { role: 'admin', label: 'Admin' },
+                                            { role: 'super_admin', label: 'Super Admin' },
+                                        ].map((item) => (
+                                            <button
+                                                key={item.role}
+                                                type="button"
+                                                onClick={() => handleQuickRole(item.role)}
+                                                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                                                    selectedRoleDemo === item.role
+                                                        ? 'bg-white text-[#0A4D2E] shadow-sm font-bold'
+                                                        : 'bg-white/10 hover:bg-white/20 text-white/90 border border-white/15'
+                                                }`}
+                                            >
+                                                {item.label}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
                             </div>
                         )}
 
@@ -410,178 +427,176 @@ export default function LoginPage({ onBackToHome, onLoginSuccess, initialTab = '
                         {activeTab === 'register' && (
                             <div>
                                 <div className="mb-6">
-                                    <h2 className="text-2xl sm:text-3xl font-black text-[#0E1A14] tracking-tight">
-                                        Pendaftaran Pasien Baru
+                                    <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                                        Pendaftaran Pasien
                                     </h2>
-                                    <p className="mt-1 text-xs sm:text-sm text-slate-500">
-                                        Daftarkan identitas Anda sekali untuk kemudahan riwayat medis dan konsultasi WhatsApp.
+                                    <p className="mt-1 text-xs sm:text-sm text-emerald-100/80">
+                                        Daftarkan identitas Anda untuk rekam medis terpadu Klinik UNUSA.
                                     </p>
                                 </div>
 
                                 {regSuccess && (
-                                    <div className="mb-5 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-[#0F7B45] text-xs font-bold flex items-center gap-2.5">
-                                        <CheckCircle2 className="size-5 shrink-0 text-[#0F7B45]" />
+                                    <div className="mb-5 p-3.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 text-xs font-semibold flex items-center gap-2.5">
+                                        <CheckCircle2 className="size-4 shrink-0 text-[#7CD66B]" />
                                         <span>Pendaftaran berhasil! Mengalihkan ke form masuk...</span>
                                     </div>
                                 )}
 
                                 {regError && (
-                                    <div className="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-center gap-2">
-                                        <AlertCircle className="size-4 shrink-0 text-rose-500" />
+                                    <div className="mb-5 p-3 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-100 text-xs font-semibold flex items-center gap-2">
+                                        <AlertCircle className="size-4 shrink-0 text-rose-300" />
                                         <span>{regError}</span>
                                     </div>
                                 )}
 
                                 <form onSubmit={handleRegisterSubmit} className="space-y-4">
                                     
-                                    {/* Pilihan Kategori Pasien */}
+                                    {/* Pilihan Kategori Pasien (Minimalis 3 Pilihan) */}
                                     <div>
-                                        <label className="block text-xs font-bold text-slate-700 mb-2">
-                                            Status Kepesertaan / Kategori Pasien <span className="text-rose-500">*</span>
+                                        <label className="block text-xs font-semibold text-emerald-100 mb-1.5 tracking-wide">
+                                            Kategori Pasien <span className="text-[#F2B705]">*</span>
                                         </label>
-                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                        <div className="grid grid-cols-3 gap-2">
                                             {[
-                                                { id: 'civitas', label: 'Civitas UNUSA', icon: GraduationCap, hint: 'Mahasiswa / Dosen' },
-                                                { id: 'bpjs', label: 'BPJS Kesehatan', icon: ShieldCheck, hint: 'FKTP 0217B166' },
-                                                { id: 'umum', label: 'Pasien Umum', icon: User, hint: 'Mandiri / Walk-in' },
+                                                { id: 'civitas', label: 'Civitas UNUSA' },
+                                                { id: 'bpjs', label: 'Peserta BPJS' },
+                                                { id: 'umum', label: 'Pasien Umum' },
                                             ].map((cat) => (
                                                 <button
                                                     key={cat.id}
                                                     type="button"
                                                     onClick={() => setRegCategory(cat.id)}
-                                                    className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                                                    className={`py-2 px-2 rounded-xl text-center text-xs font-bold transition-all cursor-pointer ${
                                                         regCategory === cat.id
-                                                            ? 'border-[#0F7B45] bg-emerald-50/70 text-[#0E1A14] ring-2 ring-[#0F7B45]/20 shadow-xs'
-                                                            : 'border-slate-200 bg-slate-50/50 hover:bg-slate-50 text-slate-600'
+                                                            ? 'bg-white text-[#0A4D2E] shadow-sm'
+                                                            : 'bg-white/10 text-white/80 border border-white/15 hover:bg-white/15'
                                                     }`}
                                                 >
-                                                    <cat.icon className={`size-4 mb-1.5 ${regCategory === cat.id ? 'text-[#0F7B45]' : 'text-slate-400'}`} />
-                                                    <div className="text-xs font-extrabold">{cat.label}</div>
-                                                    <div className="text-[10px] text-slate-500">{cat.hint}</div>
+                                                    {cat.label}
                                                 </button>
                                             ))}
                                         </div>
                                     </div>
 
-                                    <div className="grid sm:grid-cols-2 gap-4">
+                                    {/* Nama & NIK */}
+                                    <div className="grid sm:grid-cols-2 gap-3.5">
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                                                Nama Lengkap (Sesuai KTP) <span className="text-rose-500">*</span>
+                                            <label className="block text-xs font-semibold text-emerald-100 mb-1.5 tracking-wide">
+                                                Nama Lengkap <span className="text-[#F2B705]">*</span>
                                             </label>
                                             <input
                                                 type="text"
                                                 value={regName}
                                                 onChange={(e) => setRegName(e.target.value)}
-                                                placeholder="Contoh: Muhammad Farhan"
-                                                className="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F7B45] focus:border-[#0F7B45]"
+                                                placeholder="Sesuai KTP"
+                                                className="w-full rounded-xl px-3.5 py-2.5 text-sm bg-white/10 border border-white/20 text-white placeholder:text-white/40 focus:bg-white/20 focus:outline-none focus:ring-2 focus:ring-[#7CD66B]/50 focus:border-[#7CD66B]"
                                                 required
                                             />
                                         </div>
 
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                                                Nomor Induk Kependudukan (NIK) <span className="text-rose-500">*</span>
+                                            <label className="block text-xs font-semibold text-emerald-100 mb-1.5 tracking-wide">
+                                                NIK KTP (16 Digit) <span className="text-[#F2B705]">*</span>
                                             </label>
                                             <input
                                                 type="text"
                                                 maxLength={16}
                                                 value={regNik}
                                                 onChange={(e) => setRegNik(e.target.value)}
-                                                placeholder="16 digit nomor KTP"
-                                                className="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F7B45] focus:border-[#0F7B45]"
+                                                placeholder="16 digit angka"
+                                                className="w-full rounded-xl px-3.5 py-2.5 text-sm bg-white/10 border border-white/20 text-white placeholder:text-white/40 focus:bg-white/20 focus:outline-none focus:ring-2 focus:ring-[#7CD66B]/50 focus:border-[#7CD66B]"
                                                 required
                                             />
                                         </div>
                                     </div>
 
+                                    {/* Nomor WhatsApp */}
                                     <div>
-                                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                                            Nomor WhatsApp Aktif <span className="text-rose-500">*</span>
+                                        <label className="block text-xs font-semibold text-emerald-100 mb-1.5 tracking-wide">
+                                            Nomor WhatsApp <span className="text-[#F2B705]">*</span>
                                         </label>
                                         <div className="relative">
-                                            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-white/50">
                                                 <Phone className="size-4" />
                                             </div>
                                             <input
                                                 type="tel"
                                                 value={regPhone}
                                                 onChange={(e) => setRegPhone(e.target.value)}
-                                                placeholder="0821-xxxx-xxxx (Untuk konfirmasi konsultasi)"
-                                                className="w-full rounded-xl pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F7B45] focus:border-[#0F7B45]"
+                                                placeholder="0821-xxxx-xxxx"
+                                                className="w-full rounded-xl pl-10 pr-4 py-2.5 text-sm bg-white/10 border border-white/20 text-white placeholder:text-white/40 focus:bg-white/20 focus:outline-none focus:ring-2 focus:ring-[#7CD66B]/50 focus:border-[#7CD66B]"
                                                 required
                                             />
                                         </div>
-                                        <p className="mt-1 text-[11px] text-slate-500">
-                                            Nomor ini otomatis diintegrasikan dengan sistem Direct WhatsApp dokter.
-                                        </p>
                                     </div>
 
-                                    {/* Input Kondisional Berdasarkan Kategori */}
+                                    {/* Input Kondisional Kategori */}
                                     {regCategory === 'civitas' && (
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                                                Nomor Induk Mahasiswa (NIM) / NIDN Dosen
+                                            <label className="block text-xs font-semibold text-emerald-100 mb-1.5 tracking-wide">
+                                                NIM Mahasiswa / NIDN Dosen
                                             </label>
                                             <input
                                                 type="text"
                                                 value={regNimNidn}
                                                 onChange={(e) => setRegNimNidn(e.target.value)}
-                                                placeholder="Contoh: 1130022001 (Untuk tarif sivitas)"
-                                                className="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F7B45] focus:border-[#0F7B45]"
+                                                placeholder="Nomor Induk Sivitas UNUSA"
+                                                className="w-full rounded-xl px-3.5 py-2.5 text-sm bg-white/10 border border-white/20 text-white placeholder:text-white/40 focus:bg-white/20 focus:outline-none focus:ring-2 focus:ring-[#7CD66B]/50 focus:border-[#7CD66B]"
                                             />
                                         </div>
                                     )}
 
                                     {regCategory === 'bpjs' && (
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                                            <label className="block text-xs font-semibold text-emerald-100 mb-1.5 tracking-wide">
                                                 Nomor Kartu BPJS Kesehatan
                                             </label>
                                             <input
                                                 type="text"
                                                 value={regBpjsNo}
                                                 onChange={(e) => setRegBpjsNo(e.target.value)}
-                                                placeholder="13 digit nomor kartu BPJS"
-                                                className="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F7B45] focus:border-[#0F7B45]"
+                                                placeholder="13 digit nomor BPJS"
+                                                className="w-full rounded-xl px-3.5 py-2.5 text-sm bg-white/10 border border-white/20 text-white placeholder:text-white/40 focus:bg-white/20 focus:outline-none focus:ring-2 focus:ring-[#7CD66B]/50 focus:border-[#7CD66B]"
                                             />
                                         </div>
                                     )}
 
-                                    <div className="grid sm:grid-cols-2 gap-4">
+                                    {/* Kata Sandi & Konfirmasi */}
+                                    <div className="grid sm:grid-cols-2 gap-3.5">
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                                                Kata Sandi Baru <span className="text-rose-500">*</span>
+                                            <label className="block text-xs font-semibold text-emerald-100 mb-1.5 tracking-wide">
+                                                Kata Sandi <span className="text-[#F2B705]">*</span>
                                             </label>
                                             <input
                                                 type="password"
                                                 value={regPassword}
                                                 onChange={(e) => setRegPassword(e.target.value)}
                                                 placeholder="Minimal 6 karakter"
-                                                className="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F7B45] focus:border-[#0F7B45]"
+                                                className="w-full rounded-xl px-3.5 py-2.5 text-sm bg-white/10 border border-white/20 text-white placeholder:text-white/40 focus:bg-white/20 focus:outline-none focus:ring-2 focus:ring-[#7CD66B]/50 focus:border-[#7CD66B]"
                                                 required
                                             />
                                         </div>
 
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                                                Ulangi Kata Sandi <span className="text-rose-500">*</span>
+                                            <label className="block text-xs font-semibold text-emerald-100 mb-1.5 tracking-wide">
+                                                Ulangi Kata Sandi <span className="text-[#F2B705]">*</span>
                                             </label>
                                             <input
                                                 type="password"
                                                 value={regPasswordConfirm}
                                                 onChange={(e) => setRegPasswordConfirm(e.target.value)}
                                                 placeholder="Ulangi kata sandi"
-                                                className="w-full rounded-xl px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F7B45] focus:border-[#0F7B45]"
+                                                className="w-full rounded-xl px-3.5 py-2.5 text-sm bg-white/10 border border-white/20 text-white placeholder:text-white/40 focus:bg-white/20 focus:outline-none focus:ring-2 focus:ring-[#7CD66B]/50 focus:border-[#7CD66B]"
                                                 required
                                             />
                                         </div>
                                     </div>
 
-                                    {/* Tombol Daftar Sesuai Aturan: Kata Kerja + Kata Benda */}
+                                    {/* Tombol Daftar */}
                                     <button
                                         type="submit"
                                         disabled={regLoading}
-                                        className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-black text-white shadow-lg shadow-[#0A4D2E]/25 transition-all duration-300 hover:scale-[1.01] active:scale-[0.98] cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                                        className="w-full mt-3 inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-black text-white shadow-xl shadow-[#0F7B45]/30 transition-all duration-300 hover:scale-[1.01] active:scale-[0.98] cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
                                         style={{ background: 'linear-gradient(135deg, #0A5C36 0%, #1FA45B 60%, #7CD66B 100%)' }}
                                     >
                                         {regLoading ? (
@@ -601,13 +616,18 @@ export default function LoginPage({ onBackToHome, onLoginSuccess, initialTab = '
                         )}
                     </div>
 
-                    {/* Footer Sisi Kanan */}
-                    <div className="pt-6 mt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-                        <span>© 2026 Klinik Pratama UNUSA Surabaya</span>
-                        <div className="flex items-center gap-4">
-                            <a href="#jadwal" onClick={onBackToHome} className="hover:text-[#0A4D2E] transition-colors">Jadwal Pelayanan</a>
-                            <span>•</span>
-                            <a href="https://wa.me/6282141190600" target="_blank" rel="noreferrer" className="hover:text-[#0A4D2E] transition-colors font-bold text-[#0F7B45]">Bantuan Admin</a>
+                    {/* Footer Sisi Kanan (Bersih & Rapi) */}
+                    <div className="pt-6 mt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-emerald-200/80">
+                        <span>© 2026 Klinik Pratama UNUSA</span>
+                        <div className="flex items-center gap-3">
+                            <a 
+                                href="https://wa.me/6282141190600" 
+                                target="_blank" 
+                                rel="noreferrer" 
+                                className="text-[#F2B705] hover:text-white font-semibold transition-colors"
+                            >
+                                Butuh Bantuan? Hubungi Admin →
+                            </a>
                         </div>
                     </div>
 

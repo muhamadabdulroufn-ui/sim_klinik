@@ -312,7 +312,7 @@ export default function App() {
                         </a>
 
                         {/* Menu Desktop */}
-                        <div className={`hidden lg:flex items-center gap-8 text-[13px] font-bold transition-colors duration-200 ${
+                        <div className={`hidden lg:flex items-center gap-5 xl:gap-7 text-[12.5px] xl:text-[13px] font-bold transition-colors duration-200 ${
                             isScrolled ? 'text-[#4A5D52]' : 'text-white/95'
                         }`}>
                             <a href="#layanan" className={`transition hover:-translate-y-0.5 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
@@ -340,14 +340,14 @@ export default function App() {
                             </a>
                         </div>
 
-                        {/* Aksi Kanan */}
-                        <div className="flex items-center gap-2 sm:gap-2.5">
+                        {/* Aksi Kanan (Diberi Jarak Lega / Tidak Mepet) */}
+                        <div className="flex items-center gap-2.5 sm:gap-3 ml-4 lg:ml-8 xl:ml-10 shrink-0">
                             <button
                                 onClick={() => {
                                     setAuthTab('login');
                                     setCurrentView('login');
                                 }}
-                                className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 hover:scale-105 active:scale-95 ${
+                                className={`inline-flex items-center gap-1.5 px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 hover:scale-105 active:scale-95 ${
                                     isScrolled 
                                         ? 'bg-emerald-50 text-[#0A5C36] border border-[#0A5C36]/25 hover:bg-[#0A5C36] hover:text-white' 
                                         : 'border border-white/40 bg-white/20 text-white hover:bg-white hover:text-[#0A5C36]'
