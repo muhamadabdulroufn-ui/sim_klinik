@@ -7,9 +7,13 @@ export default defineConfig({
         tailwindcss(),
         react(),
     ],
+    optimizeDeps: {
+        entries: ['index.html'],
+        include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
+    },
     server: {
         port: 3000,
-        open: true,
+        host: '0.0.0.0',
     },
 });
 
