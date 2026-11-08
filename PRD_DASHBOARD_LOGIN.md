@@ -1,11 +1,12 @@
 # PRD — Sistem Informasi Manajemen (SIM) & CRM Klinik Pratama UNUSA
-*(Spesifikasi Form Login, Registrasi, Skrining Mandiri & Dashboard Multi-Role)*
+*(Spesifikasi Form Login, Registrasi, Skrining Mandiri, Dashboard Multi-Role, Dark Mode & Bilingual)*
 
 > **Dokumen:** Product Requirement Document (PRD) — Fase 2 (Aplikasi SIM)  
 > **Referensi Dokumen:** `BUSINESS CASE.docx`, `SKPL SIM KLINIK PRATAMA UNUSA.docx`, dan `DPPL_SIM_KLINIK.docx` di folder `dokumen&referensi/`  
 > **Client:** Dr. David Sajid Muhammad — Penanggung Jawab Klinis Klinik Pratama UNUSA  
 > **Tech Stack:** Vite + React 19 + Tailwind CSS v4 + Lucide React (Terintegrasi di Framework Laravel)  
 > **Standar Desain:** Kategori `software` mengacu pada `.agents/rules/frontend-design.md` (WCAG AA, Anti-Slop, Form Explicit Labels, Dense Data Tables)  
+> **Sistem Desain Tambahan (Kesepakatan User):** Dark/Light Mode, Bilingual (ID/EN), Sidebar Navigation, & Standar Tipografi Medis (Plus Jakarta Sans + Inter + Monospace)  
 
 ---
 
@@ -33,7 +34,7 @@ sim_klinik/
 │       └── OpeningHoursController.php --> (Admin) Jam Buka Faskes
 ├── resources/
 │   ├── css/
-│   │   └── app.css                  (Tailwind CSS v4 & Styling Global)
+│   │   └── app.css                  (Tailwind CSS v4 & Styling Global: Plus Jakarta Sans, Inter, Dark Mode)
 │   ├── js/
 │   │   └── react/                   <-- SELURUH KOMPONEN REACT DI SINI (TANPA SUBFOLDER BARU)
 │   │       ├── main.jsx             (Entry Point React Vite)
@@ -160,7 +161,68 @@ Sesuai diagram use case pada dokumen **DPPL** (Use Case 1 s.d. 14):
 
 ---
 
-## 4. Implementation Plan (Rencana Pelaksanaan Bertahap)
+## 4. Standar UI/UX, Tema, Bahasa & Tipografi Sistem
+
+Sesuai kesepakatan arahan desain:
+
+### 4.1. Dark Mode / Light Mode
+* **Mekanisme:** Toggle cepat di pojok kanan atas / bagian bawah sidebar.
+* **Penyimpanan:** Disimpan di `localStorage.getItem('theme')` agar persisten saat refresh halaman.
+* **Implementasi Tailwind v4:** Menggunakan `@custom-variant dark (&:where(.dark, .dark *))`.
+* **Palet Warna:**
+  - *Light Mode:* Background `#F8FAFC` / `#FFFFFF`, Card border `border-slate-200`, Text `#0F172A`.
+  - *Dark Mode:* Background `#0B1315` / `#131D20`, Card border `border-slate-800`, Card bg `#162226`, Text `#F1F5F9`.
+  - *Aksen Klinis Bersama:* Hijau Faskes UNUSA (`#0A5C36`, `#1FA45B`, `#7CD66B`) dan Teal SIM (`#0f8a7e`, `#14a294`).
+
+### 4.2. Dukungan Bilingual (Bahasa Indonesia & English)
+* **Default:** Bahasa Indonesia (ID) untuk faskes lokal BPJS & Civitas UNUSA.
+* **Pilihan:** English (EN) toggle cepat di sidebar/navbar (misal untuk pertukaran civitas / mahasiswa internasional).
+* **Mekanisme:** Kamus label teks frontend `lang = 'id' | 'en'` yang mencakup:
+  - Menu Navigasi Sidebar (Dashboard, Triage, Queues, Reports, Settings).
+  - Status Triase Klinis (Gawat Darurat / Emergency, Rawat Jalan / Outpatient).
+  - Label Form, Tombol Aksi, dan Notifikasi Status.
+
+### 4.3. Tata Letak Navigasi Sidebar (Uniform Across All Roles)
+Seluruh dashboard multi-peran menggunakan arsitektur layout **Sidebar Tetap di Kiri + Konten Dinamis di Kanan**:
+* **Sidebar Kiri (Lebar 260px – 280px):**
+  - **Header:** Logo Klinik Pratama UNUSA (`+`), nama instansi, badge peran aktif (`PASIEN`, `DOKTER`, `ADMIN`, `SUPER ADMIN`).
+  - **Daftar Menu Navigasi:** Icon + Label jelas, active indicator dengan strip warna aksen (`border-l-4 border-emerald-500 bg-emerald-500/10`).
+  - **Footer Sidebar:** Toggle Dark/Light Mode, Toggle Bahasa (ID/EN), Profil Singkat Pengguna, dan Tombol Keluar (Logout) merah tegas.
+* **Area Kerja Kanan:**
+  - **Topbar Ringkas:** Breadcrumb navigasi, jam operasional faskes real-time, status faskes (Buka / Tutup), dan tombol WhatsApp darurat.
+  - **Main Canvas:** Konten dinamis yang berganti sesuai menu aktif tanpa reload halaman penuh (SPA React).
+
+#### Matriks Menu Sidebar per Peran:
+1. **Pasien (`PatientDashboard.jsx`):**
+   - 🩺 *Skrining Triase Mandiri* (Wajib sesi)
+   - 💬 *Konsultasi Direct WA* (CRM Auto-format)
+   - 🤖 *Tanya Chatbot Nusa* (AI Asisten 24 Jam)
+   - ⭐ *Ulasan Pelayanan* (Rating & Masukan Pasien)
+   - 👤 *Profil Saya*
+2. **Dokter (`DoctorDashboard.jsx`):**
+   - 📊 *Meja Kerja dr. David* (Statistik & Pasien Hari Ini)
+   - 📋 *Antrean Triase Pasien* (Tabel real-time berbadge warna Merah/Kuning/Hijau)
+   - 📁 *Rekap Rekam Medis & Ekspor* (Filter tanggal/kategori, Download CSV/Excel, Cetak PDF)
+   - 👤 *Profil Dokter*
+3. **Admin (`AdminDashboard.jsx` - Mode Admin):**
+   - 📈 *Dashboard Ringkasan* (Statistik pengunjung & layanan)
+   - 🏥 *Kelola Informasi & Layanan* (CRUD Layanan medis & Jam Buka)
+   - 🏷️ *Kelola Banner Promo* (Upload & masa berlaku promo)
+   - 📺 *Kelola Konten YouTube* (Update ID video & profil faskes)
+4. **Super Admin (`AdminDashboard.jsx` - Mode Super Admin):**
+   - 📈 *Dashboard Eksekutif*
+   - 🏥 *Seluruh Fitur Admin (Layanan, Promo, Konten)*
+   - 👥 *Manajemen Akun & Hak Akses* (CRUD user, ubah role Pasien/Dokter/Admin, reset kata sandi)
+   - ⚙️ *Konfigurasi Sistem Global* (WhatsApp Gateway, Kode BPJS `0217B166`, On/Off & System Prompt Chatbot AI)
+
+### 4.4. Standar Tipografi Medis (Typography Hierarchy)
+* **Headings, Display & Brand Titles:** **Plus Jakarta Sans** (bobot 600, 700, 800) — memberikan kesan modern, ramah, dan kredibel.
+* **Body Text, Form Labels & Paragraphs:** **Inter** (bobot 400, 500, 600) — optimal untuk keterbacaan tinggi data formulir klinis.
+* **Data Numerik Medis (NIK, No. BPJS, Tanggal, Jam, Kode FKTP):** **JetBrains Mono / Tabular Numbers** (`font-mono`) — memastikan angka tersusun sejajar dan rapi saat diaudit pada tabel rekam medis.
+
+---
+
+## 5. Implementation Plan (Rencana Pelaksanaan Bertahap)
 
 Rencana kerja dibagi ke dalam 4 tahapan berurutan (Sprint):
 

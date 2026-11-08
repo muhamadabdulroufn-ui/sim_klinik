@@ -80,6 +80,11 @@ Spesifikasi teknis lengkap, pemetaan peran (5 Aktor, 14 Use Cases sesuai `DPPL_S
   - *Ulasan Pelayanan (UC-07):* Rating 1-5 bintang & testimoni.
 - **Portal Dokter (`DoctorDashboard.jsx`):** Meja kerja dr. David Sajid Muhammad, antrean periksa dengan status triase, dan ekspor laporan rekap medis (CSV/PDF) (UC-13).
 - **Portal Admin & Super Admin (`AdminDashboard.jsx`):** CRUD Konten, Jadwal, Layanan & Promo (Admin - UC-08, 09, 10) serta Manajemen Akun Pengguna & Konfigurasi Sistem/WhatsApp CRM (Super Admin - UC-11, 12).
+- **Standar Antarmuka Dashboard (Fase 2):**
+  - **Dark / Light Mode:** Terintegrasi di seluruh dashboard dengan penyimpanan preferensi di `localStorage`.
+  - **Bilingual (ID/EN):** Opsi bahasa Indonesia (default) dan English untuk fleksibilitas penggunaan civitas.
+  - **Sidebar Layout:** Desain navigasi samping konsisten untuk semua 4 peran (menu peran, profil, quick toggle, logout).
+  - **Tipografi Medis:** Plus Jakarta Sans (Headings), Inter (Body & Form), JetBrains Mono (Data Numerik NIK/BPJS).
 
 ---
 

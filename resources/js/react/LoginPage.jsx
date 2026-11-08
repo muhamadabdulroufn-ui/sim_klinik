@@ -190,7 +190,7 @@ export default function LoginPage({ onBackToHome, onLoginSuccess, initialTab = '
                                 +
                             </div>
                             <div>
-                                <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white leading-tight">
+                                <h1 className="text-xl sm:text-2xl font-heading font-black tracking-tight text-white leading-tight">
                                     Klinik Pratama UNUSA
                                 </h1>
                                 <p className="text-xs font-semibold text-emerald-200">
@@ -282,7 +282,7 @@ export default function LoginPage({ onBackToHome, onLoginSuccess, initialTab = '
                         {activeTab === 'login' && (
                             <div>
                                 <div className="mb-6">
-                                    <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                                    <h2 className="text-2xl sm:text-3xl font-heading font-black text-white tracking-tight">
                                         Masuk ke SIM
                                     </h2>
                                     <p className="mt-1 text-xs sm:text-sm text-emerald-100/80">
@@ -427,7 +427,7 @@ export default function LoginPage({ onBackToHome, onLoginSuccess, initialTab = '
                         {activeTab === 'register' && (
                             <div>
                                 <div className="mb-6">
-                                    <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                                    <h2 className="text-2xl sm:text-3xl font-heading font-black text-white tracking-tight">
                                         Pendaftaran Pasien
                                     </h2>
                                     <p className="mt-1 text-xs sm:text-sm text-emerald-100/80">

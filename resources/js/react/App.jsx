@@ -275,20 +275,20 @@ export default function App() {
             <header 
                 onMouseEnter={() => setShowTopBar(true)}
                 onMouseLeave={() => { if (!mobileMenuOpen) setShowTopBar(false); }}
-                className={`fixed top-3 inset-x-3 sm:inset-x-8 lg:inset-x-12 z-50 transition-all duration-300 ease-out max-w-7xl mx-auto ${
+                className={`fixed top-3 inset-x-3 sm:inset-x-6 lg:inset-x-8 z-50 transition-all duration-300 ease-out max-w-[1380px] mx-auto ${
                     showTopBar || mobileMenuOpen 
                         ? 'translate-y-0 opacity-100 pointer-events-auto' 
                         : '-translate-y-24 opacity-0 pointer-events-none'
                 }`}
             >
-                <nav className={`w-full rounded-full transition-all duration-300 px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-[0_8px_32px_rgba(0,0,0,0.12)] ${
+                <nav className={`w-full rounded-full transition-all duration-300 px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-[0_8px_32px_rgba(0,0,0,0.12)] flex-nowrap ${
                     isScrolled 
                         ? 'border border-slate-200/90 bg-white/80 backdrop-blur-2xl text-slate-800' 
                         : 'border border-white/40 bg-white/15 backdrop-blur-2xl text-white'
                 }`}>
                         
                         {/* Logo */}
-                        <a href="#" className="flex items-center gap-3 font-extrabold tracking-tight group">
+                        <a href="#" className="flex items-center gap-3 font-extrabold tracking-tight group shrink-0 whitespace-nowrap">
                             <div className="relative grid size-8 place-items-center rounded-xl text-white text-base font-black shadow-md shadow-[#0A5C36]/25 transition-transform duration-300 group-hover:scale-105"
                                  style={{ background: 'linear-gradient(135deg,#0A5C36,#1FA45B 60%,#7CD66B)' }}>
                                 <span>+</span>
@@ -298,7 +298,7 @@ export default function App() {
                                 </span>
                             </div>
                             <div className="flex flex-col">
-                                <span className={`text-sm sm:text-base font-black tracking-tight leading-none transition-colors duration-200 ${
+                                <span className={`text-sm sm:text-base font-heading font-black tracking-tight leading-none transition-colors duration-200 ${
                                     isScrolled ? 'text-[#0A4D2E]' : 'text-white drop-shadow-xs'
                                 }`}>
                                     Klinik Pratama UNUSA
@@ -311,43 +311,43 @@ export default function App() {
                             </div>
                         </a>
 
-                        {/* Menu Desktop */}
-                        <div className={`hidden lg:flex items-center gap-5 xl:gap-7 text-[12.5px] xl:text-[13px] font-bold transition-colors duration-200 ${
+                        {/* Menu Desktop (1 Baris Memanjang, Tidak Terpotong 2 Layer) */}
+                        <div className={`hidden lg:flex items-center gap-4 xl:gap-6 text-[12.5px] xl:text-[13px] font-bold transition-colors duration-200 flex-nowrap shrink-0 ${
                             isScrolled ? 'text-[#4A5D52]' : 'text-white/95'
                         }`}>
-                            <a href="#layanan" className={`transition hover:-translate-y-0.5 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
+                            <a href="#layanan" className={`whitespace-nowrap transition hover:-translate-y-0.5 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
                                 Layanan Medis
                             </a>
-                            <a href="#video" className={`transition hover:-translate-y-0.5 flex items-center gap-1.5 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
+                            <a href="#video" className={`whitespace-nowrap transition hover:-translate-y-0.5 flex items-center gap-1.5 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
                                 <span>Video Profil</span>
                                 <span className={`size-1.5 rounded-full animate-ping ${isScrolled ? 'bg-[#0F7B45]' : 'bg-[#F2B705]'}`}></span>
                             </a>
-                            <a href="#profil" className={`transition hover:-translate-y-0.5 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
+                            <a href="#profil" className={`whitespace-nowrap transition hover:-translate-y-0.5 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
                                 Visi & Misi
                             </a>
-                            <a href="#standar" className={`transition hover:-translate-y-0.5 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
+                            <a href="#standar" className={`whitespace-nowrap transition hover:-translate-y-0.5 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
                                 Standar Klinis
                             </a>
-                            <a href="#solusi" className={`transition hover:-translate-y-0.5 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
+                            <a href="#solusi" className={`whitespace-nowrap transition hover:-translate-y-0.5 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
                                 Solusi Pasien
                             </a>
-                            <a href="#promo" className={`transition hover:-translate-y-0.5 flex items-center gap-1 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
+                            <a href="#promo" className={`whitespace-nowrap transition hover:-translate-y-0.5 flex items-center gap-1 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
                                 <span>Promo</span>
                                 <span className="rounded-full bg-[#F2B705] text-[#2a2000] px-1.5 py-0.2 text-[9px] font-extrabold shadow-sm">Hot</span>
                             </a>
-                            <a href="#jadwal" className={`transition hover:-translate-y-0.5 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
+                            <a href="#jadwal" className={`whitespace-nowrap transition hover:-translate-y-0.5 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
                                 Jadwal & Kontak
                             </a>
                         </div>
 
-                        {/* Aksi Kanan (Diberi Jarak Lega / Tidak Mepet) */}
-                        <div className="flex items-center gap-2.5 sm:gap-3 ml-4 lg:ml-8 xl:ml-10 shrink-0">
+                        {/* Aksi Kanan (Memanjang 1 Baris Lega, Tidak Mepet / 2 Layer) */}
+                        <div className="flex items-center gap-2 sm:gap-3 ml-3 lg:ml-6 shrink-0 flex-nowrap">
                             <button
                                 onClick={() => {
                                     setAuthTab('login');
                                     setCurrentView('login');
                                 }}
-                                className={`inline-flex items-center gap-1.5 px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 hover:scale-105 active:scale-95 ${
+                                className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer ${
                                     isScrolled 
                                         ? 'bg-emerald-50 text-[#0A5C36] border border-[#0A5C36]/25 hover:bg-[#0A5C36] hover:text-white' 
                                         : 'border border-white/40 bg-white/20 text-white hover:bg-white hover:text-[#0A5C36]'
@@ -362,7 +362,7 @@ export default function App() {
                                     setAuthTab('register');
                                     setCurrentView('login');
                                 }}
-                                className="relative group overflow-hidden rounded-full px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-[#0F7B45]/25 transition-all duration-300 hover:scale-105 active:scale-95"
+                                className="relative group overflow-hidden rounded-full px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-[#0F7B45]/25 whitespace-nowrap transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
                                 style={{ background: 'linear-gradient(135deg,#0A5C36,#1FA45B 60%,#7CD66B)' }}
                             >
                                 <span className="relative z-10 flex items-center gap-1.5">
@@ -374,7 +374,7 @@ export default function App() {
 
                             <button 
                                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                                className={`lg:hidden grid size-10 place-items-center rounded-full border shadow-sm transition-colors ${
+                                className={`lg:hidden grid size-10 place-items-center rounded-full border shadow-sm transition-colors cursor-pointer ${
                                     isScrolled ? 'bg-white/80 border-slate-200 text-slate-800' : 'bg-white/20 border-white/40 text-white'
                                 }`}
                                 aria-label="Toggle Menu"
