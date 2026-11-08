@@ -22,8 +22,10 @@ import {
     GraduationCap,
     CheckCircle2,
     Compass,
-    Target
+    Target,
+    LogIn
 } from 'lucide-react';
+import LoginPage from './LoginPage';
 
 // Komponen Video Jantung dengan Real-Time Luma-Keying (Menghapus Latar Belakang Hitam 100%)
 function TransparentHeartbeat() {
@@ -96,6 +98,10 @@ function TransparentHeartbeat() {
 }
 
 export default function App() {
+    const [currentView, setCurrentView] = useState('landing'); // 'landing' | 'login'
+    const [authTab, setAuthTab] = useState('login'); // 'login' | 'register'
+    const [currentUser, setCurrentUser] = useState(null);
+
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [showTopBar, setShowTopBar] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
@@ -231,6 +237,19 @@ export default function App() {
         setVideoPlaying(false);
     };
 
+    if (currentView === 'login') {
+        return (
+            <LoginPage 
+                initialTab={authTab}
+                onBackToHome={() => setCurrentView('landing')}
+                onLoginSuccess={(user) => {
+                    setCurrentUser(user);
+                    alert(`Autentikasi Berhasil!\n\nSelamat datang: ${user.name}\nPeran: ${user.role.toUpperCase()}\n\nSistem siap dihubungkan ke Dashboard ${user.role.toUpperCase()} begitu referensi layout dikirimkan.`);
+                }}
+            />
+        );
+    }
+
     return (
         <div className="relative min-h-screen bg-[#F4F7F5] text-[#0E1A14] font-sans antialiased selection:bg-[#F2B705] selection:text-black overflow-x-hidden">
             
@@ -322,20 +341,36 @@ export default function App() {
                         </div>
 
                         {/* Aksi Kanan */}
-                        <div className="flex items-center gap-2.5">
-                            <a 
-                                href="https://wa.me/6282141190600?text=Halo%20Klinik%20Pratama%20UNUSA,%20saya%20ingin%20daftar" 
-                                target="_blank"
-                                rel="noreferrer"
-                                className="relative group overflow-hidden rounded-full px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-[#0F7B45]/25 transition-all duration-300 hover:scale-105 active:scale-95"
+                        <div className="flex items-center gap-2 sm:gap-2.5">
+                            <button
+                                onClick={() => {
+                                    setAuthTab('login');
+                                    setCurrentView('login');
+                                }}
+                                className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 hover:scale-105 active:scale-95 ${
+                                    isScrolled 
+                                        ? 'bg-emerald-50 text-[#0A5C36] border border-[#0A5C36]/25 hover:bg-[#0A5C36] hover:text-white' 
+                                        : 'border border-white/40 bg-white/20 text-white hover:bg-white hover:text-[#0A5C36]'
+                                }`}
+                            >
+                                <LogIn className="size-3.5" />
+                                <span>Masuk SIM</span>
+                            </button>
+
+                            <button 
+                                onClick={() => {
+                                    setAuthTab('register');
+                                    setCurrentView('login');
+                                }}
+                                className="relative group overflow-hidden rounded-full px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-[#0F7B45]/25 transition-all duration-300 hover:scale-105 active:scale-95"
                                 style={{ background: 'linear-gradient(135deg,#0A5C36,#1FA45B 60%,#7CD66B)' }}
                             >
                                 <span className="relative z-10 flex items-center gap-1.5">
-                                    <span>Daftar Konsultasi</span>
+                                    <span>Daftar</span>
                                     <span className="text-[#F2B705] font-black">+</span>
                                 </span>
                                 <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full"></div>
-                            </a>
+                            </button>
 
                             <button 
                                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -371,6 +406,29 @@ export default function App() {
                                     <ArrowRight className="size-4 opacity-40" />
                                 </a>
                             ))}
+                            <div className="pt-3 border-t border-slate-200/80 grid grid-cols-2 gap-2">
+                                <button
+                                    onClick={() => {
+                                        setMobileMenuOpen(false);
+                                        setAuthTab('login');
+                                        setCurrentView('login');
+                                    }}
+                                    className="flex items-center justify-center gap-1.5 rounded-xl border border-[#0A5C36]/30 bg-emerald-50 px-3 py-2.5 text-xs font-bold text-[#0A5C36]"
+                                >
+                                    <LogIn className="size-3.5" />
+                                    <span>Masuk SIM</span>
+                                </button>
+                                <button
+                                    onClick={() => {
+                                        setMobileMenuOpen(false);
+                                        setAuthTab('register');
+                                        setCurrentView('login');
+                                    }}
+                                    className="flex items-center justify-center gap-1.5 rounded-xl bg-[#0A5C36] text-white px-3 py-2.5 text-xs font-bold"
+                                >
+                                    <span>Daftar Pasien +</span>
+                                </button>
+                            </div>
                         </div>
                     )}
                 </header>
@@ -415,17 +473,18 @@ export default function App() {
 
                             {/* Tombol CTA Hero */}
                             <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                                <a 
-                                    href="https://wa.me/6282141190600?text=Halo%20Dokter%20David,%20saya%20ingin%20konsultasi%20pemeriksaan" 
-                                    target="_blank"
-                                    rel="noreferrer"
+                                <button 
+                                    onClick={() => {
+                                        setAuthTab('register');
+                                        setCurrentView('login');
+                                    }}
                                     className="group inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-4 text-sm font-black tracking-wide text-[#0A4D2E] shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-emerald-50 active:scale-95"
                                 >
-                                    <span>Daftar Konsultasi</span>
+                                    <span>Daftar Konsultasi SIM</span>
                                     <span className="grid size-5 place-items-center rounded-full bg-[#0A4D2E] text-[#F2B705] text-xs font-black transition-transform duration-300 group-hover:rotate-90">
                                         +
                                     </span>
-                                </a>
+                                </button>
 
                                 <a 
                                     href="#video" 
@@ -1526,6 +1585,15 @@ export default function App() {
                                 <a href="#profil" className="hover:text-white transition">Visi & Misi</a>
                                 <a href="#standar" className="hover:text-white transition">Standar Klinis</a>
                                 <a href="#solusi" className="hover:text-white transition">Solusi Pasien</a>
+                                <button 
+                                    onClick={() => {
+                                        setAuthTab('login');
+                                        setCurrentView('login');
+                                    }}
+                                    className="text-left text-[#F2B705] hover:text-white transition font-bold"
+                                >
+                                    Portal Masuk SIM →
+                                </button>
                             </div>
 
                             <div className="flex flex-col gap-3">
