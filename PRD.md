@@ -73,9 +73,13 @@ Desain landing page mengikuti estetika medis modern (mengadaptasi referensi visu
 Spesifikasi teknis lengkap, pemetaan peran (5 Aktor, 14 Use Cases sesuai `DPPL_SIM_KLINIK.docx`), dan Rencana Implementasi telah didokumentasikan di `PRD_DASHBOARD_LOGIN.md`:
 - **Struktur Folder:** Memanfaatkan 100% folder eksisting di `resources/js/react/` tanpa membuat subfolder baru.
 - **Halaman Autentikasi (`LoginPage.jsx`):** Split-screen visual klinik + Form Login & Registrasi dengan Quick Role Selector.
-- **Portal Pasien (`PatientDashboard.jsx`):** Skrining Kegawatdaruratan Mandiri wajib per sesi, Direct WhatsApp otomatis ke `+62 821-4119-0600`, Chatbot AI "Nusa", dan Ulasan.
-- **Portal Dokter (`DoctorDashboard.jsx`):** Meja kerja dr. David Sajid Muhammad, antrean periksa, dan ekspor laporan rekap medis (CSV/PDF).
-- **Portal Admin & Super Admin (`AdminDashboard.jsx`):** CRUD Konten & Promo (Admin) serta Manajemen Akun & Konfigurasi Sistem/WhatsApp CRM (Super Admin).
+- **Portal Pasien (`PatientDashboard.jsx`):** 
+  - *Skrining Kegawatdaruratan Mandiri (UC-04):* Wajib diselesaikan per sesi masuk (Triase Merah/Kuning/Hijau).
+  - *Direct WhatsApp CRM (UC-05):* Otomatisasi data pasien dan keluhan ke `+62 821-4119-0600` tanpa ketik ulang.
+  - *Chatbot AI Terarah "Nusa" (UC-06):* Asisten cerdas berbasis database klinik (8 layanan medis, jadwal dokter, tarif & BPJS FKTP 0217B166, quick prompt chips, dan fallback cerdas ke Direct WhatsApp dokter).
+  - *Ulasan Pelayanan (UC-07):* Rating 1-5 bintang & testimoni.
+- **Portal Dokter (`DoctorDashboard.jsx`):** Meja kerja dr. David Sajid Muhammad, antrean periksa dengan status triase, dan ekspor laporan rekap medis (CSV/PDF) (UC-13).
+- **Portal Admin & Super Admin (`AdminDashboard.jsx`):** CRUD Konten, Jadwal, Layanan & Promo (Admin - UC-08, 09, 10) serta Manajemen Akun Pengguna & Konfigurasi Sistem/WhatsApp CRM (Super Admin - UC-11, 12).
 
 ---
 

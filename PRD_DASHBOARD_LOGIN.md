@@ -88,15 +88,52 @@ Sesuai diagram use case pada dokumen **DPPL** (Use Case 1 s.d. 14):
   - Input: Nama Lengkap (KTP), NIK / No. KTP, No. WhatsApp Aktif, Kategori Pasien (`Civitas UNUSA (KTM/NIDN)`, `BPJS Kesehatan`, `Pasien Umum`), Kata Sandi.
 
 ### 3.2. Dashboard Pasien (`PatientDashboard.jsx`)
-* **Alur Wajib (UC-04 — Skrining Kegawatdaruratan):**
-  - Pasien wajib mengisi kuesioner triase 4 langkah sebelum mengakses menu lain.
-  - **Percabangan Hasil:**
-    - 🔴 *Darurat (Merah):* Indikasi tanda bahaya akut (sesak berat, nyeri dada menjalar) ➔ peringatan langsung ke IGD terdekat (RSI Jemursari / RSI A. Yani) & tombol panggil ambulans darurat.
-    - 🟢 *Non-Darurat (Hijau/Kuning):* Pasien aman untuk layanan rawat jalan ➔ membuka akses menu konsultasi.
-* **Direct WhatsApp CRM (UC-05):**
-  - Data pasien (Nama, NIK, No. BPJS/KTM, Keluhan) otomatis ditarik dari database dan dikompilasi ke format pesan WhatsApp ke nomor `+62 821-4119-0600` tanpa ketik ulang.
-* **Chatbot AI "Nusa" (UC-06):** Widget panduan operasional otomatis.
-* **Ulasan Pelayanan (UC-07):** Bintang rating 1-5 & testimoni.
+* **Alur Wajib (UC-04 — Skrining Kegawatdaruratan Mandiri):**
+  - **Kewajiban Sesi:** Setiap kali pasien masuk ke sistem, pasien diwajibkan menyelesaikan form skrining triase 4 langkah terlebih dahulu sebelum menu dashboard lain dibuka.
+  - **Parameter Kuesioner Triase:**
+    1. Gejala Kardiovaskular & Respirasi Akut (nyeri dada menjalar, sesak napas berat, bibir membiru).
+    2. Kesadaran & Neurologis (penurunan kesadaran mendadak, kejang, kelemahan separuh tubuh).
+    3. Trauma & Pendarahan (pendarahan aktif tak terkontrol, fraktur terbuka, luka bakar luas).
+    4. Keluhan Umum Ringan/Sedang (demam, batuk, pusing, alergi, nyeri lambung, rawat luka rutin).
+  - **Percabangan Hasil Skrining (Triage Result):**
+    - 🔴 **Kategori Merah (Gawat Darurat / Red Flag):** 
+      - Sistem menampilkan banner peringatan darurat: *"Kondisi Anda Membutuhkan Penanganan Medis Darurat Segera!"*.
+      - Rekomendasi rujukan instan ke IGD terdekat (RSI Jemursari / RSI A. Yani Surabaya).
+      - Tombol panggil darurat / Ambulans (`tel:118` atau Hotline IGD).
+      - Hasil skrining otomatis tersimpan ke basis data untuk direkap dokter penanggung jawab.
+    - 🟢 **Kategori Hijau / 🟡 Kuning (Non-Darurat / Rawat Jalan):** 
+      - Pasien dinyatakan aman untuk rawat jalan primer di Klinik Pratama UNUSA.
+      - Sistem membuka akses penuh ke menu **Konsultasi Direct WhatsApp**, **Chatbot AI**, dan **Ulasan Pelayanan**.
+      - Hasil skrining otomatis menjadi riwayat medis awal pasien.
+
+* **Konsultasi Online via Direct WhatsApp CRM (UC-05):**
+  - Pasien memilih dokter penanggung jawab atau layanan yang diinginkan.
+  - Sistem otomatis menarik data profil pasien (Nama, NIK, Kategori Civitas/BPJS, Hasil Skrining Terakhir) dan keluhan yang dituliskan.
+  - Sistem menyusun teks pesan terstruktur secara otomatis dan membuka tautan `https://wa.me/6282141190600?text=...` sehingga pasien **tidak perlu lagi mengetik ulang identitas dan riwayat keluhan** (*menghilangkan input berulang*).
+
+* **Chatbot AI Terarah — "Nusa" (UC-06):**
+  - **Karakter & Identitas:** Asisten Cerdas Informasi Klinik Pratama UNUSA ("Nusa").
+  - **Tujuan Klinis:** Menjawab pertanyaan umum berulang pasien secara instan (24/7) berbasis basis data klinik, mengurangi beban kerja manual admin dan dokter penanggung jawab.
+  - **Knowledge Base Resmi Klinik (Data-Driven):**
+    1. *8 Layanan Medis Primer:* Pengobatan umum, bedah minor (ekstraksi kuku, mata ikan, jahit luka), laboratorium instan (GDA, asam urat, kolesterol), nebulizer inhalasi, prolanis, farmasi resep obat, MCU civitas.
+    2. *Jadwal & Dokter Jaga:* Praktik dr. David Sajid Muhammad, jam buka (Senin–Jumat: 07.00–16.00 WIB, Sabtu: 08.00–13.00 WIB, Minggu On-Call).
+    3. *Faskes BPJS Kesehatan:* Kode FKTP BPJS `0217B166`, alur pendaftaran peserta BPJS, dan syarat rujukan faskes tingkat pertama.
+    4. *Lokasi & Rute:* Area Kampus A UNUSA, Jl. SMEA No. 60, Wonokromo, Surabaya.
+    5. *Biaya & Tarif:* Ketentuan tarif subsidi civitas mahasiswa/dosen UNUSA vs pasien umum.
+  - **Alur Interaksi Chatbot:**
+    1. *Pesan Sambutan Otomatis (Greeting):* Menyapa nama pasien dan menampilkan salam ramah.
+    2. *Pintasan Pertanyaan Populer (Quick Prompt Chips):* Tombol cepat 1-klik, misal: `[Jadwal Praktik Hari Ini]`, `[Syarat Berobat BPJS]`, `[Biaya Cek Lab GDA]`, `[Layanan Bedah Minor]`, `[Lokasi Kampus A]`.
+    3. *Interaksi Percakapan Bebas:* Pasien dapat mengetikkan pertanyaan spesifik di kolom input chat.
+    4. *Tampilan Jawaban Terstruktur:* Jawaban ditampilkan secara informatif, rapi, dan mudah dibaca.
+    5. *SubFlow A (Pertanyaan di Luar Cakupan / Keluhan Medis Sensitif):* Jika pasien menanyakan diagnosis penyakit berat, resep obat keras, atau hal di luar database klinik:
+       - Chatbot secara etis menyampaikan bahwa bot tidak berwenang memberikan diagnosis klinis atau meresepkan obat.
+       - Chatbot langsung menampilkan tombol aksi terintegrasi: **"Konsultasikan Keluhan dengan dr. David Sajid Muhammad via WhatsApp →"**.
+    6. *Exceptional Flow:* Menampilkan notifikasi ramah jika koneksi terganggu.
+
+* **Memberikan Ulasan Pelayanan (UC-07):**
+  - Form penilaian bintang (1 hingga 5 bintang).
+  - Pilihan aspek pelayanan: *Keramahan Staf*, *Kecepatan Penanganan*, *Kebersihan Fasilitas*, *Kejelasan Informasi Dokter*.
+  - Kolom testimoni / kritik membangun yang dapat dipublikasikan di landing page setelah disetujui admin.
 
 ### 3.3. Dashboard Dokter (`DoctorDashboard.jsx`)
 * **Meja Kerja dr. David Sajid Muhammad:**
