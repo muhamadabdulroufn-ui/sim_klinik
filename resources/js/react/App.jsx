@@ -161,36 +161,42 @@ export default function App() {
     const heroPromos = [
         {
             id: 'lab',
+            category: 'Paket Laboratorium Instan',
             title: 'Paket Cek Lab Hemat Lengkap',
-            tagline: 'Hasil Akurat 5 Menit di Tempat',
-            badge: 'Hemat 35%',
-            desc: 'Pemeriksaan Glukosa Darah Acak (GDA), Asam Urat, & Kolesterol total dalam 1 kali kunjungan dengan konsultasi dokter langsung.',
+            tagline: 'Hasil Akurat Hanya 5 Menit Langsung di Tempat',
+            badge: 'Hemat 35% Bulan Ini',
+            desc: 'Pemeriksaan Glukosa Darah Acak (GDA), Asam Urat, & Kolesterol total dalam 1 kali kunjungan terpadu. Dilengkapi konsultasi dokter langsung untuk deteksi dini sindrom metabolik.',
             image: '/promo-lab.jpg',
             waText: 'Halo Admin Klinik UNUSA, saya ingin klaim Paket Cek Lab Hemat Lengkap',
-            tag: 'Paling Diminati',
-            badgeColor: 'bg-[#F2B705] text-[#2A2000]'
+            tag: 'Paling Diminati Pasien',
+            badgeColor: 'bg-[#F2B705] text-[#2A2000]',
+            pills: ['Hasil Cepat 5 Menit', 'GDA + Asam Urat + Kolesterol', 'Konsultasi Dokter Langsung']
         },
         {
             id: 'student',
-            title: 'Diskon Khusus Mahasiswa & Dosen',
-            tagline: 'Sivitas Akademika UNUSA',
-            badge: 'Diskon 20%',
-            desc: 'Kemudahan berobat & tindakan klinis dengan subsidi civitas. Cukup tunjukkan KTM atau NIDN aktif saat verifikasi di bagian administrasi.',
+            category: 'Subsidi Khusus Kampus',
+            title: 'Diskon Khusus Mahasiswa & Dosen UNUSA',
+            tagline: 'Kemudahan Layanan Medis Civitas Akademika',
+            badge: 'Diskon 20% Civitas',
+            desc: 'Dapatkan pelayanan kesehatan primer, tindakan bedah minor steril, serta surat keterangan sakit resmi terverifikasi dengan tarif subsidi kampus. Cukup tunjukkan KTM atau NIDN aktif Anda.',
             image: '/promo-student.jpg',
-            waText: 'Halo Admin Klinik UNUSA, saya ingin tanya diskon civitas UNUSA',
-            tag: 'Civitas UNUSA',
-            badgeColor: 'bg-[#7CD66B] text-[#0A4D2E]'
+            waText: 'Halo Admin Klinik UNUSA, saya mahasiswa/dosen ingin tanya diskon civitas UNUSA',
+            tag: 'Prioritas Kampus A & B',
+            badgeColor: 'bg-[#7CD66B] text-[#0A4D2E]',
+            pills: ['KTM / NIDN Aktif', 'Tarif Subsidi Khusus', 'Surat Sakit Resmi Terverifikasi']
         },
         {
             id: 'telemed',
-            title: 'Konsultasi Digital Terintegrasi WhatsApp',
-            tagline: 'Respon Cepat Tim Medis < 5 Menit',
-            badge: 'Siaga Online',
-            desc: 'Kirimkan keluhan sebelum tiba di faskes agar rekam medis Anda dapat disiapkan lebih dini oleh tim perawat dan dokter jaga.',
+            category: 'Layanan Cepat Terintegrasi',
+            title: 'Konsultasi Digital Terintegrasi WhatsApp CRM',
+            tagline: 'Respon Medis Cepat Kurang Dari 5 Menit',
+            badge: 'Siaga Online 24/7',
+            desc: 'Kirimkan keluhan dan riwayat medis Anda sebelum tiba di faskes agar rekam medis Anda dapat disiapkan lebih dini oleh tim perawat dan dokter jaga tanpa antrean berbelit.',
             image: '/promo-telemed.jpg',
-            waText: 'Halo Dokter Klinik UNUSA, saya ingin konsultasi keluhan sebelum periksa',
-            tag: 'Layanan Cepat',
-            badgeColor: 'bg-emerald-500 text-white'
+            waText: 'Halo Dokter Klinik UNUSA, saya ingin konsultasi keluhan sebelum datang periksa',
+            tag: 'Bebas Antrean Lama',
+            badgeColor: 'bg-emerald-400 text-[#06301D]',
+            pills: ['Respon Medis < 5 Menit', 'Data Otomatis Terhubung', 'Konsultasi Dokter Langsung']
         }
     ];
 
@@ -855,200 +861,163 @@ export default function App() {
                 <div className="w-full space-y-12 sm:space-y-16">
 
                     {/* ========================================================
-                        ISLAND 1: HERO SECTION — FOTO GEDUNG KLINIK ASLI & PROMO CAROUSEL
+                        ISLAND 1: HERO SECTION — FULL-WIDTH PROMO SLIDER BERGERAK (FULL CAROUSEL)
                         ======================================================== */}
-                    <section id="hero" className="relative w-full overflow-hidden rounded-t-none rounded-b-[3.5rem] sm:rounded-b-[4.5rem] lg:rounded-b-[5rem] text-white shadow-2xl border-b border-white/20 bg-cover bg-center"
-                             style={{ 
-                                 backgroundImage: `linear-gradient(135deg, rgba(6,48,29,0.92) 0%, rgba(10,77,46,0.86) 50%, rgba(15,123,69,0.88) 100%), url('/images.jpeg')`,
-                                 minHeight: '740px',
-                                 padding: '88px clamp(24px, 5vw, 84px) 3rem',
-                             }}>
-                    
-                    {/* Glowing Mesh Orbs Di Dalam Hero */}
-                    <div className="pointer-events-none absolute top-10 right-1/4 size-96 rounded-full bg-[#7CD66B]/25 blur-[90px] animate-pulse-glow"></div>
-                    <div className="pointer-events-none absolute bottom-0 left-10 size-80 rounded-full bg-[#06301d]/60 blur-[100px]"></div>
-
-                    <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] pt-4">
-                        
-                        {/* Kiri: Teks & CTA */}
-                        <div className="pb-6 sm:pb-10 max-w-2xl">
-                            
-                            {/* Glass Badge Kategori */}
-                            <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold tracking-wide backdrop-blur-xl border border-white/30 bg-white/15 shadow-sm">
-                                <Award className="size-4 text-[#F2B705]" />
-                                <span>Penanggung Jawab Klinis Resmi</span>
-                            </div>
-
-                            {/* Nama Dokter Headline */}
-                            <h1 className="mt-5 text-[clamp(2.5rem,5.8vw,5rem)] font-heading font-black leading-[1.08] tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.25)] text-white">
-                                <span className="font-bold text-emerald-100 block">dr. David Sajid</span>
-                                <span className="block text-white">Muhammad</span>
-                            </h1>
-
-                            <p className="mt-4 text-sm sm:text-base lg:text-lg leading-relaxed text-white/90 max-w-xl font-medium drop-shadow-sm">
-                                Pelayanan kesehatan primer berbasis bukti di lingkungan Universitas Nahdlatul Ulama Surabaya. Ketepatan diagnosis, fasilitas steril, dan kenyamanan pasien tanpa antrean berbelit.
-                            </p>
-
-                            {/* Tombol CTA Hero */}
-                            <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                                <button 
-                                    onClick={() => {
-                                        setAuthTab('register');
-                                        setCurrentView('login');
-                                    }}
-                                    className="group inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-xs sm:text-sm font-black tracking-wide text-[#0A4D2E] shadow-2xl transition-all duration-300 hover:scale-105 hover:bg-emerald-50 active:scale-95 cursor-pointer"
+                    <section 
+                        id="hero" 
+                        className="relative w-full overflow-hidden rounded-t-none rounded-b-[3.5rem] sm:rounded-b-[4.5rem] lg:rounded-b-[5rem] text-white shadow-2xl border-b border-white/20 select-none"
+                        style={{ minHeight: '660px' }}
+                        onMouseEnter={() => setIsPromoAutoPlaying(false)}
+                        onMouseLeave={() => setIsPromoAutoPlaying(true)}
+                    >
+                        {/* Slide Slides Background & Content (Full-Width Cinematic Carousel) */}
+                        {heroPromos.map((promo, idx) => {
+                            const isCurrent = activePromoIdx === idx;
+                            return (
+                                <div 
+                                    key={promo.id}
+                                    className={`absolute inset-0 transition-all duration-700 ease-in-out flex flex-col justify-end lg:justify-center px-6 sm:px-14 lg:px-24 py-16 lg:py-20 ${
+                                        isCurrent 
+                                            ? 'opacity-100 z-10 pointer-events-auto translate-x-0' 
+                                            : 'opacity-0 z-0 pointer-events-none translate-x-8'
+                                    }`}
                                 >
-                                    <span>Daftar Pasien Baru</span>
-                                    <span className="grid size-5 place-items-center rounded-full bg-[#0A4D2E] text-[#F2B705] text-xs font-black transition-transform duration-300 group-hover:rotate-90">
-                                        +
-                                    </span>
-                                </button>
-
-                                <a 
-                                    href="#video" 
-                                    className="inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-xs sm:text-sm font-bold text-white backdrop-blur-xl border border-white/35 bg-white/15 shadow-lg transition-all duration-300 hover:scale-105 hover:bg-white/25"
-                                >
-                                    <Play className="size-4 fill-white" />
-                                    <span>Tonton Video Profil</span>
-                                </a>
-                            </div>
-
-                            {/* Statistik */}
-                            <div className="mt-10 flex items-center gap-8 sm:gap-10 border-t border-white/20 pt-6">
-                                <div>
-                                    <b className="block text-3xl sm:text-4xl lg:text-5xl font-heading font-black leading-none tracking-tight">20+</b>
-                                    <small className="text-xs sm:text-sm font-semibold text-white/80 mt-1 block">Tahun Pengabdian Medis</small>
-                                </div>
-                                <div className="h-10 w-px bg-white/25"></div>
-                                <div>
-                                    <b className="block text-3xl sm:text-4xl lg:text-5xl font-heading font-black leading-none tracking-tight">300+</b>
-                                    <small className="text-xs sm:text-sm font-semibold text-white/80 mt-1 block">Tindakan Klinis per Bulan</small>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Kanan: CAROUSEL PROMO AUTO-ROTATE (Menggantikan Foto Dokter Stock Sesuai Instruksi User) */}
-                        <div 
-                            className="relative mx-auto w-full max-w-xl"
-                            onMouseEnter={() => setIsPromoAutoPlaying(false)}
-                            onMouseLeave={() => setIsPromoAutoPlaying(true)}
-                        >
-                            
-                            {/* Ambient Glow */}
-                            <div className="absolute -inset-2 bg-gradient-to-r from-[#7CD66B]/30 to-[#F2B705]/20 rounded-[3rem] blur-2xl -z-10 pointer-events-none"></div>
-
-                            {/* Container Kartu Promo Utama */}
-                            <div className="relative overflow-hidden rounded-[2.5rem] border border-white/40 bg-white/15 backdrop-blur-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] transition-all duration-500">
-                                
-                                {/* Header Promo Bar */}
-                                <div className="p-4 sm:p-5 border-b border-white/20 flex items-center justify-between bg-black/20">
-                                    <div className="flex items-center gap-2">
-                                        <span className="size-2 rounded-full bg-[#7CD66B] animate-ping" />
-                                        <span className="text-[11px] font-black uppercase tracking-wider text-emerald-200">
-                                            Info & Promo Klinik
-                                        </span>
-                                    </div>
-                                    <div className="flex items-center gap-1.5">
-                                        <span className="text-[10px] font-bold text-white/70">
-                                            {activePromoIdx + 1} / {heroPromos.length}
-                                        </span>
-                                        {/* Navigasi Manual Kiri - Kanan */}
-                                        <div className="flex items-center gap-1 ml-2">
-                                            <button 
-                                                type="button"
-                                                onClick={() => setActivePromoIdx((prev) => (prev - 1 + heroPromos.length) % heroPromos.length)}
-                                                className="grid size-7 place-items-center rounded-full bg-white/20 hover:bg-white text-white hover:text-[#0A5C36] transition cursor-pointer"
-                                                title="Promo Sebelumnya"
-                                                aria-label="Promo Sebelumnya"
-                                            >
-                                                <ChevronLeft className="size-4" />
-                                            </button>
-                                            <button 
-                                                type="button"
-                                                onClick={() => setActivePromoIdx((prev) => (prev + 1) % heroPromos.length)}
-                                                className="grid size-7 place-items-center rounded-full bg-white/20 hover:bg-white text-white hover:text-[#0A5C36] transition cursor-pointer"
-                                                title="Promo Berikutnya"
-                                                aria-label="Promo Berikutnya"
-                                            >
-                                                <ChevronRight className="size-4" />
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Body Promo Slide Aktif */}
-                                <div className="relative min-h-[380px] sm:min-h-[420px] flex flex-col justify-end p-6 sm:p-8">
-                                    {/* Foto Promo Full Bleed dengan Overlay Gradasi */}
+                                    {/* Foto Promo Full Bleed Sebagai Latar Belakang Penuh */}
                                     <img 
-                                        key={heroPromos[activePromoIdx].id}
-                                        src={heroPromos[activePromoIdx].image} 
-                                        alt={heroPromos[activePromoIdx].title}
-                                        className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out hover:scale-105"
+                                        src={promo.image} 
+                                        alt={promo.title}
+                                        className={`absolute inset-0 size-full object-cover object-center transition-transform duration-1000 ease-out ${
+                                            isCurrent ? 'scale-105' : 'scale-100'
+                                        }`}
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#06301D] via-[#06301D]/75 to-[#06301D]/30" />
 
-                                    {/* Konten Teks Promo */}
-                                    <div className="relative z-10">
-                                        <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                                            <span className={`inline-block rounded-full px-3 py-1 text-xs font-black shadow-md ${heroPromos[activePromoIdx].badgeColor}`}>
-                                                {heroPromos[activePromoIdx].badge}
+                                    {/* Gradasi Zamrud UNUSA Multi-Stop untuk Keterbacaan Teks Maksimal */}
+                                    <div className="absolute inset-0 bg-gradient-to-r from-[#06301D]/95 via-[#0A4D2E]/85 to-[#0F7B45]/40" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[#06301D] via-transparent to-[#06301D]/60" />
+
+                                    {/* Ambient Glow Orbs */}
+                                    <div className="pointer-events-none absolute top-12 right-1/4 size-96 rounded-full bg-[#7CD66B]/20 blur-[110px] animate-pulse-glow"></div>
+                                    <div className="pointer-events-none absolute bottom-10 left-10 size-80 rounded-full bg-[#06301D]/70 blur-[100px]"></div>
+
+                                    {/* Konten Utama Promo (Lebar Penuh & Mewah) */}
+                                    <div className="relative z-10 max-w-4xl pt-8 sm:pt-12">
+                                        
+                                        {/* Kategori & Badges Promo */}
+                                        <div className="flex flex-wrap items-center gap-2.5 mb-4">
+                                            <span className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-black shadow-lg shadow-black/20 bg-white/20 backdrop-blur-xl border border-white/35 text-white">
+                                                <Sparkles className="size-3.5 text-[#F2B705]" />
+                                                <span>{promo.category}</span>
                                             </span>
-                                            <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold bg-white/25 backdrop-blur-md text-white border border-white/30">
-                                                <Sparkles className="size-3 text-[#F2B705]" />
-                                                {heroPromos[activePromoIdx].tag}
+                                            <span className={`inline-block rounded-full px-3.5 py-1 text-xs font-black shadow-md ${promo.badgeColor}`}>
+                                                {promo.badge}
+                                            </span>
+                                            <span className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold bg-black/35 backdrop-blur-md text-emerald-200 border border-white/20">
+                                                <Clock className="size-3 text-[#F2B705]" />
+                                                <span>{promo.tag}</span>
                                             </span>
                                         </div>
 
-                                        <h3 className="text-xl sm:text-2xl lg:text-3xl font-heading font-black text-white tracking-tight leading-snug drop-shadow-md mb-2">
-                                            {heroPromos[activePromoIdx].title}
-                                        </h3>
+                                        {/* Judul Besar Promo */}
+                                        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight leading-[1.1] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)] mb-3 sm:mb-4">
+                                            {promo.title}
+                                        </h1>
 
-                                        <p className="text-xs sm:text-sm text-white/90 leading-relaxed drop-shadow-sm mb-5 line-clamp-3">
-                                            {heroPromos[activePromoIdx].desc}
+                                        {/* Tagline */}
+                                        <p className="text-sm sm:text-lg lg:text-xl font-bold text-emerald-200 drop-shadow-sm mb-3">
+                                            {promo.tagline}
                                         </p>
 
-                                        {/* Aksi Klaim Promo */}
-                                        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/20">
+                                        {/* Deskripsi Lengkap Promo */}
+                                        <p className="text-xs sm:text-sm lg:text-base text-white/90 leading-relaxed max-w-2xl drop-shadow-sm mb-6">
+                                            {promo.desc}
+                                        </p>
+
+                                        {/* Poin Keunggulan / Pills */}
+                                        <div className="flex flex-wrap items-center gap-2 mb-8">
+                                            {promo.pills.map((pill, pIdx) => (
+                                                <span key={pIdx} className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-white/25 shadow-sm">
+                                                    <CheckCircle2 className="size-3.5 text-[#7CD66B]" />
+                                                    <span>{pill}</span>
+                                                </span>
+                                            ))}
+                                        </div>
+
+                                        {/* Tombol Aksi Klaim Promo & Masuk SIM */}
+                                        <div className="flex flex-wrap items-center gap-3.5">
                                             <a 
-                                                href={`https://wa.me/6282141190600?text=${encodeURIComponent(heroPromos[activePromoIdx].waText)}`}
+                                                href={`https://wa.me/6282141190600?text=${encodeURIComponent(promo.waText)}`}
                                                 target="_blank" 
                                                 rel="noreferrer"
-                                                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs sm:text-sm font-black text-[#0A4D2E] shadow-lg transition-all duration-300 hover:bg-[#F2B705] hover:text-[#2A2000] hover:scale-105 active:scale-95"
+                                                className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-xs sm:text-sm font-black text-[#0A4D2E] shadow-[0_16px_36px_rgba(0,0,0,0.4)] transition-all duration-300 hover:bg-[#F2B705] hover:text-[#2A2000] hover:scale-105 active:scale-95 cursor-pointer"
                                             >
-                                                <MessageCircle className="size-4 fill-current" />
-                                                <span>Klaim via WhatsApp</span>
-                                                <ArrowRight className="size-3.5" />
+                                                <MessageCircle className="size-4.5 fill-current" />
+                                                <span>Ambil Promo via WhatsApp</span>
+                                                <ArrowRight className="size-4" />
                                             </a>
-                                            <span className="text-[11px] font-medium text-emerald-200">
-                                                {heroPromos[activePromoIdx].tagline}
-                                            </span>
+
+                                            <button 
+                                                onClick={() => {
+                                                    setAuthTab('register');
+                                                    setCurrentView('login');
+                                                }}
+                                                className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-xs sm:text-sm font-bold text-white backdrop-blur-xl border border-white/40 bg-white/15 shadow-lg transition-all duration-300 hover:scale-105 hover:bg-white/25 cursor-pointer"
+                                            >
+                                                <span>Daftar Pasien Baru</span>
+                                                <span className="grid size-5 place-items-center rounded-full bg-white/20 text-[#F2B705] text-xs font-black">
+                                                    +
+                                                </span>
+                                            </button>
                                         </div>
+
                                     </div>
                                 </div>
+                            );
+                        })}
 
-                                {/* Indicator Dots di Bawah */}
-                                <div className="p-3 bg-black/25 border-t border-white/10 flex items-center justify-center gap-2">
-                                    {heroPromos.map((promo, idx) => (
-                                        <button
-                                            key={promo.id}
-                                            type="button"
-                                            onClick={() => setActivePromoIdx(idx)}
-                                            className={`h-2 rounded-full transition-all duration-300 cursor-pointer border-0 ${
-                                                activePromoIdx === idx 
-                                                    ? 'w-7 bg-[#F2B705] shadow-xs' 
-                                                    : 'w-2 bg-white/40 hover:bg-white/70'
-                                            }`}
-                                            aria-label={`Slide Promo ${idx + 1}`}
-                                        />
-                                    ))}
-                                </div>
+                        {/* Tombol Navigasi Kiri & Kanan Besar di Tepi Layar */}
+                        <button
+                            type="button"
+                            onClick={() => setActivePromoIdx((prev) => (prev - 1 + heroPromos.length) % heroPromos.length)}
+                            className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 grid size-10 sm:size-13 place-items-center rounded-full bg-black/35 hover:bg-white text-white hover:text-[#0A5C36] backdrop-blur-xl border border-white/30 shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+                            aria-label="Promo Sebelumnya"
+                            title="Promo Sebelumnya"
+                        >
+                            <ChevronLeft className="size-5 sm:size-6" />
+                        </button>
 
+                        <button
+                            type="button"
+                            onClick={() => setActivePromoIdx((prev) => (prev + 1) % heroPromos.length)}
+                            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 grid size-10 sm:size-13 place-items-center rounded-full bg-black/35 hover:bg-white text-white hover:text-[#0A5C36] backdrop-blur-xl border border-white/30 shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer"
+                            aria-label="Promo Berikutnya"
+                            title="Promo Berikutnya"
+                        >
+                            <ChevronRight className="size-5 sm:size-6" />
+                        </button>
+
+                        {/* Indikator Bar & Dots di Bagian Bawah */}
+                        <div className="absolute bottom-6 inset-x-0 z-20 flex items-center justify-center gap-3 pointer-events-auto">
+                            <div className="inline-flex items-center gap-2 rounded-full bg-black/45 backdrop-blur-xl px-4 py-2 border border-white/20 shadow-xl">
+                                {heroPromos.map((promo, idx) => (
+                                    <button
+                                        key={promo.id}
+                                        type="button"
+                                        onClick={() => setActivePromoIdx(idx)}
+                                        className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer border-0 ${
+                                            activePromoIdx === idx 
+                                                ? 'w-10 bg-[#F2B705] shadow-xs' 
+                                                : 'w-2.5 bg-white/40 hover:bg-white/70'
+                                        }`}
+                                        aria-label={`Slide Promo ${idx + 1}`}
+                                    />
+                                ))}
+                                <span className="ml-2 pl-2 border-l border-white/20 text-[11px] font-bold text-white/80">
+                                    {activePromoIdx + 1} / {heroPromos.length}
+                                </span>
                             </div>
-
                         </div>
 
-                    </div>
-                </section>
+                    </section>
 
 
                 {/* ========================================================
