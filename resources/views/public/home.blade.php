@@ -29,7 +29,7 @@
     <header :class="scrollY > 24 || {{ $hasVideo ? 'true' : 'false' }} ? 'border-white/70 bg-white/90 shadow-sm backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90' : 'border-transparent bg-transparent'" class="fixed inset-x-0 top-0 z-40 border-b transition-all duration-300">
         <div class="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
             <a href="{{ route('home') }}" class="relative z-10 flex shrink-0 items-center gap-3">
-                <span class="grid size-11 place-items-center rounded-2xl bg-[#0f8a7e] text-white shadow-lg shadow-[#0f8a7e]/20"><x-icon name="heart-pulse" class="size-6" /></span>
+                <span class="grid size-11 place-items-center rounded-2xl bg-[#0f8a7e] text-white shadow-lg shadow-[#0f8a7e]/20"><x-icon name="stethoscope" class="size-6" /></span>
                 <span class="leading-tight"><strong class="block text-[15px] font-extrabold tracking-tight text-[#073f3d] dark:text-white">KLIK UNUSA</strong><small class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Klinik Pratama</small></span>
             </a>
             <nav class="hidden items-center gap-6 xl:flex">
