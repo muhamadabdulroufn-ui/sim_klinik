@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\OrganizationChart;
 use App\Http\Requests\ContentRequest;
 use App\Models\Setting;
 use Illuminate\Contracts\View\View;
@@ -14,7 +15,10 @@ class ContentController extends Controller
 {
     public function edit(): View
     {
-        return view('admin.content', ['settings' => Setting::query()->pluck('value', 'key')]);
+        return view('admin.content', [
+            'settings' => Setting::query()->pluck('value', 'key'),
+            'organizationStructureDefault' => OrganizationChart::defaultText(),
+        ]);
     }
 
     public function update(ContentRequest $request): RedirectResponse
@@ -37,8 +41,9 @@ class ContentController extends Controller
             'purpose_description',
             'hero_title_en', 'hero_description_en', 'vision_en', 'mission_en', 'motto_en',
             'purpose_description_en',
+            'organization_structure', 'organization_structure_en',
         ] as $key) {
-            Setting::put($key, $data[$key]);
+            Setting::put($key, $data[$key] ?? null);
         }
 
         if ($request->hasFile('profile_video')) {

@@ -33,7 +33,17 @@
                 <span class="leading-tight"><strong class="block text-[15px] font-extrabold tracking-tight text-[#073f3d] dark:text-white">KLIK UNUSA</strong><small class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Klinik Pratama</small></span>
             </a>
             <nav class="hidden items-center gap-6 xl:flex">
-                <a class="nav-link" href="#beranda">{{ __('Beranda') }}</a><a class="nav-link" href="#tentang">{{ __('Tentang') }}</a><a class="nav-link" href="#layanan">{{ __('Layanan') }}</a><a class="nav-link" href="#fasilitas">{{ __('Fasilitas') }}</a><a class="nav-link" href="#kalkulator">{{ __('Kalkulator') }}</a><a class="nav-link" href="#jam">{{ __('Jam Pelayanan') }}</a>
+                <a class="nav-link" href="#beranda">{{ __('Beranda') }}</a>
+                <details class="group relative">
+                    <summary class="nav-link flex cursor-pointer list-none items-center gap-1">{{ __('Tentang') }} <span class="transition-transform group-open:rotate-180" aria-hidden="true">⌄</span></summary>
+                    <div class="absolute left-0 top-full z-50 mt-2 min-w-52 rounded-2xl border border-slate-100 bg-white p-2 shadow-xl dark:border-slate-800 dark:bg-slate-900">
+                        <a class="block rounded-xl px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-teal-50 hover:text-[#0f8a7e] dark:text-slate-300 dark:hover:bg-slate-800" href="#visi-misi">{{ __('Visi Misi') }}</a>
+                        <a class="block rounded-xl px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-teal-50 hover:text-[#0f8a7e] dark:text-slate-300 dark:hover:bg-slate-800" href="#tujuan">{{ __('Tujuan') }}</a>
+                        <a class="block rounded-xl px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-teal-50 hover:text-[#0f8a7e] dark:text-slate-300 dark:hover:bg-slate-800" href="#moto">{{ __('Moto') }}</a>
+                        <a class="block rounded-xl px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-teal-50 hover:text-[#0f8a7e] dark:text-slate-300 dark:hover:bg-slate-800" href="#struktur-organisasi">{{ __('Struktur Organisasi') }}</a>
+                    </div>
+                </details>
+                <a class="nav-link" href="#layanan">{{ __('Layanan') }}</a><a class="nav-link" href="#fasilitas">{{ __('Fasilitas') }}</a><a class="nav-link" href="#kalkulator">{{ __('Kalkulator') }}</a><a class="nav-link" href="#jam">{{ __('Jam Pelayanan') }}</a>
             </nav>
             <div class="hidden items-center gap-2 lg:flex">
                 <button @click="toggleLocale()" class="rounded-xl px-2.5 py-2 text-xs font-extrabold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"><span :class="locale === 'id' ? 'text-[#0f8a7e]' : ''">ID</span><span class="mx-1 text-slate-300">/</span><span :class="locale === 'en' ? 'text-[#0f8a7e]' : ''">EN</span></button>
@@ -49,7 +59,17 @@
         </div>
         <nav x-show="mobileMenu" x-cloak x-transition class="absolute inset-x-0 top-full border-b border-slate-100 bg-white p-4 shadow-xl dark:border-slate-800 dark:bg-slate-950 xl:hidden">
             <div class="mx-auto grid max-w-7xl gap-1 sm:grid-cols-2">
-                <a @click="mobileMenu = false" class="mobile-nav-link" href="#beranda"><x-icon name="home" /> Beranda</a><a @click="mobileMenu = false" class="mobile-nav-link" href="#tentang"><x-icon name="info" /> Tentang</a><a @click="mobileMenu = false" class="mobile-nav-link" href="#layanan"><x-icon name="heart-pulse" /> Layanan</a><a @click="mobileMenu = false" class="mobile-nav-link" href="#fasilitas"><x-icon name="building" /> Fasilitas</a><a @click="mobileMenu = false" class="mobile-nav-link" href="#kalkulator"><x-icon name="calculator" /> Kalkulator</a><a @click="mobileMenu = false" class="mobile-nav-link" href="#jam"><x-icon name="clock-3" /> Jam Pelayanan</a>
+                <a @click="mobileMenu = false" class="mobile-nav-link" href="#beranda"><x-icon name="home" /> Beranda</a>
+                <details class="group">
+                    <summary class="mobile-nav-link cursor-pointer list-none"><x-icon name="info" /> {{ __('Tentang') }} <span class="ml-auto transition-transform group-open:rotate-180" aria-hidden="true">⌄</span></summary>
+                    <div class="ml-10 grid gap-1">
+                        <a @click="mobileMenu = false; $el.closest('details').open = false" class="mobile-nav-link py-2.5 text-sm" href="#visi-misi">{{ __('Visi Misi') }}</a>
+                        <a @click="mobileMenu = false; $el.closest('details').open = false" class="mobile-nav-link py-2.5 text-sm" href="#tujuan">{{ __('Tujuan') }}</a>
+                        <a @click="mobileMenu = false; $el.closest('details').open = false" class="mobile-nav-link py-2.5 text-sm" href="#moto">{{ __('Moto') }}</a>
+                        <a @click="mobileMenu = false; $el.closest('details').open = false" class="mobile-nav-link py-2.5 text-sm" href="#struktur-organisasi">{{ __('Struktur Organisasi') }}</a>
+                    </div>
+                </details>
+                <a @click="mobileMenu = false" class="mobile-nav-link" href="#layanan"><x-icon name="heart-pulse" /> Layanan</a><a @click="mobileMenu = false" class="mobile-nav-link" href="#fasilitas"><x-icon name="building" /> Fasilitas</a><a @click="mobileMenu = false" class="mobile-nav-link" href="#kalkulator"><x-icon name="calculator" /> Kalkulator</a><a @click="mobileMenu = false" class="mobile-nav-link" href="#jam"><x-icon name="clock-3" /> Jam Pelayanan</a>
                 <button @click="toggleLocale()" class="mobile-nav-link text-left"><x-icon name="info" /> Bahasa <span class="ml-auto font-extrabold text-[#0f8a7e]" x-text="locale.toUpperCase()"></span></button>
                 <button @click="$store.theme.toggle()" class="mobile-nav-link text-left"><x-icon name="moon" /> Ganti tema</button>
                 <button @click="screeningOpen = true; mobileMenu = false" class="mobile-nav-link text-left text-red-600"><x-icon name="alert" /> Skrining Darurat</button>
@@ -109,11 +129,22 @@
 
         <section id="tentang" class="scroll-mt-20 px-5 py-24 sm:px-8 lg:px-10">
             <div class="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
-                <div><p class="section-kicker">{{ __('Tentang KLIK') }}</p><h2 class="section-title mt-3">{{ __('Merawat kesehatan, membangun harapan.') }}</h2><p class="mt-5 max-w-lg leading-8 text-slate-600 dark:text-slate-300">{{ __('KLIK Pratama UNUSA hadir sebagai mitra kesehatan keluarga dan sivitas akademika melalui layanan primer yang mudah dijangkau, terintegrasi, dan berorientasi pada pasien.') }}</p><div class="mt-8 rounded-[1.75rem] bg-[#073f3d] p-7 text-white shadow-xl shadow-[#073f3d]/10 sm:p-9"><span class="text-xs font-bold uppercase tracking-[.2em] text-teal-200">{{ __('Moto kami') }}</span><p class="mt-3 text-2xl font-extrabold leading-snug">“{{ $settings->get(app()->getLocale() === 'en' ? 'motto_en' : 'motto', __('Melayani dengan ilmu, merawat dengan hati.')) }}”</p></div></div>
+                <div><p class="section-kicker">{{ __('Tentang KLIK') }}</p><h2 class="section-title mt-3">{{ __('Merawat kesehatan, membangun harapan.') }}</h2><p class="mt-5 max-w-lg leading-8 text-slate-600 dark:text-slate-300">{{ __('KLIK Pratama UNUSA hadir sebagai mitra kesehatan keluarga dan sivitas akademika melalui layanan primer yang mudah dijangkau, terintegrasi, dan berorientasi pada pasien.') }}</p><div id="moto" class="mt-8 scroll-mt-24 rounded-[1.75rem] bg-[#073f3d] p-7 text-white shadow-xl shadow-[#073f3d]/10 sm:p-9"><span class="text-xs font-bold uppercase tracking-[.2em] text-teal-200">{{ __('Moto kami') }}</span><p class="mt-3 text-2xl font-extrabold leading-snug">“{{ $settings->get(app()->getLocale() === 'en' ? 'motto_en' : 'motto', __('Melayani dengan ilmu, merawat dengan hati.')) }}”</p></div></div>
                 <div class="grid gap-5 sm:grid-cols-2">
-                    <article class="soft-card p-7 sm:p-8"><span class="grid size-12 place-items-center rounded-2xl bg-teal-50 text-[#0f8a7e] dark:bg-teal-950"><x-icon name="scan-heart" class="size-6" /></span><h3 class="mt-5 text-xl font-extrabold">{{ __('Visi') }}</h3><p class="mt-3 leading-7 text-slate-600 dark:text-slate-300">{{ $settings->get(app()->getLocale() === 'en' ? 'vision_en' : 'vision', __('Menjadi klinik pratama terpercaya yang memberikan pelayanan kesehatan berkualitas, profesional, dan berlandaskan nilai-nilai Islam.')) }}</p></article>
+                    <article id="visi-misi" class="soft-card scroll-mt-24 p-7 sm:p-8"><span class="grid size-12 place-items-center rounded-2xl bg-teal-50 text-[#0f8a7e] dark:bg-teal-950"><x-icon name="scan-heart" class="size-6" /></span><h3 class="mt-5 text-xl font-extrabold">{{ __('Visi') }}</h3><p class="mt-3 leading-7 text-slate-600 dark:text-slate-300">{{ $settings->get(app()->getLocale() === 'en' ? 'vision_en' : 'vision', __('Menjadi klinik pratama terpercaya yang memberikan pelayanan kesehatan berkualitas, profesional, dan berlandaskan nilai-nilai Islam.')) }}</p></article>
                     <article class="soft-card p-7 sm:p-8"><span class="grid size-12 place-items-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-950"><x-icon name="shield-plus" class="size-6" /></span><h3 class="mt-5 text-xl font-extrabold">{{ __('Misi') }}</h3><p class="mt-3 whitespace-pre-line leading-7 text-slate-600 dark:text-slate-300">{{ $settings->get(app()->getLocale() === 'en' ? 'mission_en' : 'mission', __("Memberikan pelayanan kesehatan yang aman dan bermutu.\nMengembangkan tenaga kesehatan yang kompeten dan empatik.\nMendorong edukasi serta perilaku hidup sehat.")) }}</p></article>
-                    <div class="rounded-[1.75rem] bg-[#e8f5f1] p-7 dark:bg-teal-950/60 sm:col-span-2 sm:p-8"><div class="flex flex-col gap-5 sm:flex-row sm:items-center"><span class="grid size-14 shrink-0 place-items-center rounded-2xl bg-white text-[#0f8a7e] shadow-sm dark:bg-slate-900"><x-icon name="heart-pulse" class="size-7" /></span><div><h3 class="text-xl font-extrabold">{{ __('Tujuan kami') }}</h3><p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{{ $settings->get(app()->getLocale() === 'en' ? 'purpose_description_en' : 'purpose_description', __('Pelayanan yang tulus, mudah diakses, dan didukung tenaga kesehatan profesional.')) }}</p></div></div></div>
+                    <div id="tujuan" class="scroll-mt-24 rounded-[1.75rem] bg-[#e8f5f1] p-7 dark:bg-teal-950/60 sm:col-span-2 sm:p-8"><div class="flex flex-col gap-5 sm:flex-row sm:items-center"><span class="grid size-14 shrink-0 place-items-center rounded-2xl bg-white text-[#0f8a7e] shadow-sm dark:bg-slate-900"><x-icon name="heart-pulse" class="size-7" /></span><div><h3 class="text-xl font-extrabold">{{ __('Tujuan kami') }}</h3><p class="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{{ $settings->get(app()->getLocale() === 'en' ? 'purpose_description_en' : 'purpose_description', __('Pelayanan yang tulus, mudah diakses, dan didukung tenaga kesehatan profesional.')) }}</p></div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="struktur-organisasi" class="scroll-mt-20 bg-[#f2f8f6] px-5 py-20 dark:bg-slate-900/60 sm:px-8 lg:px-10">
+            <div class="mx-auto max-w-7xl">
+                <p class="section-kicker">{{ __('Tentang KLIK') }}</p>
+                <h2 class="section-title mt-3 text-center">{{ __('Struktur Organisasi Klinik Pratama') }}</h2>
+                <p class="mt-2 text-center font-semibold text-slate-500 dark:text-slate-400">{{ __('Universitas Nahdlatul Ulama Surabaya') }}</p>
+                <div class="organization-chart mt-10 rounded-[1.75rem] border border-slate-200 bg-white px-4 py-8 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:px-8">
+                    <x-organization-chart :nodes="$organizationChart" />
                 </div>
             </div>
         </section>

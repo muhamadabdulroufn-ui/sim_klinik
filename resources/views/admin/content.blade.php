@@ -13,7 +13,7 @@
                 <label class="block {{ in_array($key, ['hero_description', 'vision', 'mission'], true) ? 'sm:col-span-2' : '' }}"><span class="form-label">{{ $label }}</span>@if (in_array($key, ['hero_description', 'vision', 'mission'], true))<textarea name="{{ $key }}" rows="{{ $key === 'mission' ? 4 : 3 }}" required class="form-input">{{ old($key, $settings->get($key, match($key) {'hero_description' => 'Temukan layanan kesehatan yang ramah, profesional, dan nyaman untuk Anda dan keluarga.', 'vision' => 'Menjadi klinik pratama terpercaya yang memberikan pelayanan kesehatan berkualitas, profesional, dan berlandaskan nilai-nilai Islam.', 'mission' => "Memberikan pelayanan kesehatan yang aman dan bermutu.\nMengembangkan tenaga kesehatan yang kompeten dan empatik.\nMendorong edukasi serta perilaku hidup sehat.", default => ''})) }}</textarea>@else<input name="{{ $key }}" value="{{ old($key, $settings->get($key, match($key) {'hero_title' => 'Layanan kesehatan terpercaya, lebih dekat dengan Anda.', 'motto' => 'Melayani dengan ilmu, merawat dengan hati.', default => '+62 31 8472 800'})) }}" required class="form-input">@endif @error($key)<small class="form-error">{{ $message }}</small>@enderror</label>
             @endforeach
             <div class="border-t border-slate-100 pt-5 sm:col-span-2 dark:border-slate-800">
-                <h3 class="font-extrabold">Tujuan klinik</h3>;
+                <h3 class="font-extrabold">Tujuan klinik</h3>
                 <p class="mt-1 text-sm text-slate-500">Konten ini ditampilkan pada bagian Tujuan di halaman Tentang.</p>
             </div>
             <label class="block sm:col-span-2"><span class="form-label">Deskripsi tujuan</span><textarea name="purpose_description" rows="3" required class="form-input">{{ old('purpose_description', $settings->get('purpose_description', 'Pelayanan yang tulus, mudah diakses, dan didukung tenaga kesehatan profesional.')) }}</textarea>@error('purpose_description')<small class="form-error">{{ $message }}</small>@enderror</label>
@@ -23,6 +23,24 @@
             <label class="block sm:col-span-2"><span class="form-label">Mission (English)</span><textarea name="mission_en" rows="4" class="form-input">{{ old('mission_en', $settings->get('mission_en')) }}</textarea></label>
             <label class="block sm:col-span-2"><span class="form-label">Motto (English)</span><input name="motto_en" value="{{ old('motto_en', $settings->get('motto_en')) }}" class="form-input"></label>
             <label class="block sm:col-span-2"><span class="form-label">Purpose description (English)</span><textarea name="purpose_description_en" rows="3" class="form-input">{{ old('purpose_description_en', $settings->get('purpose_description_en')) }}</textarea>@error('purpose_description_en')<small class="form-error">{{ $message }}</small>@enderror</label>
+        </div>
+    </section>
+    <section class="soft-card p-5 sm:p-8">
+        <div class="mb-6">
+            <h2 class="text-lg font-extrabold">Susunan organisasi klinik</h2>
+            <p class="mt-1 text-sm text-slate-500">Gunakan format Jabatan | Nama. Untuk posisi bawahan, tambahkan dua spasi di awal baris untuk setiap tingkat. Susunan ini akan ditampilkan sebagai bagan organisasi.</p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+            <label class="block sm:col-span-2">
+                <span class="form-label">Susunan organisasi (Bahasa Indonesia)</span>
+                <textarea name="organization_structure" rows="24" maxlength="5000" placeholder="Rektor | Nama&#10;  Kepala Klinik | Nama&#10;    Unit | Nama&#10;      Jabatan | Nama" class="form-input font-mono text-sm">{{ old('organization_structure', $settings->get('organization_structure', $organizationStructureDefault)) }}</textarea>
+                @error('organization_structure')<small class="form-error">{{ $message }}</small>@enderror
+            </label>
+            <label class="block sm:col-span-2">
+                <span class="form-label">Organizational structure (English, optional)</span>
+                <textarea name="organization_structure_en" rows="24" maxlength="5000" placeholder="Leave empty to use the Indonesian structure." class="form-input font-mono text-sm">{{ old('organization_structure_en', $settings->get('organization_structure_en')) }}</textarea>
+                @error('organization_structure_en')<small class="form-error">{{ $message }}</small>@enderror
+            </label>
         </div>
     </section>
     <section class="soft-card p-5 sm:p-8">
