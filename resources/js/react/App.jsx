@@ -32,7 +32,12 @@ import {
     Users,
     Scale,
     Droplet,
-    Flame
+    Flame,
+    Syringe,
+    Bandage,
+    Scissors,
+    Building2,
+    FileText
 } from 'lucide-react';
 import LoginPage from './LoginPage';
 
@@ -374,74 +379,145 @@ export default function App() {
         }
     ];
 
-    // 8 LAYANAN KLINIS LENGKAP UNUSA DENGAN FOTO ASLI KLINIK
-    const clinicServices = [
+    // 8 FASILITAS KLINIK LENGKAP UNUSA DENGAN FOTO ASLI FASILITAS (3D SOLAR ARC CAROUSEL)
+    const clinicFacilities = [
         { 
             id: 1, 
-            title: "Pengobatan Umum & Demam", 
-            badge: "Pemeriksaan Primer",
-            image: "/gambar2.jpeg",
-            desc: "Diagnosis berbasis bukti untuk demam akut, infeksi pernapasan, hipertensi, dan keluhan umum harian." 
+            title: "Ruang Pendaftaran", 
+            badge: "Loket Administrasi",
+            image: "/gambar1.jpeg",
+            desc: "Penerimaan pasien baru, pendaftaran Mobile JKN BPJS, dan validasi berkas civitas UNUSA dengan ramah, rapi, dan cepat." 
         },
         { 
             id: 2, 
-            title: "Tindakan Bedah Minor", 
-            badge: "One-Day Care",
-            image: "/gambar3.jpeg",
-            desc: "Pembedahan mata ikan, ekstraksi kuku steril, penanganan luka robek, dan tindakan bedah rawat jalan." 
+            title: "Ruang Tunggu", 
+            badge: "Kenyamanan Pasien",
+            image: "/gambar2.jpeg",
+            desc: "Area tunggu ber-AC dengan sofa empuk ergonomis, pencahayaan ramah pasien, dan suasana tenang minim kebisingan." 
         },
         { 
             id: 3, 
-            title: "Laboratorium Sederhana", 
-            badge: "Hasil Instan 5 Mnt",
-            image: "/gambar4.jpeg",
-            desc: "Skrining instan kadar Glukosa Darah Acak (GDA), Asam Urat, dan Kolesterol total langsung di tempat." 
+            title: "Ruang Konsultasi Dokter", 
+            badge: "Privasi Terjaga",
+            image: "/gambar3.jpeg",
+            desc: "Ruang konsultasi privat dengan meja dokter pemeriksa, lemari instrumen higienis, serta alat diagnostik primer terstandar." 
         },
         { 
             id: 4, 
-            title: "Nebulizer & Terapi Inhalasi", 
-            badge: "Pelega Cepat",
-            image: "/gambar5.jpeg",
-            desc: "Inhalasi pelega saluran napas cepat untuk asma akut dan sesak dengan pemantauan saturasi oksigen." 
+            title: "Ruang Tindakan & Bedah Minor", 
+            badge: "Sterilisasi Autoklaf",
+            image: "/gambar4.jpeg",
+            desc: "Bed periksa dengan tirai privasi medis, fasilitas wastafel cuci tangan higienis, lampu sorot tindakan, dan instrumen steril autoklaf." 
         },
         { 
             id: 5, 
-            title: "Skrining Penyakit Kronis", 
-            badge: "Pemantauan Prolanis",
-            image: "/gambar6.jpeg",
-            desc: "Manajemen rutin diabetes melitus, pemantauan tekanan darah, dan konseling pencegahan komplikasi." 
+            title: "Ruang Laktasi", 
+            badge: "Ibu & Balita",
+            image: "/gambar5.jpeg",
+            desc: "Fasilitas khusus ibu menyusui dilengkapi sofa laktasi ergonomis empuk, wastafel bersih, dan meja ganti popok bayi higienis." 
         },
         { 
             id: 6, 
-            title: "Konsultasi Medis & Farmasi", 
-            badge: "Farmasi Terpadu",
-            image: "/gambar7.jpeg",
-            desc: "Pelayanan resep obat rasional, pemantauan efek samping, dan edukasi kepatuhan terapi dari apoteker." 
+            title: "Instalasi Farmasi", 
+            badge: "Dispensing Obat",
+            image: "/gambar6.jpeg",
+            desc: "Pelayanan resep obat rasional formularium nasional, peracikan steril, serta edukasi kepatuhan terapi langsung dari apoteker." 
         },
         { 
             id: 7, 
-            title: "Pemeriksaan Kesehatan Berkala", 
-            badge: "Medical Check-Up",
-            image: "/gambar8.jpeg",
-            desc: "Pemeriksaan fisik komprehensif untuk syarat akademik, kerja, dan evaluasi kebugaran rutin civitas." 
+            title: "Laboratorium Sederhana", 
+            badge: "Hasil 5 Menit",
+            image: "/gambar7.jpeg",
+            desc: "Pemeriksaan instan darah kapiler berakurasi tinggi untuk skrining Glukosa Darah Acak (GDA), Asam Urat, dan Kolesterol total." 
         },
         { 
             id: 8, 
-            title: "Triase & Faskes BPJS", 
-            badge: "Mitra Faskes Resmi",
-            image: "/gambar1.jpeg",
-            desc: "Layanan tingkat pertama resmi terakreditasi dengan sistem penanganan cepat dan alur rujukan terpadu." 
+            title: "Parkir & Akses Disabilitas", 
+            badge: "Aksesibilitas Kampus",
+            image: "/gambar8.jpeg",
+            desc: "Area parkir luas Kampus A UNUSA dilengkapi jalur ramah kursi roda untuk kenyamanan pasien lansia dan berkebutuhan khusus." 
         },
+    ];
+
+    // 8 LAYANAN KLINIS RESMI KLINIK PRATAMA UNUSA (OPSI A: 4 KIRI & 4 KANAN MENGELILINGI JANTUNG 3D)
+    const medicalServicesLeft = [
+        {
+            id: 1,
+            title: "Pengobatan Umum",
+            badge: "Pemeriksaan Primer",
+            icon: Stethoscope,
+            desc: "Diagnosis berbasis bukti untuk demam akut, infeksi saluran napas, hipertensi, flu, dan keluhan umum kesehatan sehari-hari.",
+            waMsg: "Halo Dokter Klinik UNUSA, saya ingin periksa Pengobatan Umum"
+        },
+        {
+            id: 2,
+            title: "KB Injeksi",
+            badge: "Kesehatan Ibu & Anak",
+            icon: Syringe,
+            desc: "Pelayanan keluarga berencana suntik 1 bulan & 3 bulan terstandar aman dengan pendampingan bidan profesional.",
+            waMsg: "Halo Admin Klinik UNUSA, saya ingin konsultasi layanan KB Injeksi"
+        },
+        {
+            id: 3,
+            title: "Rawat Luka",
+            badge: "Perawatan Steril",
+            icon: Bandage,
+            desc: "Perawatan luka bersih & infeksi, debridement luka diabetes, luka bakar ringan, serta penggantian perban autoklaf.",
+            waMsg: "Halo Admin Klinik UNUSA, saya butuh penanganan Rawat Luka steril"
+        },
+        {
+            id: 4,
+            title: "Laboratorium Sederhana (GDA, AU, Chol)",
+            badge: "Hasil Instan 5 Menit",
+            icon: Droplet,
+            desc: "Skrining cepat darah kapiler akurat untuk Glukosa Darah Acak (GDA), Asam Urat, dan Kolesterol total langsung di tempat.",
+            waMsg: "Halo Admin Klinik UNUSA, saya ingin cek Laboratorium Sederhana (GDA, Asam Urat, Kolesterol)"
+        }
+    ];
+
+    const medicalServicesRight = [
+        {
+            id: 5,
+            title: "Operasi Kecil",
+            badge: "Pembedahan Mata Ikan & Kuku",
+            icon: Scissors,
+            desc: "Tindakan bedah minor steril rawat jalan untuk pembedahan mata ikan, ekstraksi kuku (clavus), dan hecting luka terbuka.",
+            waMsg: "Halo Dokter Klinik UNUSA, saya ingin konsultasi tindakan Operasi Kecil / Ekstraksi Kuku"
+        },
+        {
+            id: 6,
+            title: "Pengeluaran Benda Asing",
+            badge: "Corpus Alienum",
+            icon: Target,
+            desc: "Proses ekstraksi aman dan higienis benda asing (corpus alienum) pada rongga telinga, hidung, atau jaringan lunak superfisial.",
+            waMsg: "Halo Dokter Klinik UNUSA, saya butuh penanganan Pengeluaran Benda Asing dalam tubuh"
+        },
+        {
+            id: 7,
+            title: "Nebulizer",
+            badge: "Pelega Napas Cepat",
+            icon: Activity,
+            desc: "Terapi inhalasi obat pelega bronkodilator untuk penanganan asma akut, batuk sesak, dan bronkospasme dengan saturasi O2.",
+            waMsg: "Halo Admin Klinik UNUSA, saya butuh terapi Nebulizer untuk sesak napas"
+        },
+        {
+            id: 8,
+            title: "Dan Lain Sebagainya",
+            badge: "Layanan Terpadu",
+            icon: Sparkles,
+            desc: "Pemeriksaan kesehatan terpadu, pembuatan surat keterangan sehat resmi, edukasi gizi, dan rujukan berjenjang Mobile JKN.",
+            waMsg: "Halo Admin Klinik UNUSA, saya ingin tanya layanan medis terpadu lainnya"
+        }
     ];
 
     // Otomatis Berputar Sendiri Mengikuti Siklus Busur Matahari (Terbit dari Kiri -> Puncak Tengah -> Tenggelam ke Kanan)
     useEffect(() => {
         if (!isAutoPlaying) return;
         const timer = setInterval(() => {
-            setActiveServiceIdx((prev) => (prev - 1 + clinicServices.length) % clinicServices.length);
+            setActiveServiceIdx((prev) => (prev - 1 + clinicFacilities.length) % clinicFacilities.length);
         }, 3400);
         return () => clearInterval(timer);
-    }, [isAutoPlaying, clinicServices.length]);
+    }, [isAutoPlaying, clinicFacilities.length]);
 
     // Auto-Show Topbar saat kursor mouse berada di bibir atas layar (<= 75px)
     useEffect(() => {
@@ -466,11 +542,11 @@ export default function App() {
     }, []);
 
     const handlePrevService = () => {
-        setActiveServiceIdx((prev) => (prev + 1) % clinicServices.length);
+        setActiveServiceIdx((prev) => (prev + 1) % clinicFacilities.length);
     };
 
     const handleNextService = () => {
-        setActiveServiceIdx((prev) => (prev - 1 + clinicServices.length) % clinicServices.length);
+        setActiveServiceIdx((prev) => (prev - 1 + clinicFacilities.length) % clinicFacilities.length);
     };
 
     const handlePlayVideo = () => {
@@ -621,7 +697,7 @@ export default function App() {
                                 Layanan Klinik
                             </a>
 
-                            <a href="#standar" className={`whitespace-nowrap transition hover:-translate-y-0.5 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
+                            <a href="#fasilitas" className={`whitespace-nowrap transition hover:-translate-y-0.5 ${isScrolled ? 'hover:text-[#0F7B45]' : 'hover:text-[#F2B705] drop-shadow-xs'}`}>
                                 Fasilitas
                             </a>
 
@@ -801,7 +877,7 @@ export default function App() {
                             </a>
 
                             <a 
-                                href="#standar" 
+                                href="#fasilitas" 
                                 onClick={() => setMobileMenuOpen(false)}
                                 className="flex items-center justify-between rounded-xl px-3.5 py-2 text-xs font-bold text-slate-800 hover:bg-[#E8EFEA] hover:text-[#0A5C36] transition"
                             >
@@ -1021,228 +1097,6 @@ export default function App() {
 
 
                 {/* ========================================================
-                    ISLAND 2: LAYANAN — KARTU KIPAS BUSUR (FAN DECK)
-                    ======================================================== */}
-                <section id="layanan" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/30 backdrop-blur-3xl border border-white/60 p-8 sm:p-14 lg:p-20 shadow-[0_12px_40px_rgba(10,77,46,0.04)]">
-                    
-                    {/* Header Layanan Bersih & Berwibawa */}
-                    <div className="mb-8 sm:mb-10 pb-6 border-b border-[#0A4D2E]/10">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-emerald-900/10 text-emerald-800 text-xs font-bold tracking-wider uppercase mb-3 shadow-xs">
-                            <span className="w-2 h-2 rounded-full bg-[#0F7B45] animate-pulse"></span>
-                            Spesialisasi & Tindakan Klinis
-                        </div>
-                        <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black tracking-tight text-[#0E1A14] leading-[1.15]">
-                            Keahlian Klinis dalam <br className="hidden sm:inline" />
-                            <span className="text-[#0A4D2E]">Satu Faskes Terpadu</span>
-                        </h2>
-                    </div>
-
-                    {/* 3D SOLAR ARC CAROUSEL (LENGKUNGAN BUSUR LINGKARAN MURNI — UKURAN BESAR & BAYANGAN BAWAH REALISTIS) */}
-                    <div 
-                        className="relative overflow-hidden py-12 select-none" 
-                        style={{ height: '760px', margin: '0 -20px' }}
-                    >
-                        {clinicServices.map((service, idx) => {
-                            const N = clinicServices.length;
-                            let offset = ((idx - activeServiceIdx + N) % N);
-                            if (offset > N / 2) offset -= N;
-
-                            // Posisi Busur Lingkaran Presisi untuk Kartu Ukuran Besar (390px x 565px)
-                            const solarArcPositions = {
-                                '0':  { x: 0,    y: 0,   rot: 0,     opacity: 1,    z: 40 },
-                                '-1': { x: -415, y: 52,  rot: -13.5, opacity: 0.96, z: 30 },
-                                '1':  { x: 415,  y: 52,  rot: 13.5,  opacity: 0.96, z: 30 },
-                                '-2': { x: -800, y: 195, rot: -27,   opacity: 0.75, z: 20 },
-                                '2':  { x: 800,  y: 195, rot: 27,    opacity: 0.75, z: 20 },
-                            };
-
-                            const isOutside = Math.abs(offset) > 2;
-                            const pos = solarArcPositions[String(offset)] || { 
-                                x: offset < 0 ? -1180 : 1180, 
-                                y: 420, 
-                                rot: offset < 0 ? -40 : 40, 
-                                opacity: 0, 
-                                z: 0 
-                            };
-
-                            return (
-                                <div 
-                                    key={service.id}
-                                    onClick={() => setActiveServiceIdx(idx)}
-                                    onMouseEnter={() => setIsAutoPlaying(false)}
-                                    onMouseLeave={() => setIsAutoPlaying(true)}
-                                    className="absolute block text-white group cursor-pointer"
-                                    style={{
-                                        width: '390px',
-                                        height: '565px',
-                                        left: '50%',
-                                        top: '25px',
-                                        marginLeft: '-195px',
-                                        zIndex: pos.z,
-                                        opacity: pos.opacity,
-                                        pointerEvents: isOutside ? 'none' : 'auto',
-                                        transformOrigin: '50% 100%',
-                                        transform: `translate3d(${pos.x}px, ${pos.y}px, 0) rotate(${pos.rot}deg)`,
-                                        transition: 'transform 0.85s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.85s ease, z-index 0.85s ease',
-                                    }}
-                                >
-                                    {/* BAYANGAN JATUH KE BAWAH REALISTIS (HANYA JATUH KE BAWAH TANPA NODA DI ATAS) */}
-                                    <div className="absolute -bottom-7 inset-x-8 h-20 rounded-[44px] bg-black/45 blur-2xl -z-10 opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 pointer-events-none"></div>
-                                    <div className="absolute -bottom-3 inset-x-12 h-14 rounded-[40px] bg-[#0A4D2E]/35 blur-xl -z-10 opacity-60 pointer-events-none"></div>
-
-                                    {/* WADAH KARTU DALAM DENGAN SUDUT BULAT MELENGKUNG */}
-                                    <div 
-                                        className="relative w-full h-full rounded-[44px] overflow-hidden p-8 border border-white/40 transition-transform duration-500 group-hover:scale-[1.02]"
-                                        style={{
-                                            boxShadow: '0 28px 56px -14px rgba(0, 0, 0, 0.45), 0 14px 28px -10px rgba(10, 77, 46, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.35)',
-                                        }}
-                                    >
-                                        {/* FOTO FULL BLEED BACKGROUND HD TAJAM */}
-                                        <img 
-                                            src={service.image} 
-                                            alt={service.title}
-                                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 contrast-[1.08] brightness-[1.02] saturate-[1.12]"
-                                        />
-
-                                        {/* GRADASI ZAMRUD UNUSA BERSIH & MEWAH (TANPA HITAM PEKAT KUSAM) */}
-                                        <div className="absolute inset-0 bg-gradient-to-t from-[#0A4D2E]/92 via-[#0F7B45]/45 to-transparent pointer-events-none transition-opacity duration-300 group-hover:opacity-85"></div>
-
-                                        {/* Shimmer Glass Top Reflection */}
-                                        <div className="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-white/30 to-transparent pointer-events-none"></div>
-
-                                        {/* FLOATING TOP GLASS: Badge & Tombol Panah Kaca */}
-                                        <div className="relative z-10 flex items-start justify-between gap-2">
-                                            <span className="inline-block rounded-full bg-white/30 backdrop-blur-xl px-4 py-1.5 text-[11px] font-black uppercase tracking-wider text-white border border-white/50 shadow-md">
-                                                {service.badge}
-                                            </span>
-                                            <span className="grid size-10 place-items-center rounded-full bg-white/95 backdrop-blur-md text-[#0A4D2E] shadow-xl transition-all duration-300 group-hover:scale-110 group-hover:bg-white">
-                                                <ArrowUpRight className="size-4 stroke-[3]" />
-                                            </span>
-                                        </div>
-
-                                        {/* BOTTOM TEXT: Judul & Deskripsi dengan Ruang Lega */}
-                                        <div className="absolute bottom-9 left-7 right-7 z-10">
-                                            <h3 className="text-2xl font-black leading-snug tracking-tight text-white drop-shadow-md mb-2.5">
-                                                {service.title}
-                                            </h3>
-                                            <p className="text-xs sm:text-sm leading-relaxed text-white/95 font-medium line-clamp-3 drop-shadow-sm border-t border-white/25 pt-3">
-                                                {service.desc}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            );
-                        })}
-                    </div>
-
-                    {/* PAGINATION DOTS INDICATOR (8 LAYANAN) */}
-                    <div className="mt-2 flex items-center justify-center gap-2">
-                        {clinicServices.map((_, i) => (
-                            <button
-                                key={i}
-                                onClick={() => setActiveServiceIdx(i)}
-                                className={`h-2 rounded-full transition-all duration-300 cursor-pointer border-0 ${
-                                    activeServiceIdx === i 
-                                        ? 'w-8 bg-[#0F7B45] shadow-sm' 
-                                        : 'w-2 bg-slate-300 hover:bg-slate-400'
-                                }`}
-                                aria-label={`Pilih Layanan ${i + 1}`}
-                            />
-                        ))}
-                    </div>
-
-                    {/* Mobile fallback */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:hidden mt-4">
-                        {clinicServices.map((service, idx) => (
-                            <a 
-                                key={service.id} 
-                                href="#jadwal"
-                                className="relative block rounded-3xl p-6 text-white shadow-xl transition hover:scale-[1.02] overflow-hidden min-h-[260px] flex flex-col justify-end"
-                            >
-                                <img src={service.image} alt={service.title} className="absolute inset-0 h-full w-full object-cover" />
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#06301d] via-[#0A4D2E]/80 to-transparent"></div>
-                                <div className="relative z-10">
-                                    <span className="inline-block rounded-full bg-white/20 backdrop-blur-md px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#F2B705] mb-2 border border-white/20">
-                                        {service.badge}
-                                    </span>
-                                    <h3 className="text-lg font-bold mb-1.5">{service.title}</h3>
-                                    <p className="text-xs text-white/85 leading-relaxed">{service.desc}</p>
-                                </div>
-                            </a>
-                        ))}
-                    </div>
-                </section>
-
-
-                {/* ========================================================
-                    ISLAND 3: VIDEO PROFIL RESMI — FLOATING GLASS PLAYER
-                    ======================================================== */}
-                <section id="video" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/30 backdrop-blur-3xl border border-white/60 p-8 sm:p-14 lg:p-20 shadow-[0_12px_40px_rgba(10,77,46,0.04)]">
-                    
-                    {/* Header Video yang Menarik & Berwibawa */}
-                    <div className="max-w-3xl mb-8 sm:mb-10">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-emerald-900/10 text-emerald-800 text-xs font-bold tracking-wider uppercase mb-3 shadow-xs">
-                            <span className="w-2 h-2 rounded-full bg-[#0F7B45] animate-pulse"></span>
-                            Dokumentasi & Tur Fasilitas
-                        </div>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0E1A14] leading-[1.15]">
-                            Melihat Lebih Dekat <br className="hidden sm:inline" />
-                            <span className="text-[#0A4D2E]">Pelayanan & Fasilitas Medis Kami</span>
-                        </h2>
-                    </div>
-
-                    {/* Frame Video: Lebar Maksimal Megah (Full Width Pulau) + Bayangan Melayang */}
-                    <div className="relative w-full mx-auto my-4">
-                        
-                        {/* Floor Shadow Realistis di Bawah Video */}
-                        <div className="absolute -bottom-8 inset-x-8 sm:inset-x-14 h-28 bg-black/60 blur-3xl rounded-full -z-10 pointer-events-none"></div>
-                        <div className="absolute -bottom-4 inset-x-16 sm:inset-x-24 h-20 bg-[#0A4D2E]/40 blur-2xl rounded-full -z-10 pointer-events-none"></div>
-
-                        {/* Player Video Langsung (Full-Width, Border Hairline Kaca Presisi) */}
-                        <div className="relative overflow-hidden rounded-[2.5rem] sm:rounded-[3.25rem] bg-black shadow-[0_35px_80px_-15px_rgba(0,0,0,0.6)] border border-white/25 w-full" style={{ aspectRatio: '16/9' }}>
-                            <iframe 
-                                src={`https://www.youtube.com/embed/${youtubeVideos[activeVideoTab].id}?rel=0&modestbranding=1`}
-                                title={youtubeVideos[activeVideoTab].title}
-                                className="absolute inset-0 w-full h-full border-0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                allowFullScreen
-                            />
-                        </div>
-
-                    </div>
-
-                    {/* Switcher Tabs Video Minimalis & Sejajar Presisi dengan Video */}
-                    <div className="mt-5 flex items-center justify-between gap-4 w-full px-1">
-                        <div className="inline-flex p-1 rounded-full bg-white/70 backdrop-blur-xl border border-white/80 shadow-xs">
-                            {youtubeVideos.map((video, idx) => (
-                                <button 
-                                    key={idx}
-                                    onClick={() => handleTabChange(idx)}
-                                    className={`rounded-full px-4 sm:px-5 py-1.5 text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
-                                        activeVideoTab === idx 
-                                            ? 'bg-[#0A4D2E] text-white shadow-xs' 
-                                            : 'text-[#4A5D52] hover:text-[#0A4D2E] hover:bg-white/60'
-                                    }`}
-                                >
-                                    Video {idx + 1}
-                                </button>
-                            ))}
-                        </div>
-
-                        <a 
-                            href={youtubeVideos[activeVideoTab].originalLink}
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0F7B45] hover:text-[#0A4D2E] transition-colors group"
-                        >
-                            <span>Tonton di YouTube</span>
-                            <ExternalLink className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </a>
-                    </div>
-                </section>
-
-
-                {/* ========================================================
                     ISLAND: PROFIL INSTITUSI — VISI, MISI, TUJUAN & MOTTO
                     ======================================================== */}
                 <section id="profil" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/30 backdrop-blur-3xl border border-white/60 p-8 sm:p-14 lg:p-20 shadow-[0_20px_50px_rgba(10,77,46,0.08)]">
@@ -1426,276 +1280,596 @@ export default function App() {
 
 
                 {/* ========================================================
-                    ISLAND 4: STANDAR MEDIS — RADIAL LAYOUT & ROTATING RADAR
+                    ISLAND: VIDEO PROFIL RESMI — FLOATING GLASS PLAYER
                     ======================================================== */}
-                <section id="standar" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/30 backdrop-blur-3xl border border-white/60 p-8 sm:p-14 lg:p-20 shadow-[0_12px_40px_rgba(10,77,46,0.04)]">
+                <section id="video" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/30 backdrop-blur-3xl border border-white/60 p-8 sm:p-14 lg:p-20 shadow-[0_12px_40px_rgba(10,77,46,0.04)]">
                     
-                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/60 backdrop-blur-md px-3.5 py-1 text-xs font-bold text-[#0F7B45] border border-white/60">
-                        <Activity className="size-3.5" />
-                        Standar Medis
-                    </span>
-                    <h2 className="mt-3.5 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0E1A14] max-w-2xl">
-                        Layanan terpadu untuk setiap kebutuhan pasien
-                    </h2>
+                    {/* Header Video yang Menarik & Berwibawa */}
+                    <div className="max-w-3xl mb-8 sm:mb-10">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-emerald-900/10 text-emerald-800 text-xs font-bold tracking-wider uppercase mb-3 shadow-xs">
+                            <span className="w-2 h-2 rounded-full bg-[#0F7B45] animate-pulse"></span>
+                            Dokumentasi & Tur Fasilitas
+                        </div>
+                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0E1A14] leading-[1.15]">
+                            Melihat Lebih Dekat <br className="hidden sm:inline" />
+                            <span className="text-[#0A4D2E]">Pelayanan & Fasilitas Medis Kami</span>
+                        </h2>
+                    </div>
 
-                    {/* Radial Layout dengan Radar Berputar */}
-                    <div className="relative mt-12 grid min-h-[580px] place-items-center lg:block">
+                    {/* Frame Video: Lebar Maksimal Megah (Full Width Pulau) + Bayangan Melayang */}
+                    <div className="relative w-full mx-auto my-4">
                         
-                        {/* Lingkaran Konsentris Berputar (Radar Motion) */}
-                        <div className="pointer-events-none absolute left-1/2 top-1/2 hidden size-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#0F7B45]/20 animate-spin-slow lg:block"></div>
-                        <div className="pointer-events-none absolute left-1/2 top-1/2 hidden size-[780px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-slate-200/70 lg:block"></div>
+                        {/* Floor Shadow Realistis di Bawah Video */}
+                        <div className="absolute -bottom-8 inset-x-8 sm:inset-x-14 h-28 bg-black/60 blur-3xl rounded-full -z-10 pointer-events-none"></div>
+                        <div className="absolute -bottom-4 inset-x-16 sm:inset-x-24 h-20 bg-[#0A4D2E]/40 blur-2xl rounded-full -z-10 pointer-events-none"></div>
 
-                        {/* Pusat Inti (Core Circle Video Detak Jantung — Bervolume Lebih Lebar dengan Pendaran Hijau Seperti Foto) */}
-                        <div className="relative z-10 mx-auto mb-8 flex items-center justify-center lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:mb-0 pointer-events-none">
-                            {/* Pendaran Aura Hijau Bulat Seperti Foto Awal */}
-                            <div className="absolute size-[380px] sm:size-[450px] rounded-full animate-pulse-glow bg-[#7CD66B]/35 blur-3xl pointer-events-none"></div>
-                            <div className="absolute size-[320px] sm:size-[380px] rounded-full bg-[#0F7B45]/25 blur-2xl pointer-events-none"></div>
-                            <TransparentHeartbeat />
+                        {/* Player Video Langsung (Full-Width, Border Hairline Kaca Presisi) */}
+                        <div className="relative overflow-hidden rounded-[2.5rem] sm:rounded-[3.25rem] bg-black shadow-[0_35px_80px_-15px_rgba(0,0,0,0.6)] border border-white/25 w-full" style={{ aspectRatio: '16/9' }}>
+                            <iframe 
+                                src={`https://www.youtube.com/embed/${youtubeVideos[activeVideoTab].id}?rel=0&modestbranding=1`}
+                                title={youtubeVideos[activeVideoTab].title}
+                                className="absolute inset-0 w-full h-full border-0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowFullScreen
+                            />
                         </div>
 
-                        {/* 4 Kartu Layanan — Murni Glassmorphism Transparan 80% (Garis Radar & Warna Hijau Tembus Pandang) */}
-                        {[
-                            { 
-                                pos: 'lg:top-[5%] lg:left-[2%]', 
-                                title: 'Skrining Kegawatdaruratan', 
-                                desc: 'Cek kondisi mandiri secara cepat: tentukan apakah perlu penanganan IGD, rawat jalan, atau cukup telekonsultasi.' 
-                            },
-                            { 
-                                pos: 'lg:top-[5%] lg:right-[2%]', 
-                                title: 'Laboratorium Cepat', 
-                                desc: 'Pemeriksaan glukosa darah, asam urat, dan kolesterol dengan sampel darah kapiler berakurasi tinggi seketika.' 
-                            },
-                            { 
-                                pos: 'lg:bottom-[5%] lg:left-[4%]', 
-                                title: 'Direct WhatsApp Terintegrasi', 
-                                desc: 'Form keluhan digital langsung tersambung ke meja dokter tanpa perlu mengulang ketik biodata pasien.' 
-                            },
-                            { 
-                                pos: 'lg:bottom-[5%] lg:right-[4%]', 
-                                title: 'Tindakan Steril Bedah Minor', 
-                                desc: 'Ekstraksi kuku, bedah mata ikan, dan rawat luka dengan paket instrumen steril autoklaf sekali pakai.' 
-                            },
-                        ].map((item, i) => (
-                            <div 
-                                key={i} 
-                                className={`group z-20 max-w-[310px] sm:max-w-[335px] rounded-[2rem] p-6 sm:p-7 backdrop-blur-2xl bg-white/20 hover:bg-white/30 border border-white/80 border-b-emerald-900/10 shadow-[0_16px_40px_rgba(10,77,46,0.08),inset_0_1.5px_2px_rgba(255,255,255,0.95)] transition-all duration-300 hover:scale-105 hover:border-white lg:absolute ${item.pos} mb-4 lg:mb-0`}
-                            >
-                                <h3 className="mb-2 flex items-center gap-2.5 text-base sm:text-lg font-black text-[#0E1A14] tracking-tight">
-                                    <span className="size-2.5 shrink-0 rounded-full bg-[#0F7B45] ring-4 ring-[#7CD66B]/40"></span>
-                                    {item.title}
-                                </h3>
-                                <p className="text-xs sm:text-[13px] text-[#2E4035] leading-relaxed font-semibold">{item.desc}</p>
-                                <a href="#jadwal" className="mt-3.5 inline-flex items-center gap-1.5 font-bold text-xs sm:text-sm text-[#0F7B45] group-hover:text-[#0A4D2E] transition">
-                                    <span>Selengkapnya</span>
-                                    <Plus className="size-3.5 transition-transform group-hover:rotate-90" />
-                                </a>
-                            </div>
-                        ))}
+                    </div>
+
+                    {/* Switcher Tabs Video Minimalis & Sejajar Presisi dengan Video */}
+                    <div className="mt-5 flex items-center justify-between gap-4 w-full px-1">
+                        <div className="inline-flex p-1 rounded-full bg-white/70 backdrop-blur-xl border border-white/80 shadow-xs">
+                            {youtubeVideos.map((video, idx) => (
+                                <button 
+                                    key={idx}
+                                    onClick={() => handleTabChange(idx)}
+                                    className={`rounded-full px-4 sm:px-5 py-1.5 text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+                                        activeVideoTab === idx 
+                                            ? 'bg-[#0A4D2E] text-white shadow-xs' 
+                                            : 'text-[#4A5D52] hover:text-[#0A4D2E] hover:bg-white/60'
+                                    }`}
+                                >
+                                    Video {idx + 1}
+                                </button>
+                            ))}
+                        </div>
+
+                        <a 
+                            href={youtubeVideos[activeVideoTab].originalLink}
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0F7B45] hover:text-[#0A4D2E] transition-colors group"
+                        >
+                            <span>Tonton di YouTube</span>
+                            <ExternalLink className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </a>
                     </div>
                 </section>
 
 
                 {/* ========================================================
-                    ISLAND 5: SOLUSI PASIEN — MODERN BENTO GRID + ULTRA GLASSIFY
+                    ISLAND: STRUKTUR ORGANISASI RESMI SK REKTOR (TENTANG KAMI)
                     ======================================================== */}
-                <section id="solusi" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/30 backdrop-blur-3xl border border-white/60 p-8 sm:p-14 lg:p-20 shadow-[0_12px_40px_rgba(10,77,46,0.04)]">
+                <section id="struktur" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/30 backdrop-blur-3xl border border-white/60 p-8 sm:p-14 lg:p-20 shadow-[0_20px_50px_rgba(10,77,46,0.08)]">
                     
-                    {/* Ambient Glow Orbs behind Cards */}
-                    <div className="pointer-events-none absolute -top-24 -left-20 size-80 rounded-full bg-emerald-400/15 blur-3xl" aria-hidden="true" />
-                    <div className="pointer-events-none absolute -bottom-28 -right-20 size-96 rounded-full bg-teal-400/15 blur-3xl" aria-hidden="true" />
-
-                    {/* Section Header */}
-                    <div className="relative z-10 mb-10">
-                        <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/70 backdrop-blur-md px-3.5 py-1 text-xs font-bold text-[#0F7B45] border border-white/80 shadow-xs">
-                            <HeartPulse className="size-3.5 text-[#0F7B45]" />
-                            Solusi Pasien
+                    <div className="max-w-3xl mb-10">
+                        <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/70 backdrop-blur-md px-3.5 py-1 text-xs font-bold text-[#0F7B45] border border-white/80 shadow-xs mb-3">
+                            <Users className="size-3.5 text-[#0F7B45]" />
+                            Tata Kelola Faskes Resmi UNUSA
                         </span>
-                        <h2 className="mt-3.5 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0E1A14]">
-                            Siapa pun Anda, ada layanan yang sesuai
+                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-[#0E1A14] leading-[1.15]">
+                            Struktur Organisasi & <br className="hidden sm:inline" />
+                            <span className="text-[#0A4D2E]">Tata Kelola Faskes</span>
                         </h2>
+                        <p className="mt-3.5 text-sm sm:text-base text-[#5B6B62] leading-relaxed">
+                            Bagan kepemimpinan medis dan manajerial operasional Klinik Pratama Universitas Nahdlatul Ulama Surabaya sesuai Surat Keputusan (SK) Rektor UNUSA tertanggal 07 Oktober 2026.
+                        </p>
                     </div>
 
-                    {/* Bento Grid Layout (2-1 Top, 1-2 Bottom) */}
-                    <div className="relative z-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {/* BAGAN STRUKTUR ORGANISASI RESMI */}
+                    <div className="space-y-6">
+
+                        {/* Level 1: REKTOR */}
+                        <div className="mx-auto max-w-lg rounded-2xl bg-gradient-to-r from-[#06301D] to-[#0A4D2E] p-5 sm:p-6 text-white text-center shadow-lg border border-emerald-500/30">
+                            <span className="inline-block px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#F2B705] text-[#2A2000] mb-1.5">
+                                Pimpinan Tertinggi Universitas
+                            </span>
+                            <div className="text-xs font-bold text-emerald-200 uppercase tracking-wider">Rektor UNUSA</div>
+                            <h3 className="text-lg sm:text-xl font-heading font-black text-white mt-0.5">
+                                Prof. Dr. Ir. Tri Yogi Yuwono, DEA, IPU, ASEAN.Eng.
+                            </h3>
+                        </div>
+
+                        {/* Connector Line */}
+                        <div className="mx-auto h-6 w-0.5 bg-[#0F7B45]/40"></div>
+
+                        {/* Level 2: KEPALA KLINIK */}
+                        <div className="mx-auto max-w-md rounded-2xl bg-white/90 backdrop-blur-xl p-4 sm:p-5 text-center shadow-md border border-emerald-900/10">
+                            <span className="inline-block px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-[#0A5C36] mb-1">
+                                Pimpinan Institusi Faskes
+                            </span>
+                            <div className="text-xs font-bold text-[#0F7B45] uppercase tracking-wider">Kepala Klinik</div>
+                            <h4 className="text-base sm:text-lg font-heading font-black text-[#0E1A14]">
+                                dr. Paramita Sari, M.Sc
+                            </h4>
+                        </div>
+
+                        {/* Connector Line */}
+                        <div className="mx-auto h-6 w-0.5 bg-[#0F7B45]/40"></div>
+
+                        {/* Level 3: PENANGGUNG JAWAB PELAYANAN */}
+                        <div className="mx-auto max-w-md rounded-2xl bg-white/90 backdrop-blur-xl p-4 sm:p-5 text-center shadow-md border border-emerald-900/10">
+                            <div className="text-xs font-bold text-[#0F7B45] uppercase tracking-wider">Penanggung Jawab Pelayanan</div>
+                            <h4 className="text-base sm:text-lg font-heading font-black text-[#0E1A14]">
+                                dr. Paramita Sari, M.Sc
+                            </h4>
+                        </div>
+
+                        {/* Connector Line */}
+                        <div className="mx-auto h-6 w-0.5 bg-[#0F7B45]/40"></div>
+
+                        {/* Level 4: PENANGGUNG JAWAB OPERASIONAL & TIM MUTU */}
+                        <div className="mx-auto max-w-4xl grid md:grid-cols-12 gap-5 items-center">
+                            
+                            {/* Tim Mutu (Staff Khusus Penjaminan Mutu & Akreditasi) */}
+                            <div className="md:col-span-5 rounded-2xl bg-amber-50/90 border border-amber-200/90 p-5 shadow-sm">
+                                <div className="flex items-center gap-2 mb-2">
+                                    <span className="size-2 rounded-full bg-amber-500 animate-pulse"></span>
+                                    <span className="text-xs font-black uppercase tracking-wider text-amber-900">Tim Mutu Faskes</span>
+                                </div>
+                                <div className="space-y-1.5 text-xs text-[#0E1A14] font-semibold">
+                                    <div className="flex items-start gap-1.5">
+                                        <span className="text-amber-800 font-bold">1.</span>
+                                        <span>drg. Umi Hanik, M.Kes.</span>
+                                    </div>
+                                    <div className="flex items-start gap-1.5">
+                                        <span className="text-amber-800 font-bold">2.</span>
+                                        <span>Imamatul Faizah, S.Kep.Ns., M.Tr.Kep</span>
+                                    </div>
+                                </div>
+                                <div className="mt-2.5 pt-2 border-t border-amber-200/60 text-[10px] text-amber-800/80 font-bold">
+                                    Pengendalian Mutu Pelayanan & Akreditasi Paripurna
+                                </div>
+                            </div>
+
+                            {/* Penanggung Jawab Operasional */}
+                            <div className="md:col-span-7 rounded-2xl bg-gradient-to-br from-[#0A4D2E] to-[#0F7B45] p-5 text-white shadow-lg border border-emerald-400/30">
+                                <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/20 text-[#F2B705] mb-1">
+                                    Operasional & Layanan
+                                </span>
+                                <div className="text-xs font-bold text-emerald-100 uppercase tracking-wider">Penanggung Jawab Operasional</div>
+                                <h4 className="text-lg font-heading font-black text-white mt-0.5">
+                                    dr. David Sajid Muhammad
+                                </h4>
+                                <p className="mt-1 text-xs text-emerald-100/90">
+                                    Dokter Penanggung Jawab Teknis Faskes BPJS FKTP 0217B166
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* Connector Line ke 4 Unit */}
+                        <div className="mx-auto h-8 w-0.5 bg-[#0F7B45]/40"></div>
+
+                        {/* Level 5: 4 UNIT PELAKSANA TEKNIS */}
+                        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                            
+                            {/* Unit 1: Pelayanan Medis */}
+                            <div className="rounded-2xl bg-white/90 backdrop-blur-xl p-5 border border-emerald-900/10 shadow-md flex flex-col justify-between hover:shadow-lg transition">
+                                <div>
+                                    <div className="text-[10px] font-black uppercase tracking-wider text-[#0F7B45] bg-emerald-50 px-2.5 py-1 rounded-md inline-block mb-2">
+                                        Unit 1
+                                    </div>
+                                    <h5 className="text-sm font-black text-[#0E1A14] leading-snug">
+                                        Unit Pelayanan Medis
+                                    </h5>
+                                    <div className="mt-1 text-xs font-bold text-[#0A5C36]">
+                                        PJ: dr. David Sajid Muhammad
+                                    </div>
+
+                                    <div className="mt-3 pt-3 border-t border-slate-100 space-y-2 text-[11px] text-[#2E4035]">
+                                        <div>
+                                            <span className="font-bold text-[#0E1A14] block">Dokter Umum:</span>
+                                            <div className="pl-2 space-y-0.5 text-slate-700">
+                                                <div>a) dr. Paramita Sari, M.Sc</div>
+                                                <div>b) dr. David Sajid Muhammad</div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <span className="font-bold text-[#0E1A14] block">Dokter Gigi:</span>
+                                            <div className="pl-2 text-slate-700">drg. Dhiya Atika</div>
+                                        </div>
+                                        <div>
+                                            <span className="font-bold text-[#0E1A14] block">Perawat:</span>
+                                            <div className="pl-2 space-y-0.5 text-slate-700">
+                                                <div>a) Dr. Eppy Setiyowati, SPd., S.Kep., M.Kes</div>
+                                                <div>b) Arif Rahman Saleh, S.Kep</div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <span className="font-bold text-[#0E1A14] block">Bidan:</span>
+                                            <div className="pl-2 text-slate-700">Yati Isnaini Safitri, SST., Bdn., M.Kes.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Unit 2: Farmasi */}
+                            <div className="rounded-2xl bg-white/90 backdrop-blur-xl p-5 border border-emerald-900/10 shadow-md flex flex-col justify-between hover:shadow-lg transition">
+                                <div>
+                                    <div className="text-[10px] font-black uppercase tracking-wider text-[#0F7B45] bg-emerald-50 px-2.5 py-1 rounded-md inline-block mb-2">
+                                        Unit 2
+                                    </div>
+                                    <h5 className="text-sm font-black text-[#0E1A14] leading-snug">
+                                        Unit Farmasi
+                                    </h5>
+                                    <div className="mt-1 text-xs font-bold text-[#0A5C36]">
+                                        PJ: Lubna Luk Luk, S.Si, Apt.
+                                    </div>
+
+                                    <div className="mt-3 pt-3 border-t border-slate-100 space-y-2 text-[11px] text-[#2E4035]">
+                                        <div>
+                                            <span className="font-bold text-[#0E1A14] block">Tenaga Teknis Kefarmasian:</span>
+                                            <div className="pl-2 text-slate-700 mt-0.5">
+                                                Rista Ria Puspita, A.Md.Far.
+                                            </div>
+                                        </div>
+                                        <div className="text-[10px] text-slate-500 pt-2 leading-relaxed">
+                                            Pengelolaan resep obat, formularium nasional BPJS, dan penyimpanan sediaan farmasi terstandar.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Unit 3: Administrator & Pendaftaran */}
+                            <div className="rounded-2xl bg-white/90 backdrop-blur-xl p-5 border border-emerald-900/10 shadow-md flex flex-col justify-between hover:shadow-lg transition">
+                                <div>
+                                    <div className="text-[10px] font-black uppercase tracking-wider text-[#0F7B45] bg-emerald-50 px-2.5 py-1 rounded-md inline-block mb-2">
+                                        Unit 3
+                                    </div>
+                                    <h5 className="text-sm font-black text-[#0E1A14] leading-snug">
+                                        Unit Administrator & Pendaftaran
+                                    </h5>
+                                    <div className="mt-1 text-xs font-bold text-[#0A5C36]">
+                                        PJ: Arif Rahman Saleh, S.Kep
+                                    </div>
+
+                                    <div className="mt-3 pt-3 border-t border-slate-100 space-y-2 text-[11px] text-[#2E4035]">
+                                        <div>
+                                            <span className="font-bold text-[#0E1A14] block">1. Rekam Medis:</span>
+                                            <div className="pl-2 text-slate-700">Akmal Fahrizal, S.Kep., Ners</div>
+                                        </div>
+                                        <div>
+                                            <span className="font-bold text-[#0E1A14] block">2. IT & SIM Klinik:</span>
+                                            <div className="pl-2 text-slate-700">Abu Bakar, S.Kom.</div>
+                                        </div>
+                                        <div className="text-[10px] text-slate-500 pt-2 leading-relaxed">
+                                            Pencatatan rekam medis elektronik, bridging BPJS P-Care & Mobile JKN, dan infrastruktur SIM.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Unit 4: Umum */}
+                            <div className="rounded-2xl bg-white/90 backdrop-blur-xl p-5 border border-emerald-900/10 shadow-md flex flex-col justify-between hover:shadow-lg transition">
+                                <div>
+                                    <div className="text-[10px] font-black uppercase tracking-wider text-[#0F7B45] bg-emerald-50 px-2.5 py-1 rounded-md inline-block mb-2">
+                                        Unit 4
+                                    </div>
+                                    <h5 className="text-sm font-black text-[#0E1A14] leading-snug">
+                                        Unit Umum & Penunjang
+                                    </h5>
+                                    <div className="mt-1 text-xs font-bold text-[#0A5C36]">
+                                        PJ: Rukayani, S.E., M.M
+                                    </div>
+
+                                    <div className="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-[11px] text-[#2E4035]">
+                                        <div>
+                                            <span className="font-bold text-[#0E1A14] block">1. Kesehatan Lingkungan:</span>
+                                            <div className="pl-2 text-slate-700">Yauwan Tobing Lukiyono, S.S.T., M.T</div>
+                                        </div>
+                                        <div>
+                                            <span className="font-bold text-[#0E1A14] block">2. Sarana Prasarana:</span>
+                                            <div className="pl-2 text-slate-700">Tri Atmoko, S.E., M.M</div>
+                                        </div>
+                                        <div>
+                                            <span className="font-bold text-[#0E1A14] block">3. Security:</span>
+                                            <div className="pl-2 text-slate-700">Deny Yuli Purwadi</div>
+                                        </div>
+                                        <div>
+                                            <span className="font-bold text-[#0E1A14] block">4. Cleaning Service:</span>
+                                            <div className="pl-2 text-slate-700">Zainal Arifin</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        {/* Footer Catatan SK */}
+                        <div className="rounded-2xl bg-white/70 p-4 border border-white/90 text-center shadow-xs">
+                            <span className="text-xs font-bold text-[#5B6B62]">
+                                📜 Bagan struktur organisasi disahkan berdasarkan SK Rektor Universitas Nahdlatul Ulama Surabaya Tanggal 07 Oktober 2026.
+                            </span>
+                        </div>
+
+                    </div>
+                </section>
+
+
+                {/* ========================================================
+                    ISLAND: LAYANAN KLINIK — JANTUNG 3D DENGAN 8 LAYANAN MEDIS (OPSI A: 4 KIRI & 4 KANAN)
+                    ======================================================== */}
+                <section id="layanan" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/30 backdrop-blur-3xl border border-white/60 p-8 sm:p-14 lg:p-20 shadow-[0_12px_40px_rgba(10,77,46,0.04)]">
+                    
+                    <div className="mb-10 text-center sm:text-left max-w-3xl">
+                        <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/70 backdrop-blur-md px-3.5 py-1 text-xs font-bold text-[#0F7B45] border border-white/80 shadow-xs mb-3">
+                            <HeartPulse className="size-3.5 text-[#0F7B45]" />
+                            Layanan Medis Klinik Pratama UNUSA
+                        </span>
+                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-[#0E1A14] leading-[1.15]">
+                            Layanan Klinik Terpadu & <br className="hidden sm:inline" />
+                            <span className="text-[#0A4D2E]">Berstandar Akreditasi</span>
+                        </h2>
+                        <p className="mt-3 text-sm sm:text-base text-[#5B6B62] leading-relaxed">
+                            8 layanan klinis komprehensif berbasis bukti untuk seluruh pasien umum, peserta BPJS Kesehatan, dan sivitas akademika UNUSA.
+                        </p>
+                    </div>
+
+                    {/* OPSI A: 4 KARTU KIRI - JANTUNG 3D DI TENGAH - 4 KARTU KANAN */}
+                    <div className="grid lg:grid-cols-12 items-center gap-6">
                         
-                        {/* BENTO CARD 1: Civitas Akademika UNUSA (Featured - 2 Columns) */}
-                        <div className="group relative overflow-hidden rounded-[2.5rem] bg-white/45 hover:bg-white/65 backdrop-blur-2xl p-7 sm:p-9 border border-white/80 shadow-[0_12px_36px_rgba(10,77,46,0.06),inset_0_1.5px_2px_rgba(255,255,255,0.95)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_rgba(10,77,46,0.12)] flex flex-col justify-between sm:col-span-2 lg:col-span-2 min-h-[260px]">
-                            <div>
-                                <div className="flex items-center justify-between gap-4 mb-5">
-                                    <div className="size-12 rounded-2xl bg-gradient-to-br from-[#0A5C36] via-[#1FA45B] to-[#7CD66B] text-white flex items-center justify-center shadow-lg shadow-[#0A5C36]/25 transition-transform duration-300 group-hover:scale-110">
-                                        <GraduationCap className="size-6 text-white" />
+                        {/* KOLOM KIRI (4 Layanan: Pengobatan Umum, KB Injeksi, Rawat Luka, Laboratorium Sederhana) */}
+                        <div className="lg:col-span-4 space-y-4 order-2 lg:order-1">
+                            {medicalServicesLeft.map((svc) => {
+                                const IconComponent = svc.icon;
+                                return (
+                                    <div 
+                                        key={svc.id}
+                                        className="group rounded-2xl sm:rounded-3xl p-5 sm:p-6 backdrop-blur-2xl bg-white/50 hover:bg-white/90 border border-white/80 shadow-[0_12px_32px_rgba(10,77,46,0.06),inset_0_1.5px_2px_rgba(255,255,255,0.95)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                                    >
+                                        <div className="flex items-start justify-between gap-3 mb-2.5">
+                                            <div className="size-10 rounded-xl bg-gradient-to-br from-[#0A5C36] to-[#1FA45B] text-white flex items-center justify-center shadow-md shadow-[#0A5C36]/20 transition-transform duration-300 group-hover:scale-110">
+                                                <IconComponent className="size-5 text-white" />
+                                            </div>
+                                            <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#0F7B45] border border-emerald-200/60 shadow-xs">
+                                                {svc.badge}
+                                            </span>
+                                        </div>
+                                        <h3 className="text-base sm:text-lg font-heading font-black text-[#0E1A14] tracking-tight mb-1.5 group-hover:text-[#0A5C36] transition-colors">
+                                            {svc.title}
+                                        </h3>
+                                        <p className="text-xs sm:text-[13px] text-[#5B6B62] leading-relaxed">
+                                            {svc.desc}
+                                        </p>
+                                        <a 
+                                            href={`https://wa.me/6282141190600?text=${encodeURIComponent(svc.waMsg)}`}
+                                            target="_blank" 
+                                            rel="noreferrer"
+                                            className="mt-3.5 inline-flex items-center gap-1.5 font-bold text-xs text-[#0F7B45] group-hover:text-[#0A4D2E] transition"
+                                        >
+                                            <span>Konsultasi Layanan</span>
+                                            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                                        </a>
                                     </div>
-                                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-emerald-50 text-[#0F7B45] border border-emerald-200/60 shadow-xs">
-                                        <span className="size-1.5 rounded-full bg-[#0F7B45] animate-pulse" />
-                                        Prioritas Kampus
-                                    </span>
-                                </div>
-                                <h3 className="text-xl sm:text-2xl font-black text-[#0E1A14] tracking-tight mb-2.5">
-                                    Civitas Akademika UNUSA
-                                </h3>
-                                <p className="text-sm text-[#5B6B62] leading-relaxed max-w-2xl mb-6">
-                                    Fasilitas kesehatan primer terpadu khusus mahasiswa, dosen, dan tenaga kependidikan UNUSA. Cukup tunjukkan KTM atau NIDN aktif untuk mendapatkan kemudahan penanganan medis langsung dan tarif khusus sivitas.
-                                </p>
+                                );
+                            })}
+                        </div>
+
+                        {/* KOLOM TENGAH: JANTUNG 3D BERPUTAR DENGAN AMBIENT RADAR & GLOW */}
+                        <div className="lg:col-span-4 flex flex-col items-center justify-center relative min-h-[460px] sm:min-h-[520px] lg:min-h-[580px] order-1 lg:order-2">
+                            
+                            {/* Lingkaran Konsentris Radar Berputar */}
+                            <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[340px] sm:size-[420px] rounded-full border border-dashed border-[#0F7B45]/25 animate-spin-slow"></div>
+                            <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[440px] sm:size-[520px] rounded-full border border-slate-200/80"></div>
+
+                            {/* Pendaran Aura Hijau Bulat */}
+                            <div className="absolute size-[300px] sm:size-[360px] rounded-full animate-pulse-glow bg-[#7CD66B]/35 blur-3xl pointer-events-none"></div>
+                            <div className="absolute size-[240px] sm:size-[300px] rounded-full bg-[#0F7B45]/25 blur-2xl pointer-events-none"></div>
+
+                            {/* Video Canvas Jantung 3D Transparan */}
+                            <div className="relative z-10 pointer-events-none">
+                                <TransparentHeartbeat />
                             </div>
 
-                            <div className="pt-4 border-t border-emerald-900/10 flex flex-wrap items-center justify-between gap-3">
-                                <div className="flex flex-wrap items-center gap-2">
-                                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0E1A14] bg-white/70 px-3 py-1 rounded-xl border border-white shadow-xs">
-                                        <CheckCircle2 className="size-3.5 text-[#0F7B45]" />
-                                        Tarif Khusus Sivitas
-                                    </span>
-                                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0E1A14] bg-white/70 px-3 py-1 rounded-xl border border-white shadow-xs">
-                                        <CheckCircle2 className="size-3.5 text-[#0F7B45]" />
-                                        Surat Sakit Resmi Terverifikasi
-                                    </span>
-                                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0E1A14] bg-white/70 px-3 py-1 rounded-xl border border-white shadow-xs">
-                                        <CheckCircle2 className="size-3.5 text-[#0F7B45]" />
-                                        Dekat Kampus A & B
-                                    </span>
-                                </div>
-                                <a href="https://wa.me/6282141190600?text=Halo%20Admin%20Klinik%20UNUSA,%20saya%20mahasiswa/dosen%20UNUSA%20ingin%20konsultasi"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   className="inline-flex items-center gap-1 text-xs font-bold text-[#0F7B45] group-hover:translate-x-0.5 transition-transform">
-                                    Alur Kampus <ArrowUpRight className="size-3.5" />
-                                </a>
+                            {/* Badge Status di Bawah Jantung */}
+                            <div className="relative z-20 mt-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-white text-xs font-black text-[#0A5C36] shadow-lg flex items-center gap-2">
+                                <HeartPulse className="size-4 text-rose-500 animate-pulse" />
+                                <span>Pusat Layanan Medis Terpadu</span>
                             </div>
                         </div>
 
-                        {/* BENTO CARD 2: Pasien BPJS Kesehatan (1 Column) */}
-                        <div className="group relative overflow-hidden rounded-[2.5rem] bg-white/45 hover:bg-white/65 backdrop-blur-2xl p-7 sm:p-9 border border-white/80 shadow-[0_12px_36px_rgba(10,77,46,0.06),inset_0_1.5px_2px_rgba(255,255,255,0.95)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_rgba(10,77,46,0.12)] flex flex-col justify-between sm:col-span-1 lg:col-span-1 min-h-[260px]">
-                            <div>
-                                <div className="flex items-center justify-between gap-4 mb-5">
-                                    <div className="size-12 rounded-2xl bg-gradient-to-br from-[#0F7B45] to-[#34A853] text-white flex items-center justify-center shadow-lg shadow-[#0F7B45]/25 transition-transform duration-300 group-hover:scale-110">
-                                        <ShieldCheck className="size-6 text-white" />
+                        {/* KOLOM KANAN (4 Layanan: Operasi Kecil, Pengeluaran Benda Asing, Nebulizer, Dan Lain Sebagainya) */}
+                        <div className="lg:col-span-4 space-y-4 order-3">
+                            {medicalServicesRight.map((svc) => {
+                                const IconComponent = svc.icon;
+                                return (
+                                    <div 
+                                        key={svc.id}
+                                        className="group rounded-2xl sm:rounded-3xl p-5 sm:p-6 backdrop-blur-2xl bg-white/50 hover:bg-white/90 border border-white/80 shadow-[0_12px_32px_rgba(10,77,46,0.06),inset_0_1.5px_2px_rgba(255,255,255,0.95)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                                    >
+                                        <div className="flex items-start justify-between gap-3 mb-2.5">
+                                            <div className="size-10 rounded-xl bg-gradient-to-br from-[#0F7B45] to-[#34A853] text-white flex items-center justify-center shadow-md shadow-[#0F7B45]/20 transition-transform duration-300 group-hover:scale-110">
+                                                <IconComponent className="size-5 text-white" />
+                                            </div>
+                                            <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#0F7B45] border border-emerald-200/60 shadow-xs">
+                                                {svc.badge}
+                                            </span>
+                                        </div>
+                                        <h3 className="text-base sm:text-lg font-heading font-black text-[#0E1A14] tracking-tight mb-1.5 group-hover:text-[#0A5C36] transition-colors">
+                                            {svc.title}
+                                        </h3>
+                                        <p className="text-xs sm:text-[13px] text-[#5B6B62] leading-relaxed">
+                                            {svc.desc}
+                                        </p>
+                                        <a 
+                                            href={`https://wa.me/6282141190600?text=${encodeURIComponent(svc.waMsg)}`}
+                                            target="_blank" 
+                                            rel="noreferrer"
+                                            className="mt-3.5 inline-flex items-center gap-1.5 font-bold text-xs text-[#0F7B45] group-hover:text-[#0A4D2E] transition"
+                                        >
+                                            <span>Konsultasi Layanan</span>
+                                            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                                        </a>
                                     </div>
-                                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-emerald-50 text-[#0F7B45] border border-emerald-200/60 shadow-xs">
-                                        <span className="size-1.5 rounded-full bg-[#0F7B45]" />
-                                        Faskes Resmi
-                                    </span>
-                                </div>
-                                <h3 className="text-xl sm:text-2xl font-black text-[#0E1A14] tracking-tight mb-2.5">
-                                    Pasien BPJS Kesehatan
-                                </h3>
-                                <p className="text-sm text-[#5B6B62] leading-relaxed mb-6">
-                                    Faskes Tingkat Pertama (FKTP) resmi. Konsultasi dokter umum, obat formularium nasional, serta rujukan digital berjenjang via Mobile JKN.
-                                </p>
-                            </div>
-
-                            <div className="pt-4 border-t border-emerald-900/10 flex items-center justify-between gap-3">
-                                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0E1A14] bg-white/70 px-3 py-1 rounded-xl border border-white shadow-xs">
-                                    <CheckCircle2 className="size-3.5 text-[#0F7B45]" />
-                                    Rujukan RS Terpadu
-                                </span>
-                                <a href="https://wa.me/6282141190600?text=Halo%20Admin%20Klinik%20UNUSA,%20apakah%20bisa%20pindah%20faskes%20BPJS?"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   className="inline-flex items-center gap-1 text-xs font-bold text-[#0F7B45] group-hover:translate-x-0.5 transition-transform">
-                                    Cek BPJS <ArrowUpRight className="size-3.5" />
-                                </a>
-                            </div>
-                        </div>
-
-                        {/* BENTO CARD 3: Pasien Umum & Mandiri (1 Column) */}
-                        <div className="group relative overflow-hidden rounded-[2.5rem] bg-white/45 hover:bg-white/65 backdrop-blur-2xl p-7 sm:p-9 border border-white/80 shadow-[0_12px_36px_rgba(10,77,46,0.06),inset_0_1.5px_2px_rgba(255,255,255,0.95)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_rgba(10,77,46,0.12)] flex flex-col justify-between sm:col-span-1 lg:col-span-1 min-h-[260px]">
-                            <div>
-                                <div className="flex items-center justify-between gap-4 mb-5">
-                                    <div className="size-12 rounded-2xl bg-gradient-to-br from-[#0A5C36] via-[#1FA45B] to-[#7CD66B] text-white flex items-center justify-center shadow-lg shadow-[#0A5C36]/25 transition-transform duration-300 group-hover:scale-110">
-                                        <Stethoscope className="size-6 text-white" />
-                                    </div>
-                                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-emerald-50 text-[#0F7B45] border border-emerald-200/60 shadow-xs">
-                                        <span className="size-1.5 rounded-full bg-[#0F7B45]" />
-                                        Walk-In / Reservasi
-                                    </span>
-                                </div>
-                                <h3 className="text-xl sm:text-2xl font-black text-[#0E1A14] tracking-tight mb-2.5">
-                                    Pasien Umum & Mandiri
-                                </h3>
-                                <p className="text-sm text-[#5B6B62] leading-relaxed mb-6">
-                                    Layanan fleksibel tanpa batasan domisili. Datang langsung atau konsultasi awal via WhatsApp tanpa administrasi berbelit.
-                                </p>
-                            </div>
-
-                            <div className="pt-4 border-t border-emerald-900/10 flex items-center justify-between gap-3">
-                                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0E1A14] bg-white/70 px-3 py-1 rounded-xl border border-white shadow-xs">
-                                    <CheckCircle2 className="size-3.5 text-[#0F7B45]" />
-                                    Bebas Antrean Lama
-                                </span>
-                                <a href="https://wa.me/6282141190600?text=Halo%20Admin%20Klinik%20UNUSA,%20saya%20pasien%20umum%20ingin%20periksa"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   className="inline-flex items-center gap-1 text-xs font-bold text-[#0F7B45] group-hover:translate-x-0.5 transition-transform">
-                                    Daftar <ArrowUpRight className="size-3.5" />
-                                </a>
-                            </div>
-                        </div>
-
-                        {/* BENTO CARD 4: Tindakan Cepat & One-Day Care (Featured - 2 Columns) */}
-                        <div className="group relative overflow-hidden rounded-[2.5rem] bg-white/45 hover:bg-white/65 backdrop-blur-2xl p-7 sm:p-9 border border-white/80 shadow-[0_12px_36px_rgba(10,77,46,0.06),inset_0_1.5px_2px_rgba(255,255,255,0.95)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_rgba(10,77,46,0.12)] flex flex-col justify-between sm:col-span-2 lg:col-span-2 min-h-[260px]">
-                            <div>
-                                <div className="flex items-center justify-between gap-4 mb-5">
-                                    <div className="size-12 rounded-2xl bg-gradient-to-br from-[#0F7B45] via-[#1FA45B] to-[#7CD66B] text-white flex items-center justify-center shadow-lg shadow-[#0F7B45]/25 transition-transform duration-300 group-hover:scale-110">
-                                        <Activity className="size-6 text-white" />
-                                    </div>
-                                    <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-emerald-50 text-[#0F7B45] border border-emerald-200/60 shadow-xs">
-                                        <span className="size-1.5 rounded-full bg-[#0F7B45] animate-pulse" />
-                                        Siaga Tindakan
-                                    </span>
-                                </div>
-                                <h3 className="text-xl sm:text-2xl font-black text-[#0E1A14] tracking-tight mb-2.5">
-                                    Tindakan Cepat & One-Day Care
-                                </h3>
-                                <p className="text-sm text-[#5B6B62] leading-relaxed max-w-2xl mb-6">
-                                    Penanganan awal luka robek (hecting bedah minor steril), nebulizer untuk sesak napas akut, perawatan luka bakar ringan, serta observasi cairan medis harian dengan dokter jaga dan perawat terstandar.
-                                </p>
-                            </div>
-
-                            <div className="pt-4 border-t border-emerald-900/10 flex flex-wrap items-center justify-between gap-3">
-                                <div className="flex flex-wrap items-center gap-2">
-                                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0E1A14] bg-white/70 px-3 py-1 rounded-xl border border-white shadow-xs">
-                                        <CheckCircle2 className="size-3.5 text-[#0F7B45]" />
-                                        Alat Steril Autoklaf Sekali Pakai
-                                    </span>
-                                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0E1A14] bg-white/70 px-3 py-1 rounded-xl border border-white shadow-xs">
-                                        <CheckCircle2 className="size-3.5 text-[#0F7B45]" />
-                                        Nebulizer & Oksigen Siaga
-                                    </span>
-                                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0E1A14] bg-white/70 px-3 py-1 rounded-xl border border-white shadow-xs">
-                                        <CheckCircle2 className="size-3.5 text-[#0F7B45]" />
-                                        Ruang Observasi Tenang
-                                    </span>
-                                </div>
-                                <a href="https://wa.me/6282141190600?text=Halo%20Klinik%20UNUSA,%20butuh%20tindakan%20medis%20segera"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   className="inline-flex items-center gap-1 text-xs font-bold text-[#0F7B45] group-hover:translate-x-0.5 transition-transform">
-                                    Respon Darurat <ArrowUpRight className="size-3.5" />
-                                </a>
-                            </div>
+                                );
+                            })}
                         </div>
 
                     </div>
+                </section>
 
-                    {/* Subtle Medical EKG Pulse Line SVG (Replacing Clunky Static Watermark) */}
-                    <div className="pointer-events-none absolute inset-x-0 bottom-2 flex justify-center opacity-30 select-none overflow-hidden" aria-hidden="true">
-                        <svg className="w-full max-w-6xl h-20" viewBox="0 0 1200 80" fill="none" preserveAspectRatio="none">
-                            <defs>
-                                <linearGradient id="ekg-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                    <stop offset="0%" stopColor="#0F7B45" stopOpacity="0" />
-                                    <stop offset="25%" stopColor="#0F7B45" stopOpacity="0.3" />
-                                    <stop offset="50%" stopColor="#1FA45B" stopOpacity="0.8" />
-                                    <stop offset="75%" stopColor="#7CD66B" stopOpacity="0.3" />
-                                    <stop offset="100%" stopColor="#0F7B45" stopOpacity="0" />
-                                </linearGradient>
-                            </defs>
-                            <path 
-                                d="M0,40 L380,40 L395,40 L405,15 L415,65 L425,25 L435,48 L445,40 L760,40 L775,40 L785,10 L795,70 L805,20 L815,52 L825,40 L1200,40" 
-                                stroke="url(#ekg-grad)" 
-                                strokeWidth="2.5" 
-                                strokeLinecap="round" 
-                                strokeLinejoin="round" 
+
+                {/* ========================================================
+                    ISLAND: FASILITAS KLINIK — CAROUSEL BUSUR 3D SOLAR ARC
+                    ======================================================== */}
+                <section id="fasilitas" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/30 backdrop-blur-3xl border border-white/60 p-8 sm:p-14 lg:p-20 shadow-[0_12px_40px_rgba(10,77,46,0.04)]">
+                    
+                    {/* Header Fasilitas Bersih & Berwibawa */}
+                    <div className="mb-8 sm:mb-10 pb-6 border-b border-[#0A4D2E]/10">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-emerald-900/10 text-emerald-800 text-xs font-bold tracking-wider uppercase mb-3 shadow-xs">
+                            <span className="w-2 h-2 rounded-full bg-[#0F7B45] animate-pulse"></span>
+                            Fasilitas Klinik Pratama UNUSA
+                        </div>
+                        <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black tracking-tight text-[#0E1A14] leading-[1.15]">
+                            Sarana & Fasilitas Medis <br className="hidden sm:inline" />
+                            <span className="text-[#0A4D2E]">Lengkap & Terstandar</span>
+                        </h2>
+                        <p className="mt-3 text-sm sm:text-base text-[#5B6B62] max-w-2xl leading-relaxed">
+                            Standar kebersihan, sterilisasi autoklaf, dan kenyamanan terbaik bagi seluruh pasien serta keluarga selama menjalani asuhan medis di faskes kami.
+                        </p>
+                    </div>
+
+                    {/* 3D SOLAR ARC CAROUSEL (LENGKUNGAN BUSUR MATAHARI DENGAN 8 FASILITAS ASLI) */}
+                    <div 
+                        className="relative overflow-hidden py-12 select-none" 
+                        style={{ height: '760px', margin: '0 -20px' }}
+                    >
+                        {clinicFacilities.map((facility, idx) => {
+                            const N = clinicFacilities.length;
+                            let offset = ((idx - activeServiceIdx + N) % N);
+                            if (offset > N / 2) offset -= N;
+
+                            const solarArcPositions = {
+                                '0':  { x: 0,    y: 0,   rot: 0,     opacity: 1,    z: 40 },
+                                '-1': { x: -415, y: 52,  rot: -13.5, opacity: 0.96, z: 30 },
+                                '1':  { x: 415,  y: 52,  rot: 13.5,  opacity: 0.96, z: 30 },
+                                '-2': { x: -800, y: 195, rot: -27,   opacity: 0.75, z: 20 },
+                                '2':  { x: 800,  y: 195, rot: 27,    opacity: 0.75, z: 20 },
+                            };
+
+                            const isOutside = Math.abs(offset) > 2;
+                            const pos = solarArcPositions[String(offset)] || { 
+                                x: offset < 0 ? -1180 : 1180, 
+                                y: 420, 
+                                rot: offset < 0 ? -40 : 40, 
+                                opacity: 0, 
+                                z: 0 
+                            };
+
+                            return (
+                                <div 
+                                    key={facility.id}
+                                    onClick={() => setActiveServiceIdx(idx)}
+                                    onMouseEnter={() => setIsAutoPlaying(false)}
+                                    onMouseLeave={() => setIsAutoPlaying(true)}
+                                    className="absolute block text-white group cursor-pointer"
+                                    style={{
+                                        width: '390px',
+                                        height: '565px',
+                                        left: '50%',
+                                        top: '25px',
+                                        marginLeft: '-195px',
+                                        zIndex: pos.z,
+                                        opacity: pos.opacity,
+                                        pointerEvents: isOutside ? 'none' : 'auto',
+                                        transformOrigin: '50% 100%',
+                                        transform: `translate3d(${pos.x}px, ${pos.y}px, 0) rotate(${pos.rot}deg)`,
+                                        transition: 'transform 0.85s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.85s ease, z-index 0.85s ease',
+                                    }}
+                                >
+                                    {/* Bayangan Bawah Realistis */}
+                                    <div className="absolute -bottom-7 inset-x-8 h-20 rounded-[44px] bg-black/45 blur-2xl -z-10 opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 pointer-events-none"></div>
+                                    <div className="absolute -bottom-3 inset-x-12 h-14 rounded-[40px] bg-[#0A4D2E]/35 blur-xl -z-10 opacity-60 pointer-events-none"></div>
+
+                                    {/* Wadah Kartu Dalam */}
+                                    <div 
+                                        className="relative w-full h-full rounded-[44px] overflow-hidden p-8 border border-white/40 transition-transform duration-500 group-hover:scale-[1.02]"
+                                        style={{
+                                            boxShadow: '0 28px 56px -14px rgba(0, 0, 0, 0.45), 0 14px 28px -10px rgba(10, 77, 46, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.35)',
+                                        }}
+                                    >
+                                        {/* Foto Full Bleed */}
+                                        <img 
+                                            src={facility.image} 
+                                            alt={facility.title}
+                                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 contrast-[1.08] brightness-[1.02] saturate-[1.12]"
+                                        />
+
+                                        {/* Gradasi Zamrud UNUSA */}
+                                        <div className="absolute inset-0 bg-gradient-to-t from-[#0A4D2E]/92 via-[#0F7B45]/45 to-transparent pointer-events-none transition-opacity duration-300 group-hover:opacity-85"></div>
+
+                                        {/* Shimmer Glass Top */}
+                                        <div className="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-white/30 to-transparent pointer-events-none"></div>
+
+                                        {/* Floating Top Badge */}
+                                        <div className="relative z-10 flex items-start justify-between gap-2">
+                                            <span className="inline-block rounded-full bg-white/30 backdrop-blur-xl px-4 py-1.5 text-[11px] font-black uppercase tracking-wider text-white border border-white/50 shadow-md">
+                                                {facility.badge}
+                                            </span>
+                                            <span className="grid size-10 place-items-center rounded-full bg-white/95 backdrop-blur-md text-[#0A4D2E] shadow-xl transition-all duration-300 group-hover:scale-110 group-hover:bg-white">
+                                                <ArrowUpRight className="size-4 stroke-[3]" />
+                                            </span>
+                                        </div>
+
+                                        {/* Bottom Text: Judul & Deskripsi */}
+                                        <div className="absolute bottom-9 left-7 right-7 z-10">
+                                            <h3 className="text-2xl font-black leading-snug tracking-tight text-white drop-shadow-md mb-2.5">
+                                                {facility.title}
+                                            </h3>
+                                            <p className="text-xs sm:text-sm leading-relaxed text-white/95 font-medium line-clamp-3 drop-shadow-sm border-t border-white/25 pt-3">
+                                                {facility.desc}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+
+                    {/* PAGINATION DOTS (8 FASILITAS) */}
+                    <div className="mt-2 flex items-center justify-center gap-2">
+                        {clinicFacilities.map((_, i) => (
+                            <button
+                                key={i}
+                                onClick={() => setActiveServiceIdx(i)}
+                                className={`h-2 rounded-full transition-all duration-300 cursor-pointer border-0 ${
+                                    activeServiceIdx === i 
+                                        ? 'w-8 bg-[#0F7B45] shadow-sm' 
+                                        : 'w-2 bg-slate-300 hover:bg-slate-400'
+                                }`}
+                                aria-label={`Pilih Fasilitas ${i + 1}`}
                             />
-                        </svg>
+                        ))}
+                    </div>
+
+                    {/* Mobile fallback */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:hidden mt-4">
+                        {clinicFacilities.map((facility) => (
+                            <div 
+                                key={facility.id} 
+                                className="relative block rounded-3xl p-6 text-white shadow-xl overflow-hidden min-h-[260px] flex flex-col justify-end"
+                            >
+                                <img src={facility.image} alt={facility.title} className="absolute inset-0 h-full w-full object-cover" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#06301d] via-[#0A4D2E]/80 to-transparent"></div>
+                                <div className="relative z-10">
+                                    <span className="inline-block rounded-full bg-white/20 backdrop-blur-md px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#F2B705] mb-2 border border-white/20">
+                                        {facility.badge}
+                                    </span>
+                                    <h3 className="text-lg font-bold mb-1.5">{facility.title}</h3>
+                                    <p className="text-xs text-white/85 leading-relaxed">{facility.desc}</p>
+                                </div>
+                            </div>
+                        ))}
                     </div>
                 </section>
 
@@ -2141,114 +2315,6 @@ export default function App() {
 
 
                 {/* ========================================================
-                    ISLAND: STRUKTUR ORGANISASI KLINIK (SUBMENU TENTANG KAMI)
-                    ======================================================== */}
-                <section id="struktur" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/30 backdrop-blur-3xl border border-white/60 p-8 sm:p-14 lg:p-20 shadow-[0_20px_50px_rgba(10,77,46,0.08)]">
-                    
-                    <div className="max-w-3xl mb-10">
-                        <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/70 backdrop-blur-md px-3.5 py-1 text-xs font-bold text-[#0F7B45] border border-white/80 shadow-xs mb-3">
-                            <Users className="size-3.5 text-[#0F7B45]" />
-                            Tata Kelola Faskes UNUSA
-                        </span>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-[#0E1A14] leading-[1.15]">
-                            Struktur Organisasi & <br className="hidden sm:inline" />
-                            <span className="text-[#0A4D2E]">Penanggung Jawab Klinis</span>
-                        </h2>
-                        <p className="mt-3.5 text-sm sm:text-base text-[#5B6B62] leading-relaxed">
-                            Bagan kepemimpinan medis dan manajerial operasional Klinik Pratama UNUSA di bawah koordinasi Yayasan Rumah Sakit Islam Surabaya (YARSIS) & Universitas Nahdlatul Ulama Surabaya.
-                        </p>
-                    </div>
-
-                    {/* Bagan Hierarki Organisasi Resmi */}
-                    <div className="space-y-6">
-                        
-                        {/* Level 1: Penanggung Jawab Klinis */}
-                        <div className="mx-auto max-w-xl rounded-[2.25rem] bg-gradient-to-br from-[#06301D] to-[#0A4D2E] p-6 sm:p-8 text-white shadow-xl border border-emerald-500/30 text-center">
-                            <span className="inline-block px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#F2B705] text-[#2A2000] mb-3">
-                                Penanggung Jawab Klinis (PJ Medis)
-                            </span>
-                            <h3 className="text-2xl sm:text-3xl font-heading font-black text-white">
-                                dr. David Sajid Muhammad
-                            </h3>
-                            <p className="mt-1 text-xs sm:text-sm text-emerald-100 font-medium">
-                                Dokter Penanggung Jawab Teknis Faskes BPJS FKTP 0217B166
-                            </p>
-                        </div>
-
-                        {/* Garis Penghubung Vertikal */}
-                        <div className="mx-auto h-8 w-0.5 bg-[#0F7B45]/40"></div>
-
-                        {/* Level 2: 3 Koordinator Fungsional */}
-                        <div className="grid gap-5 md:grid-cols-3">
-                            
-                            {/* Koordinator 1 */}
-                            <div className="rounded-3xl bg-white/85 p-6 border border-white/90 shadow-md flex flex-col justify-between">
-                                <div>
-                                    <span className="text-[10px] font-black uppercase tracking-wider text-[#0F7B45] bg-emerald-50 px-2.5 py-1 rounded-md mb-3 inline-block">
-                                        Poli & Tindakan
-                                    </span>
-                                    <h4 className="text-base font-black text-[#0E1A14] mb-1">
-                                        Pelayanan Medis & Bedah Minor
-                                    </h4>
-                                    <p className="text-xs text-[#5B6B62] leading-relaxed">
-                                        Dokter Jaga Poli Umum, Tindakan Bedah Minor Steril, KIA/KB, dan Rujukan Digital BPJS.
-                                    </p>
-                                </div>
-                                <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] font-bold text-slate-500">
-                                    Status: Aktif Bertugas
-                                </div>
-                            </div>
-
-                            {/* Koordinator 2 */}
-                            <div className="rounded-3xl bg-white/85 p-6 border border-white/90 shadow-md flex flex-col justify-between">
-                                <div>
-                                    <span className="text-[10px] font-black uppercase tracking-wider text-[#0F7B45] bg-emerald-50 px-2.5 py-1 rounded-md mb-3 inline-block">
-                                        Keperawatan & Triase
-                                    </span>
-                                    <h4 className="text-base font-black text-[#0E1A14] mb-1">
-                                        Tim Asuhan & Observasi
-                                    </h4>
-                                    <p className="text-xs text-[#5B6B62] leading-relaxed">
-                                        Triase Gawat Darurat, Terapi Inhalasi Nebulizer, Penanganan Luka Medis, dan Observasi.
-                                    </p>
-                                </div>
-                                <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] font-bold text-slate-500">
-                                    Status: Aktif Bertugas
-                                </div>
-                            </div>
-
-                            {/* Koordinator 3 */}
-                            <div className="rounded-3xl bg-white/85 p-6 border border-white/90 shadow-md flex flex-col justify-between">
-                                <div>
-                                    <span className="text-[10px] font-black uppercase tracking-wider text-[#0F7B45] bg-emerald-50 px-2.5 py-1 rounded-md mb-3 inline-block">
-                                        Penunjang & Farmasi
-                                    </span>
-                                    <h4 className="text-base font-black text-[#0E1A14] mb-1">
-                                        Laboratorium & Rekam Medis
-                                    </h4>
-                                    <p className="text-xs text-[#5B6B62] leading-relaxed">
-                                        Instalasi Farmasi, Laboratorium Cepat (GDA/Asam Urat/Kolesterol), dan Administrasi SIM.
-                                    </p>
-                                </div>
-                                <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] font-bold text-slate-500">
-                                    Status: Terintegrasi SIM
-                                </div>
-                            </div>
-
-                        </div>
-
-                        {/* Catatan SK Resmi */}
-                        <div className="rounded-2xl bg-white/60 p-4 border border-white/80 text-center">
-                            <span className="text-xs font-semibold text-[#5B6B62]">
-                                📜 Bagan struktur organisasi disahkan berdasarkan SK Rektor Universitas Nahdlatul Ulama Surabaya.
-                            </span>
-                        </div>
-
-                    </div>
-                </section>
-
-
-                {/* ========================================================
                     ISLAND 7: JADWAL & KONTAK — MODERN GLASS SCHEDULE & LIVE MAP
                     ======================================================== */}
                 <section id="jadwal" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/30 backdrop-blur-3xl border border-white/60 p-8 sm:p-14 lg:p-20 shadow-[0_20px_50px_rgba(10,77,46,0.08)]">
@@ -2428,7 +2494,7 @@ export default function App() {
                                 <a href="#profil" className="hover:text-white transition">Tentang Kami (Visi & Misi)</a>
                                 <a href="#struktur" className="hover:text-white transition">Struktur Organisasi</a>
                                 <a href="#layanan" className="hover:text-white transition">Layanan Klinik</a>
-                                <a href="#standar" className="hover:text-white transition">Fasilitas</a>
+                                <a href="#fasilitas" className="hover:text-white transition">Fasilitas Klinik</a>
                                 <a href="#kalkulator" className="hover:text-white transition">Kalkulator Medis</a>
                                 <a href="#jadwal" className="hover:text-white transition">Jam Pelayanan</a>
                                 <button 
