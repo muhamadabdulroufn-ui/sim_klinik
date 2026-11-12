@@ -89,52 +89,60 @@ Sesuai diagram use case pada dokumen **DPPL** (Use Case 1 s.d. 14):
   - Input: Nama Lengkap (KTP), NIK / No. KTP, No. WhatsApp Aktif, Kategori Pasien (`Civitas UNUSA (KTM/NIDN)`, `BPJS Kesehatan`, `Pasien Umum`), Kata Sandi.
 
 ### 3.2. Dashboard Pasien (`PatientDashboard.jsx`)
-* **Alur Wajib (UC-04 — Skrining Kegawatdaruratan Mandiri):**
-  - **Kewajiban Sesi:** Setiap kali pasien masuk ke sistem, pasien diwajibkan menyelesaikan form skrining triase 4 langkah terlebih dahulu sebelum menu dashboard lain dibuka.
-  - **Parameter Kuesioner Triase:**
-    1. Gejala Kardiovaskular & Respirasi Akut (nyeri dada menjalar, sesak napas berat, bibir membiru).
-    2. Kesadaran & Neurologis (penurunan kesadaran mendadak, kejang, kelemahan separuh tubuh).
-    3. Trauma & Pendarahan (pendarahan aktif tak terkontrol, fraktur terbuka, luka bakar luas).
-    4. Keluhan Umum Ringan/Sedang (demam, batuk, pusing, alergi, nyeri lambung, rawat luka rutin).
-  - **Percabangan Hasil Skrining (Triage Result):**
-    - 🔴 **Kategori Merah (Gawat Darurat / Red Flag):** 
-      - Sistem menampilkan banner peringatan darurat: *"Kondisi Anda Membutuhkan Penanganan Medis Darurat Segera!"*.
-      - Rekomendasi rujukan instan ke IGD terdekat (RSI Jemursari / RSI A. Yani Surabaya).
-      - Tombol panggil darurat / Ambulans (`tel:118` atau Hotline IGD).
-      - Hasil skrining otomatis tersimpan ke basis data untuk direkap dokter penanggung jawab.
-    - 🟢 **Kategori Hijau / 🟡 Kuning (Non-Darurat / Rawat Jalan):** 
-      - Pasien dinyatakan aman untuk rawat jalan primer di Klinik Pratama UNUSA.
-      - Sistem membuka akses penuh ke menu **Konsultasi Direct WhatsApp**, **Chatbot AI**, dan **Ulasan Pelayanan**.
-      - Hasil skrining otomatis menjadi riwayat medis awal pasien.
+* **Alur Skrining Kesehatan & Konsultasi Online via WA (UC-04 & UC-05 — Terintegrasi & Seragam):**
+  - **Prinsip CRM (No Repetitive Inputs):** Template konsultasi online via WhatsApp disamakan sepenuhnya dengan form skrining kesehatan agar pasien memiliki pengalaman yang konsisten dan tidak perlu mengisi data ganda.
+  - **3 Field Wajib Form Skrining & Konsultasi:**
+    1. **Nama Lengkap:** Terisi otomatis dari profil akun pasien terdaftar (atau diisi mandiri dengan validasi nama sesuai KTP).
+    2. **Apa yang Dirasakan (Kategori Gejala):** Pilihan cepat (*chips/tags*) indikator klinis, meliputi:
+       - 🤒 *Demam / Flu / Batuk*
+       - 🫀 *Nyeri Dada / Sesak Napas Akut*
+       - 🧠 *Pusing Hebat / Migrain / Penurunan Kesadaran*
+       - 🤢 *Nyeri Lambung / Mual / Diare*
+       - 🩹 *Rawat Luka / Jahit / Bedah Minor*
+       - ⚠️ *Alergi / Gejala Lainnya*
+    3. **Deskripsi Keluhan:** Kolom teks terbuka (*textarea*) dengan placeholder instruktif: *"Tolong deskripsikan keluhan yang Anda hadapi secara rinci (lama keluhan, pemicu, riwayat obat)..."*
+  - **Kalkulasi & Kesimpulan Triase Instan:**
+    - 🔴 **Kategori Merah (Gawat Darurat / Red Flag):** Jika keluhan mencakup nyeri dada menjalar, sesak napas berat, atau penurunan kesadaran. Menampilkan peringatan darurat menuju IGD terdekat (RSI Jemursari / RSI A. Yani Surabaya) dan tombol darurat 118/119.
+    - 🟢 **Kategori Hijau / 🟡 Kuning (Non-Darurat / Rawat Jalan):** Dinyatakan aman untuk rawat jalan primer di Klinik Pratama UNUSA.
+  - **Hasil Skrining Otomatis Diarahkan ke WhatsApp Faskes (`wa.me`):**
+    - Sistem menyusun teks pesan terstruktur secara otomatis dan membuka tautan resmi:
+      `https://wa.me/6282141190600?text=[PESAN_OTOMATIS]`
+    - **Format Pesan WhatsApp Hasil Skrining:**
+      ```text
+      Halo Admin & Dokter Klinik Pratama UNUSA, saya ingin melakukan konsultasi kesehatan:
 
-* **Konsultasi Online via Direct WhatsApp CRM (UC-05):**
-  - Pasien memilih dokter penanggung jawab atau layanan yang diinginkan.
-  - Sistem otomatis menarik data profil pasien (Nama, NIK, Kategori Civitas/BPJS, Hasil Skrining Terakhir) dan keluhan yang dituliskan.
-  - Sistem menyusun teks pesan terstruktur secara otomatis dan membuka tautan `https://wa.me/6282141190600?text=...` sehingga pasien **tidak perlu lagi mengetik ulang identitas dan riwayat keluhan** (*menghilangkan input berulang*).
+      *DATA PASIEN & HASIL SKRINING*
+      • Nama Lengkap: [Nama Pasien]
+      • Kategori: [Civitas UNUSA / BPJS Kesehatan / Pasien Umum]
+      • Gejala yang Dirasakan: [Pilihan Gejala]
+      • Deskripsi Keluhan: [Detail keluhan pasien]
 
-* **Chatbot AI Terarah — "Nusa" (UC-06):**
-  - **Karakter & Identitas:** Asisten Cerdas Informasi Klinik Pratama UNUSA ("Nusa").
-  - **Tujuan Klinis:** Menjawab pertanyaan umum berulang pasien secara instan (24/7) berbasis basis data klinik, mengurangi beban kerja manual admin dan dokter penanggung jawab.
-  - **Knowledge Base Resmi Klinik (Data-Driven):**
-    1. *8 Layanan Medis Primer:* Pengobatan umum, bedah minor (ekstraksi kuku, mata ikan, jahit luka), laboratorium instan (GDA, asam urat, kolesterol), nebulizer inhalasi, prolanis, farmasi resep obat, MCU civitas.
-    2. *Jadwal & Dokter Jaga:* Praktik dr. David Sajid Muhammad, jam buka (Senin–Jumat: 07.00–16.00 WIB, Sabtu: 08.00–13.00 WIB, Minggu On-Call).
-    3. *Faskes BPJS Kesehatan:* Kode FKTP BPJS `0217B166`, alur pendaftaran peserta BPJS, dan syarat rujukan faskes tingkat pertama.
-    4. *Lokasi & Rute:* Area Kampus A UNUSA, Jl. SMEA No. 60, Wonokromo, Surabaya.
-    5. *Biaya & Tarif:* Ketentuan tarif subsidi civitas mahasiswa/dosen UNUSA vs pasien umum.
-  - **Alur Interaksi Chatbot:**
-    1. *Pesan Sambutan Otomatis (Greeting):* Menyapa nama pasien dan menampilkan salam ramah.
-    2. *Pintasan Pertanyaan Populer (Quick Prompt Chips):* Tombol cepat 1-klik, misal: `[Jadwal Praktik Hari Ini]`, `[Syarat Berobat BPJS]`, `[Biaya Cek Lab GDA]`, `[Layanan Bedah Minor]`, `[Lokasi Kampus A]`.
-    3. *Interaksi Percakapan Bebas:* Pasien dapat mengetikkan pertanyaan spesifik di kolom input chat.
-    4. *Tampilan Jawaban Terstruktur:* Jawaban ditampilkan secara informatif, rapi, dan mudah dibaca.
-    5. *SubFlow A (Pertanyaan di Luar Cakupan / Keluhan Medis Sensitif):* Jika pasien menanyakan diagnosis penyakit berat, resep obat keras, atau hal di luar database klinik:
-       - Chatbot secara etis menyampaikan bahwa bot tidak berwenang memberikan diagnosis klinis atau meresepkan obat.
-       - Chatbot langsung menampilkan tombol aksi terintegrasi: **"Konsultasikan Keluhan dengan dr. David Sajid Muhammad via WhatsApp →"**.
-    6. *Exceptional Flow:* Menampilkan notifikasi ramah jika koneksi terganggu.
+      *KESIMPULAN SKRINING KLINIK:*
+      • Status Triase: [🟢 Rawat Jalan / 🔴 Butuh Perhatian Khusus]
+      • Tanggal Skrining: [Hari, DD Bulan YYYY - Pukul WIB]
+
+      Mohon arahan dan jadwal konsultasi lebih lanjut. Terima kasih.
+      ```
+
+* **Chatbot AI Terarah — "Nusa" (UC-06 — Khusus Informasi Klinik Saja):**
+  - **Karakter & Batasan Ketat:** Asisten Cerdas Resmi Klinik Pratama UNUSA. **Hanya menjawab pertanyaan seputar klinik** dan tidak melayani topik umum di luar faskes, tidak melakukan diagnosis penyakit mandiri, dan tidak meresepkan obat.
+  - **Knowledge Base Resmi Klinik (Database-Driven):**
+    1. *Profil Faskes & Lokasi:* Kampus A UNUSA, Jl. SMEA No. 60, Wonokromo, Surabaya.
+    2. *Jadwal Praktik Dokter:* Praktik dr. David Sajid Muhammad (Senin–Jumat: 07.00–16.00 WIB, Sabtu: 08.00–13.00 WIB, Minggu On-Call).
+    3. *8 Layanan Medis Primer:* Pengobatan umum, bedah minor (ekstraksi kuku, jahit luka), lab instan (GDA, asam urat, kolesterol), nebulizer, prolanis, farmasi resep obat, MCU civitas.
+    4. *Kepesertaan BPJS:* Kode FKTP BPJS `0217B166`, alur pendaftaran peserta BPJS, syarat rujukan faskes tingkat pertama.
+    5. *Tarif & Biaya:* Ketentuan tarif subsidi mahasiswa/dosen UNUSA vs pasien umum.
+  - **Pintasan Cepat (Quick Action Chips):**
+    `[Jadwal Praktik Hari Ini]`, `[Syarat Berobat BPJS]`, `[Biaya Cek Lab GDA]`, `[Layanan Bedah Minor]`, `[Lokasi Kampus A]`.
+  - **Penolakan Etis Terarah (Guardrail):**
+    Jika pengunjung menanyakan topik di luar klinik atau keluhan medis berat, chatbot menjawab secara sopan:
+    > *"Mohon maaf, saya adalah Asisten Virtual Informasi Klinik Pratama UNUSA. Saya hanya dapat memberikan informasi seputar layanan, fasilitas, tarif, dan jadwal dokter klinik. Untuk pemeriksaan keluhan medis Anda, silakan hubungi dokter kami secara langsung."*
+    Disertai tombol tindakan 1-klik: **`[Hubungi Dokter via WhatsApp →]`**.
 
 * **Memberikan Ulasan Pelayanan (UC-07):**
   - Form penilaian bintang (1 hingga 5 bintang).
   - Pilihan aspek pelayanan: *Keramahan Staf*, *Kecepatan Penanganan*, *Kebersihan Fasilitas*, *Kejelasan Informasi Dokter*.
-  - Kolom testimoni / kritik membangun yang dapat dipublikasikan di landing page setelah disetujui admin.
+  - Kolom testimoni / kritik membangun yang terhubung ke database.
 
 ### 3.3. Dashboard Dokter (`DoctorDashboard.jsx`)
 * **Meja Kerja dr. David Sajid Muhammad:**
@@ -161,100 +169,88 @@ Sesuai diagram use case pada dokumen **DPPL** (Use Case 1 s.d. 14):
 
 ---
 
-## 4. Standar UI/UX, Tema, Bahasa & Tipografi Sistem
+## 4. Standar UI/UX, Tema, Bahasa & Desain Bento Glassmorphism
 
-Sesuai kesepakatan arahan desain:
+Sesuai referensi visual dashboard terkini (`dokumen&referensi/dashboard/cfc6f1ddd2350c0da8f7494a3f6d3332.jpg.png` dan adaptasi arsitektur token dari `DESIGN (1).md`):
 
-### 4.1. Dark Mode / Light Mode
-* **Mekanisme:** Toggle cepat di pojok kanan atas / bagian bawah sidebar.
-* **Penyimpanan:** Disimpan di `localStorage.getItem('theme')` agar persisten saat refresh halaman.
-* **Implementasi Tailwind v4:** Menggunakan `@custom-variant dark (&:where(.dark, .dark *))`.
-* **Palet Warna:**
-  - *Light Mode:* Background `#F8FAFC` / `#FFFFFF`, Card border `border-slate-200`, Text `#0F172A`.
-  - *Dark Mode:* Background `#0B1315` / `#131D20`, Card border `border-slate-800`, Card bg `#162226`, Text `#F1F5F9`.
-  - *Aksen Klinis Bersama:* Hijau Faskes UNUSA (`#0A5C36`, `#1FA45B`, `#7CD66B`) dan Teal SIM (`#0f8a7e`, `#14a294`).
+### 4.1. Arsitektur Layout: Floating Glassmorphism Bento Grid
+Dashboard mengadopsi tampilan **App Shell Melayang (Floating App Shell)** di atas latar belakang atmosferik yang tenang:
+* **Latar Belakang Full-Bleed:** Latar belakang interior/klinik sinematik dengan blur halus (`backdrop-blur-md`) dan dark scrim untuk mempertahankan keterbacaan teks dan kontras WCAG AA (rasio kontras minimal 4.5:1).
+* **Sidebar Melayang (Floating Icon Rail di Sisi Kiri - Lebar 72px–80px):**
+  - Mengambang dengan efek frosted glass (`bg-black/35 hover:bg-black/45 backdrop-blur-xl border border-white/15 shadow-2xl rounded-[28px]`).
+  - Navigasi berbasis ikon outline konsisten (Lucide Icons):
+    - 🏠 *Ringkasan Dashboard*
+    - 🩺 *Skrining & Triase Pasien*
+    - 💬 *Konsultasi WA & Chatbot Nusa*
+    - 📅 *Jadwal Praktik & Kalender Faskes*
+    - 👤 *Profil Pengguna*
+  - Item aktif menggunakan pendaran kapsul emerald (`bg-emerald-500/25 text-emerald-300 border border-emerald-400/40`).
+  - Bagian bawah sidebar memuat tombol toggle tema (*Sun/Moon*) dan tombol keluar (*Logout*).
+* **Header Pengguna Melayang (Floating Top-Right Header):**
+  - Kapsul kaca melayang di kanan atas berisi foto avatar, nama pengguna (*dr. David / Nama Pasien*), badge peran, dan indikator status operasional faskes real-time (*Buka / Tutup*).
+* **Bento Grid Multi-Card (Main Canvas):**
+  - **Card 1: Visual Action / Hero Card (Kiri Atas):** Kartu sorotan status utama (antrean yang sedang dipanggil untuk dokter, atau status skrining terkini untuk pasien).
+  - **Card 2: Quick Service / Triage Controller (Kiri Bawah):** Kontrol triase interaktif dan pintasan konsultasi langsung ke WhatsApp.
+  - **Card 3: Interactive Calendar (Kanan Atas):** Kalender mini faskes dengan indikator titik tanggal aktif jadwal praktik dokter.
+  - **Card 4: Activity & Health Metrics (Kanan Bawah):** Widget ringkasan metrik kesehatan (vital signs, riwayat kunjungan, progress skrining).
 
-### 4.2. Dukungan Bilingual (Bahasa Indonesia & English)
+### 4.2. Dark Mode / Light Mode & Elevasi Glass
+* **Mekanisme:** Toggle instan di bagian bawah sidebar melayang dan sinkron dengan `localStorage.getItem('theme')`.
+* **Implementasi Tailwind v4:** Menggunakan `@custom-variant dark (&:where(.dark, .dark *))` dan utility opacity modern (`bg-white/10`, `border-white/15`).
+* **Elevasi Kaca (Glass Elevation):**
+  - *Glass Card:* `backdrop-blur-xl bg-white/[0.08] dark:bg-black/30 border border-white/15 shadow-[0_12px_40px_rgba(0,0,0,0.25)] rounded-[22px]`.
+  - *Raised Card:* `backdrop-blur-2xl bg-white/[0.14] dark:bg-black/45 border border-white/25 shadow-[0_18px_56px_rgba(0,0,0,0.35)] rounded-[22px]`.
+  - *Bevel Kilau Kaca:* Garis kilau atas tipis `bg-gradient-to-r from-transparent via-white/40 to-transparent`.
+
+### 4.3. Dukungan Bilingual (Bahasa Indonesia & English)
 * **Default:** Bahasa Indonesia (ID) untuk faskes lokal BPJS & Civitas UNUSA.
-* **Pilihan:** English (EN) toggle cepat di sidebar/navbar (misal untuk pertukaran civitas / mahasiswa internasional).
-* **Mekanisme:** Kamus label teks frontend `lang = 'id' | 'en'` yang mencakup:
-  - Menu Navigasi Sidebar (Dashboard, Triage, Queues, Reports, Settings).
-  - Status Triase Klinis (Gawat Darurat / Emergency, Rawat Jalan / Outpatient).
-  - Label Form, Tombol Aksi, dan Notifikasi Status.
-
-### 4.3. Tata Letak Navigasi Sidebar (Uniform Across All Roles)
-Seluruh dashboard multi-peran menggunakan arsitektur layout **Sidebar Tetap di Kiri + Konten Dinamis di Kanan**:
-* **Sidebar Kiri (Lebar 260px – 280px):**
-  - **Header:** Logo Klinik Pratama UNUSA (`+`), nama instansi, badge peran aktif (`PASIEN`, `DOKTER`, `ADMIN`, `SUPER ADMIN`).
-  - **Daftar Menu Navigasi:** Icon + Label jelas, active indicator dengan strip warna aksen (`border-l-4 border-emerald-500 bg-emerald-500/10`).
-  - **Footer Sidebar:** Toggle Dark/Light Mode, Toggle Bahasa (ID/EN), Profil Singkat Pengguna, dan Tombol Keluar (Logout) merah tegas.
-* **Area Kerja Kanan:**
-  - **Topbar Ringkas:** Breadcrumb navigasi, jam operasional faskes real-time, status faskes (Buka / Tutup), dan tombol WhatsApp darurat.
-  - **Main Canvas:** Konten dinamis yang berganti sesuai menu aktif tanpa reload halaman penuh (SPA React).
-
-#### Matriks Menu Sidebar per Peran:
-1. **Pasien (`PatientDashboard.jsx`):**
-   - 🩺 *Skrining Triase Mandiri* (Wajib sesi)
-   - 💬 *Konsultasi Direct WA* (CRM Auto-format)
-   - 🤖 *Tanya Chatbot Nusa* (AI Asisten 24 Jam)
-   - ⭐ *Ulasan Pelayanan* (Rating & Masukan Pasien)
-   - 👤 *Profil Saya*
-2. **Dokter (`DoctorDashboard.jsx`):**
-   - 📊 *Meja Kerja dr. David* (Statistik & Pasien Hari Ini)
-   - 📋 *Antrean Triase Pasien* (Tabel real-time berbadge warna Merah/Kuning/Hijau)
-   - 📁 *Rekap Rekam Medis & Ekspor* (Filter tanggal/kategori, Download CSV/Excel, Cetak PDF)
-   - 👤 *Profil Dokter*
-3. **Admin (`AdminDashboard.jsx` - Mode Admin):**
-   - 📈 *Dashboard Ringkasan* (Statistik pengunjung & layanan)
-   - 🏥 *Kelola Informasi & Layanan* (CRUD Layanan medis & Jam Buka)
-   - 🏷️ *Kelola Banner Promo* (Upload & masa berlaku promo)
-   - 📺 *Kelola Konten YouTube* (Update ID video & profil faskes)
-4. **Super Admin (`AdminDashboard.jsx` - Mode Super Admin):**
-   - 📈 *Dashboard Eksekutif*
-   - 🏥 *Seluruh Fitur Admin (Layanan, Promo, Konten)*
-   - 👥 *Manajemen Akun & Hak Akses* (CRUD user, ubah role Pasien/Dokter/Admin, reset kata sandi)
-   - ⚙️ *Konfigurasi Sistem Global* (WhatsApp Gateway, Kode BPJS `0217B166`, On/Off & System Prompt Chatbot AI)
+* **Pilihan:** English (EN) toggle cepat di profil/sidebar untuk mahasiswa internasional / pertukaran sivitas.
+* **Mekanisme:** Kamus label teks frontend `lang = 'id' | 'en'` untuk seluruh istilah klinis, status triase, tombol aksi, dan notifikasi.
 
 ### 4.4. Standar Tipografi Medis (Typography Hierarchy)
-* **Headings, Display & Brand Titles:** **Plus Jakarta Sans** (bobot 600, 700, 800) — memberikan kesan modern, ramah, dan kredibel.
-* **Body Text, Form Labels & Paragraphs:** **Inter** (bobot 400, 500, 600) — optimal untuk keterbacaan tinggi data formulir klinis.
-* **Data Numerik Medis (NIK, No. BPJS, Tanggal, Jam, Kode FKTP):** **JetBrains Mono / Tabular Numbers** (`font-mono`) — memastikan angka tersusun sejajar dan rapi saat diaudit pada tabel rekam medis.
+* **Headings, Display & Brand Titles:** **Plus Jakarta Sans** (bobot 600, 700, 800) — modern, ramah, dan berwibawa.
+* **Body Text, Form Labels & Paragraphs:** **Inter** (bobot 400, 500, 600) — keterbacaan tinggi untuk formulir klinis.
+* **Data Numerik Medis (NIK, No. BPJS, Tanggal, Jam, Hasil Lab):** **JetBrains Mono / Tabular Figures** (`font-mono`) — memastikan angka tersusun sejajar dan rapi saat diaudit pada tabel rekam medis.
 
 ---
 
 ## 5. Implementation Plan (Rencana Pelaksanaan Bertahap)
 
-Rencana kerja dibagi ke dalam 4 tahapan berurutan (Sprint):
+Rencana kerja difokuskan ke 5 tahapan berurutan (Sprint):
 
-### 📌 Tahap 1: Halaman Autentikasi Modern (`LoginPage.jsx`)
-* **File Terkait:** `resources/js/react/LoginPage.jsx`, `resources/js/react/App.jsx`.
+### 📌 Tahap 1: Halaman Autentikasi Glassmorphism (`LoginPage.jsx`) — [SELESAI ✅]
+* **Hasil:** Form login dan registrasi berbasis kartu kaca bening (*crystal clear glassmorphism*), foto background gedung UNUSA HD dengan color grade hijau emerald, dan *Quick Role Selector* untuk demo instan (Pasien, Dokter, Admin, Super Admin).
+
+### 📌 Tahap 2: Komponen Shell Dashboard Bento Glassmorphism (`DashboardLayout.jsx`)
+* **File Terkait:** `resources/js/react/DashboardLayout.jsx`.
 * **Pekerjaan:**
-  1. Membuat komponen `LoginPage.jsx` dengan tata letak *Split-Screen*.
-  2. Implementasi form login dan registrasi dengan validasi inline (WCAG AA).
-  3. Menambahkan *Quick Role Selector* (Pasien, Dokter, Admin, Super Admin) untuk pengujian instan.
-  4. Menghubungkan tombol `Daftar Konsultasi +` dan `Login` di Topbar `App.jsx` ke halaman login.
-* **Kriteria Selesai:** Pengguna dapat berpindah dari Landing Page ke Form Login/Register, mengisi form, atau memilih role demo untuk masuk ke dashboard.
+  1. Membangun shell tata letak mengambang (*floating app shell*) sesuai referensi visual Bento Grid `cfc6f1ddd...png`.
+  2. Implementasi **Floating Icon Rail** di sebelah kiri (lebar 72px) dengan tooltip interaktif, active indicator capsule, theme toggle (sun/moon), dan tombol logout.
+  3. Implementasi **Floating User Header** di pojok kanan atas (avatar pengguna, nama akun, badge role, status faskes).
+  4. Penataan grid bento responsif (Desktop ≥ 1280px, Tablet 768–1279px, Mobile < 768px).
+* **Kriteria Selesai:** Shell dashboard melayang dengan sidebar ikon dan header dapat memuat konten halaman secara modular dan responsif.
 
-### 📌 Tahap 2: Dashboard Pasien (`PatientDashboard.jsx`)
+### 📌 Tahap 3: Modul CRM Pasien: Skrining WA & Chatbot AI Nusa (`PatientDashboard.jsx`)
 * **File Terkait:** `resources/js/react/PatientDashboard.jsx`.
 * **Pekerjaan:**
-  1. Membuat alur **Skrining Kegawatdaruratan Mandiri** wajib sesi masuk (Triase 4 langkah).
-  2. Percabangan otomatis: Notifikasi Darurat IGD (Merah) vs Akses Konsultasi Aman (Hijau).
-  3. Fitur **Direct WhatsApp** dengan kompilasi otomatis data pasien ke `+62 821-4119-0600`.
-  4. Komponen **Chatbot AI Nusa** & Form **Ulasan Pelayanan**.
-* **Kriteria Selesai:** Pasien dapat menyelesaikan skrining, melihat hasil rekomendasi, dan terhubung ke WhatsApp klinik dengan data otomatis.
+  1. **Form Skrining & Konsultasi 3 Field:** Implementasi input Nama Lengkap, Chips Gejala *"Apa yang Dirasakan"*, dan Textarea *"Deskripsikan Keluhan Anda"*.
+  2. **Kalkulator Triase Instan:** Menghasilkan kesimpulan otomatis status skrining (🟢 Non-Darurat/Rawat Jalan vs 🔴 Butuh Perhatian Khusus).
+  3. **Auto-Generate WhatsApp URL:** Tombol aksi utama yang langsung mengompilasi data ke format teks terstruktur dan membuka tautan resmi `wa.me/6282141190600?text=...` tanpa input ganda.
+  4. **Chatbot AI "Nusa" (Guardrail Klinik):** Asisten AI dengan pembatasan ketat hanya menjawab seputar profil, jadwal dokter, tarif, dan BPJS klinik. Menyediakan quick chips dan penolakan etis ramah dengan tombol 1-klik ke WhatsApp dokter.
+  5. **Kalender Faskes & Vital Stats:** Widget kalender jadwal pelayanan klinik dan metrik kesehatan mandiri.
+* **Kriteria Selesai:** Pasien dapat melakukan skrining, mendapatkan format pesan WhatsApp otomatis siap kirim, dan berinteraksi dengan Chatbot AI Nusa yang terfokus pada info klinik.
 
-### 📌 Tahap 3: Dashboard Dokter (`DoctorDashboard.jsx`)
+### 📌 Tahap 4: Dashboard Dokter Meja Kerja (`DoctorDashboard.jsx`)
 * **File Terkait:** `resources/js/react/DoctorDashboard.jsx`.
 * **Pekerjaan:**
-  1. Membuat tabel antrean pasien real-time dengan status triase warna (merah/kuning/hijau).
-  2. Panel ringkasan data pasien dan tindakan klinis.
-  3. Fitur **Ekspor Rekapitulasi Data Pasien & Hasil Skrining** ke format CSV/Excel & Cetak PDF.
-* **Kriteria Selesai:** Dokter dapat melihat antrean masuk, memfilter data pasien, dan mengekspor rekap medis.
+  1. **Meja Kerja dr. David:** Panel status kehadiran praktik dan panggilan antrean berikutnya.
+  2. **Tabel Antrean Triase Pasien:** Tabel padat (*dense data table*) dengan badge warna triase (Merah/Kuning/Hijau) dan keluhan pasien.
+  3. **Ekspor Laporan Medis (UC-13):** Fitur ekspor rekapitulasi pasien ke format CSV/Excel dan tombol cetak laporan riwayat medis.
+* **Kriteria Selesai:** Dokter dapat memantau antrean masuk secara real-time dan mengunduh laporan rekap medis.
 
-### 📌 Tahap 4: Dashboard Admin & Super Admin (`AdminDashboard.jsx`)
+### 📌 Tahap 5: Dashboard Admin & Super Admin (`AdminDashboard.jsx`)
 * **File Terkait:** `resources/js/react/AdminDashboard.jsx`.
 * **Pekerjaan:**
-  1. **Mode Admin:** Panel CRUD Layanan, Jadwal Dokter, Promo, dan Video Profil.
-  2. **Mode Super Admin:** Modul Manajemen Akun Pengguna (tambah user, ubah role, reset password) dan Modul Konfigurasi Sistem (WhatsApp CRM, Kode BPJS 0217B166, Prompt Chatbot AI).
-* **Kriteria Selesai:** Admin dapat memperbarui konten klinik, dan Super Admin dapat mengelola akun serta konfigurasi global.
+  1. **Mode Admin:** Manajemen konten landing page (Layanan medis, Jam Pelayanan, Banner Promo, dan Tautan Video Edukasi YouTube).
+  2. **Mode Super Admin:** Manajemen akun pengguna (CRUD akun staf/dokter, reset password) dan Konfigurasi Sistem Global (Nomor WhatsApp Gateway CRM, Kode BPJS `0217B166`, dan On/Off Chatbot AI).
+* **Kriteria Selesai:** Admin dan Super Admin dapat mengontrol data operasional dan konfigurasi faskes secara terpusat.

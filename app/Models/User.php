@@ -71,6 +71,16 @@ class User extends Authenticatable
         return $this->hasMany(DoctorSchedule::class, 'doctor_id');
     }
 
+    public function reviews(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Review::class, 'patient_id');
+    }
+
+    public function screenings(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Screening::class, 'patient_id');
+    }
+
     public function isAdmin(): bool
     {
         return in_array($this->role, ['admin', 'super_admin'], true);

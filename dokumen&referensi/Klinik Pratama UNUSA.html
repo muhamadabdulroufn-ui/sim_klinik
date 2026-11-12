@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Klinik Pratama UNUSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g0:#0A4D2E;--g1:#0F7B45;--g2:#7CD66B;--gold:#F2B705;--bg:#F4F7F5;--isl:#E8EFEA;--card:#fff;--tx:#0E1A14;--tx2:#5B6B62;--line:rgba(14,26,20,.1);--grad:linear-gradient(135deg,#0A5C36,#1FA45B 60%,#7CD66B);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1511;--isl:#15201A;--card:#1B2821;--tx:#E8F1EB;--tx2:#9DB0A3;--line:rgba(232,241,235,.12)}}
+:root[data-theme="dark"]{--bg:#0D1511;--isl:#15201A;--card:#1B2821;--tx:#E8F1EB;--tx2:#9DB0A3;--line:rgba(232,241,235,.12)}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.55;padding:12px 12px 96px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.isl{background:var(--isl);border-radius:44px;padding:72px clamp(20px,5vw,72px);position:relative;overflow:hidden}
+.isl.white{background:var(--card)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--tx2);background:var(--card);border-radius:10px;padding:3px 12px}
+.white .tag{background:var(--isl)}
+h2{font-size:clamp(28px,4vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:700;margin:14px 0 0;max-width:18ch}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+.arrows{display:flex;gap:8px}
+.ab{width:44px;height:30px;border:0;border-radius:15px;background:var(--grad);color:#fff;cursor:pointer;font-size:16px;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:14px 26px;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.b1{background:var(--grad);color:#fff}
+.bw{background:#fff;color:var(--g0)}
+.bo{border:1.5px solid rgba(255,255,255,.7);color:#fff;background:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* nav */
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:30;max-width:1280px;margin:0 auto 12px;width:100%;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:8px 10px 8px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo b{width:22px;height:22px;border-radius:7px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:15px;line-height:1}
+.menu{display:flex;gap:26px;font-size:14px;font-weight:500;color:var(--tx2)}
+.menu a:hover{color:var(--g1)}
+.nr{display:flex;align-items:center;gap:8px}
+.nr .btn{padding:9px 20px;font-size:14px}
+@media(max-width:860px){.menu{display:none}}
+/* hero */
+.hero{background:radial-gradient(60% 80% at 85% 15%,rgba(124,214,107,.55),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(6,48,29,.75),transparent 65%),var(--grad);color:#fff;min-height:640px;display:grid;grid-template-columns:1.1fr .9fr;align-items:end;padding-bottom:0;padding-top:64px}
+.hero .tag{background:rgba(255,255,255,.18);color:#fff}
+.hero h1{font-size:clamp(38px,6vw,76px);line-height:1;letter-spacing:-.03em;font-weight:700;margin:18px 0}
+.hero h1 span{opacity:.55}
+.hero p{font-size:18px;max-width:34ch;opacity:.9}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}
+.stats{display:flex;gap:40px;padding-bottom:40px}
+.stats b{display:block;font-size:44px;line-height:1;font-weight:700}
+.stats small{opacity:.85;font-size:14px}
+.doc{align-self:stretch;position:relative;min-height:380px}
+.doc svg.p{position:absolute;bottom:0;right:0;width:min(100%,430px);height:92%;opacity:.95}
+.doc .note{position:absolute;top:8px;right:8px;font-size:12px;background:rgba(0,0,0,.25);padding:4px 10px;border-radius:8px}
+.glass{position:absolute;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:10px 16px;font-size:13px;font-weight:600;max-width:210px}
+.glass.a{top:15%;left:-4%}.glass.b{bottom:22%;left:-8%}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:48px}.doc{min-height:340px}.glass.a{left:0}.glass.b{left:0}}
+/* fan deck */
+.deck{--R:640px;--w:250px;--h:340px;--rot:0deg;position:relative;height:410px;overflow:hidden;margin:0 -20px}
+.fc{position:absolute;left:50%;top:48px;width:var(--w);height:var(--h);margin-left:calc(var(--w)/-2);border-radius:36px;padding:18px;color:#fff;overflow:hidden;display:block;transform-origin:50% calc(100% + var(--R));transform:rotate(calc(var(--a) + var(--rot))) translateY(var(--y,0px));transition:transform .6s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.fc:nth-child(1){--a:-21deg;background:radial-gradient(circle at 25% 85%,rgba(124,214,107,.9),transparent 55%),linear-gradient(160deg,#1FA45B,#0A4D2E)}
+.fc:nth-child(2){--a:-7deg;background:radial-gradient(circle at 70% 75%,rgba(31,164,91,.9),transparent 55%),linear-gradient(160deg,#0F7B45,#06301d)}
+.fc:nth-child(3){--a:7deg;background:radial-gradient(circle at 50% 70%,rgba(255,255,255,.55),transparent 50%),linear-gradient(160deg,#7CD66B,#0F7B45)}
+.fc:nth-child(4){--a:21deg;background:radial-gradient(circle at 30% 30%,rgba(124,214,107,.8),transparent 55%),linear-gradient(160deg,#0A5C36,#1FA45B)}
+.fc:after{content:"";position:absolute;inset:auto 0 0 0;height:50%;background:linear-gradient(to top,rgba(0,0,0,.4),transparent)}
+.fc:hover{--y:-16px;z-index:5}
+.fc h3{position:relative;z-index:1;font-size:16px;line-height:1.25;font-weight:700;max-width:68%}
+.fc small{position:absolute;z-index:1;left:18px;right:18px;bottom:18px;font-size:13px;opacity:.92}
+.fc .ic{position:absolute;z-index:1;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--g0);display:grid;place-items:center}
+@media(max-width:860px){.deck{--R:470px;--w:190px;--h:270px;height:340px;margin:0 -12px}.fc h3{font-size:14px}}
+/* video */
+.vp{border-radius:28px;aspect-ratio:16/9;background:linear-gradient(135deg,#06301d,#0F7B45);position:relative;overflow:hidden;display:grid;place-items:center;color:#fff}
+.vp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{width:84px;height:84px;border-radius:50%;border:0;background:#fff;color:var(--g0);cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.play:hover{transform:scale(1.06)}
+.play svg{width:30px;height:30px;fill:currentColor;margin-left:4px}
+.vt{position:absolute;left:24px;bottom:20px;right:24px;font-weight:600;font-size:15px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 14px}
+.tab{border:0;border-radius:999px;padding:12px 20px;font:600 14px inherit;font-family:inherit;background:var(--isl);color:var(--tx);cursor:pointer}
+.tab[aria-selected=true]{background:var(--grad);color:#fff}
+.yl{font-weight:600;font-size:14px;color:var(--g1);display:inline-flex;gap:6px;align-items:center}
+/* radial */
+.rad{position:relative;min-height:540px;display:grid;place-items:center;margin-top:10px}
+.rad:before,.rad:after{content:"";position:absolute;border:1px solid var(--line);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.rad:before{width:520px;height:520px}.rad:after{width:760px;height:760px}
+.core{width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#7CD66B 0%,rgba(124,214,107,.35) 45%,transparent 70%);display:grid;place-items:center;position:relative;z-index:1}
+.core svg{width:130px;height:130px;color:var(--g0)}
+.hs{position:absolute;max-width:230px;font-size:13px;color:var(--tx2);z-index:2}
+.hs h3{font-size:16px;color:var(--tx);display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hs h3:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--g1);flex:none}
+.hs a{color:var(--g1);font-weight:600;display:inline-block;margin-top:6px}
+.h1{top:6%;left:4%}.h2{top:6%;right:4%}.h3{bottom:6%;left:8%}.h4{bottom:6%;right:8%}
+@media(max-width:860px){.rad{display:block;min-height:0}.rad:before,.rad:after{display:none}.core{margin:0 auto 20px}.hs{position:static;max-width:none;margin-bottom:18px}}
+/* solusi */
+.sol{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative;z-index:1;margin-top:30px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;min-height:200px;transition:transform .2s}
+.sc:hover{transform:translateY(-2px) scale(1.02)}
+.sc h3{font-size:18px;margin:12px 0 6px}
+.sc p{font-size:14px;color:var(--tx2)}
+.sc .d{width:40px;height:40px;border-radius:12px;background:var(--grad)}
+.wm{font-size:clamp(70px,16vw,220px);font-weight:800;letter-spacing:-.05em;line-height:.8;color:var(--tx);opacity:.06;white-space:nowrap;margin:40px 0 -20px -10px;user-select:none}
+@media(max-width:960px){.sol{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.sol{grid-template-columns:1fr}}
+/* promo */
+.pr{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+.pc{display:flex;flex-direction:column;gap:12px}
+.pf{border-radius:28px;min-height:420px;background:linear-gradient(to top,rgba(6,48,29,.95),rgba(6,48,29,.35)),var(--grad);color:#fff;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.pf h3{font-size:34px;line-height:1.1;letter-spacing:-.02em}
+.gb{align-self:flex-start;background:var(--gold);color:#2a2000;font-weight:700;font-size:12px;padding:4px 12px;border-radius:999px}
+.pf .pz{font-size:22px;font-weight:700}
+.ps{background:var(--card);border-radius:28px;padding:22px;flex:1;position:relative;transition:transform .2s}
+.ps:hover{transform:translateY(-2px) scale(1.02)}
+.ps .th{height:70px;border-radius:18px;background:var(--grad);margin-bottom:14px;opacity:.9}
+.gb2{display:inline-block;background:var(--isl);color:var(--g1);font-weight:700;font-size:12px;padding:3px 12px;border-radius:999px}
+.ps h3{font-size:18px;margin:8px 0 4px}
+.ps p{font-size:14px;color:var(--tx2)}
+.ps a{color:var(--g1);font-weight:600;font-size:14px;display:inline-block;margin-top:8px}
+.fn{font-size:12px;color:var(--tx2);margin-top:16px}
+@media(max-width:860px){.pr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.pr::-webkit-scrollbar{display:none}.pc{display:contents}.pr>*{flex:0 0 86%;scroll-snap-align:start}.ps{flex:0 0 86%}}
+/* jadwal */
+.jd{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:10px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:24px;overflow:hidden}
+td,th{padding:18px 24px;text-align:left;border-bottom:1px solid var(--line);font-size:16px}
+tr:last-child td{border:0}
+th{font-size:13px;color:var(--tx2);font-weight:600}
+td:last-child{font-weight:700}
+.ad{background:var(--card);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.map{flex:1;min-height:120px;border-radius:18px;background:repeating-linear-gradient(45deg,var(--isl),var(--isl) 10px,transparent 10px,transparent 20px)}
+@media(max-width:860px){.jd{grid-template-columns:1fr}}
+/* footer */
+footer{background:var(--g0);color:#d9efe1;border-radius:36px 36px 0 0;padding:40px clamp(20px,5vw,64px);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:14px}
+footer .logo{color:#fff;font-size:20px}
+footer div{display:flex;flex-direction:column;gap:6px;max-width:340px}
+footer nav{all:unset;display:flex;gap:18px;flex-wrap:wrap}
+/* pill */
+.pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:40;background:var(--g0);color:#fff;border-radius:999px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);width:max-content;max-width:calc(100% - 24px);font-size:14px}
+.pill .btn{background:var(--g2);color:#0A2417;padding:11px 20px;font-size:14px;white-space:nowrap}
+@media(max-width:520px){.pill span{display:none}.pill{padding:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="pl" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></svg>
+
+<nav>
+  <a class="logo" href="#"><b>+</b>UNUSA Clinic</a>
+  <div class="menu"><a href="#layanan">Layanan</a><a href="#video">Video</a><a href="#promo">Promo</a><a href="#hero">Dokter</a><a href="#jadwal">Jadwal</a><a href="#kontak">Kontak</a></div>
+  <div class="nr"><a class="btn b1" href="#kontak">Daftar</a></div>
+</nav>
+
+<main class="wrap">
+<section class="isl hero" id="hero">
+  <div>
+    <span class="tag">Penanggung jawab klinis</span>
+    <h1><span>dr. David</span><br>Sajid Muhammad</h1>
+    <p>Layanan medis primer berbasis bukti, dari pemeriksaan sampai tindakan.</p>
+    <div class="cta"><a class="btn bw" href="#kontak">Daftar Konsultasi <svg class="i"><use href="#pl"/></svg></a><a class="btn bo" href="#video">Tonton Video Profil</a></div>
+    <div class="stats"><div><b>20+</b><small>Tahun pengabdian</small></div><div><b>300+</b><small>Tindakan klinis per bulan</small></div></div>
+  </div>
+  <div class="doc">
+    <span class="note">Ganti dengan foto dokter</span>
+    <svg class="p" viewBox="0 0 400 420" aria-hidden="true"><circle cx="200" cy="120" r="70" fill="#fff" opacity=".35"/><path d="M40 420c0-110 70-190 160-190s160 80 160 190z" fill="#fff" opacity=".35"/><path d="M200 235 165 420h70z" fill="#0A4D2E" opacity=".5"/></svg>
+    <div class="glass a">Fasilitas resmi BPJS &amp; UNUSA</div>
+    <div class="glass b">Pelayanan paripurna bedah minor &amp; lab</div>
+  </div>
+</section>
+
+<section class="isl" id="layanan">
+  <div class="head"><div><span class="tag">Layanan</span><h2>Keluhan apa yang bisa kami tangani</h2></div><div class="arrows"><button class="ab" data-s="#deck" data-d="-1" aria-label="Sebelumnya">←</button><button class="ab" data-s="#deck" data-d="1" aria-label="Berikutnya">→</button></div></div>
+  <div class="deck" id="deck">
+    <a class="fc" href="#kontak"><div><h3>Pengobatan umum &amp; demam</h3><small>Pemeriksaan dan terapi keluhan sehari-hari</small></div><span class="ic"><svg class="i"><use href="#ar"/></svg></span></a>
+    <a class="fc" href="#kontak"><div><h3>Tindakan bedah minor</h3><small>Mata ikan, kuku, rawat luka</small></div><span class="ic"><svg class="i"><use href="#ar"/></svg></span></a>
+    <a class="fc" href="#kontak"><div><h3>Laboratorium sederhana</h3><small>GDA, asam urat, kolesterol instan</small></div><span class="ic"><svg class="i"><use href="#ar"/></svg></span></a>
+    <a class="fc" href="#kontak"><div><h3>Nebulizer &amp; terapi inhalasi</h3><small>Bantuan untuk keluhan pernapasan</small></div><span class="ic"><svg class="i"><use href="#ar"/></svg></span></a>
+  </div>
+</section>
+
+<section class="isl white" id="video">
+  <span class="tag">Video</span><h2 style="margin-bottom:28px">Kenali Klinik Pratama UNUSA</h2>
+  <div class="vp" id="vp"><button class="play" id="play" aria-label="Putar video"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><div class="vt" id="vt"></div></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-i="0">Profil &amp; edukasi kesehatan Klinik Pratama UNUSA</button>
+    <button class="tab" role="tab" aria-selected="false" data-i="1">Pelayanan kesehatan &amp; pengabdian medis civitas UNUSA</button>
+  </div>
+  <a class="yl" id="yl" href="https://www.youtube.com/watch?v=6i0NBWCYFjI" target="_blank" rel="noopener">Buka di YouTube <svg class="i"><use href="#ar"/></svg></a>
+</section>
+
+<section class="isl white">
+  <span class="tag">Standar medis</span><h2>Layanan terpadu untuk setiap kebutuhan pasien</h2>
+  <div class="rad">
+    <div class="hs h1"><h3>Skrining kegawatdaruratan</h3>Cek kondisi dulu: perlu IGD, datang ke klinik, atau cukup konsultasi jarak jauh.<br><a href="#kontak">Selengkapnya +</a></div>
+    <div class="hs h2"><h3>Laboratorium cepat</h3>Gula darah, asam urat, dan kolesterol dengan hasil langsung.<br><a href="#kontak">Selengkapnya +</a></div>
+    <div class="core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
+    <div class="hs h3"><h3>Direct WhatsApp terintegrasi</h3>Identitas dan keluhan tersimpan, tidak perlu mengetik ulang.<br><a href="#kontak">Selengkapnya +</a></div>
+    <div class="hs h4"><h3>Tindakan steril bedah minor</h3>Peralatan steril untuk setiap tindakan.<br><a href="#kontak">Selengkapnya +</a></div>
+  </div>
+</section>
+
+<section class="isl">
+  <span class="tag">Solusi pasien</span><h2>Siapa pun Anda, ada layanan yang sesuai</h2>
+  <div class="sol">
+    <div class="sc"><div class="d"></div><h3>Pasien umum</h3><p>Datang langsung atau konsultasi dulu lewat WhatsApp.</p></div>
+    <div class="sc"><div class="d"></div><h3>Pasien BPJS Kesehatan</h3><p>Klinik resmi layanan BPJS untuk pemeriksaan dasar.</p></div>
+    <div class="sc"><div class="d"></div><h3>Civitas akademika UNUSA</h3><p>Layanan di dalam kampus, dekat dari kelas dan kantor.</p></div>
+    <div class="sc"><div class="d"></div><h3>Tindakan cepat darurat</h3><p>Penanganan awal untuk kondisi yang tidak bisa menunggu.</p></div>
+  </div>
+  <div class="wm" aria-hidden="true">KLINIK-UNUSA®</div>
+</section>
+
+<section class="isl" id="promo">
+  <div class="head"><div><span class="tag">Promo</span><h2>Promo &amp; penawaran klinik</h2></div><div class="arrows"><button class="ab" data-s="#pr" data-d="-1" aria-label="Sebelumnya">←</button><button class="ab" data-s="#pr" data-d="1" aria-label="Berikutnya">→</button></div></div>
+  <div class="pr" id="pr">
+    <div class="pf"><span class="gb">Promo bulan ini</span><h3>Paket Cek Lab Hemat</h3><p>Gula darah, asam urat, dan kolesterol dalam satu kali kunjungan.</p><div class="pz">Mulai Rp XX.000 <small style="font-weight:500;font-size:13px;opacity:.8">Berlaku s/d [tanggal]</small></div><div><a class="btn bw" href="#kontak" style="margin-top:8px">Ambil promo via WhatsApp <svg class="i"><use href="#pl"/></svg></a></div></div>
+    <div class="pc">
+      <div class="ps"><div class="th"></div><span class="gb2">Civitas UNUSA</span><h3>Diskon khusus mahasiswa &amp; karyawan UNUSA</h3><p>Tunjukkan kartu identitas saat mendaftar.</p><a href="#kontak">Lihat syarat +</a></div>
+      <div class="ps"><div class="th" style="opacity:.6"></div><span class="gb2">Layanan baru</span><h3>Konsultasi online via WhatsApp</h3><p>Isi skrining dulu, lalu lanjut konsultasi langsung dengan dokter.</p><a href="#kontak">Coba sekarang +</a></div>
+    </div>
+  </div>
+  <p class="fn">*Syarat dan ketentuan berlaku. Promo dapat berubah sewaktu-waktu.</p>
+</section>
+
+<section class="isl white" id="jadwal">
+  <span class="tag">Jadwal</span><h2>Jam operasional pelayanan</h2>
+  <div class="jd">
+    <table><tr><th>Hari</th><th>Jam buka</th></tr><tr><td>Senin–Jumat</td><td>08.00–20.00 WIB</td></tr><tr><td>Sabtu</td><td>08.00–14.00 WIB</td></tr><tr><td>Minggu</td><td>Darurat</td></tr></table>
+    <div class="ad"><b>Gedung Layanan Medis Terpadu UNUSA</b><span style="color:var(--tx2)">Jl. Raya Jemursari No. 57, Surabaya</span><div class="map" role="img" aria-label="Tempat peta"></div><a class="btn b1" style="align-self:flex-start" href="https://maps.app.goo.gl/7M5o4yJgBQwn8rRF6" target="_blank" rel="noopener">Petunjuk arah</a></div>
+  </div>
+</section>
+</main>
+
+<footer id="kontak" style="max-width:1280px;margin:12px auto 0">
+  <div><a class="logo" href="#"><b>+</b>UNUSA Clinic</a><span>Gedung Layanan Medis Terpadu UNUSA, Jl. Raya Jemursari No. 57, Surabaya</span></div>
+  <nav><a href="#layanan">Layanan</a><a href="#video">Video</a><a href="#promo">Promo</a><a href="#jadwal">Jadwal</a></nav>
+  <span>© Klinik Pratama UNUSA</span>
+</footer>
+
+<div class="pill"><span>Butuh konsultasi sekarang? Hubungi dokter atau admin</span><a class="btn" href="https://wa.me/62XXXXXXXXXX" target="_blank" rel="noopener">Konsultasi via WhatsApp <svg class="i"><use href="#pl"/></svg></a></div>
+
+<script>
+var V=[{id:"6i0NBWCYFjI",t:"Profil & edukasi kesehatan Klinik Pratama UNUSA"},{id:"_WqTZAoy3fI",t:"Pelayanan kesehatan & pengabdian medis civitas UNUSA"}],cur=0;
+function setV(i){cur=i;var vp=document.getElementById("vp"),f=vp.querySelector("iframe");if(f)f.remove();document.getElementById("play").style.display="grid";document.getElementById("vt").textContent=V[i].t;document.getElementById("yl").href="https://www.youtube.com/watch?v="+V[i].id;document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-selected",b.dataset.i==i)})}
+document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){setV(+b.dataset.i)}});
+document.getElementById("play").onclick=function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+V[cur].id+"?autoplay=1";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.title=V[cur].t;document.getElementById("vp").appendChild(f);this.style.display="none"};
+setV(0);
+document.querySelectorAll(".ab").forEach(function(b){b.onclick=function(){var el=document.querySelector(b.dataset.s),d=+b.dataset.d;if(el.id==="deck"){var r=(+el.dataset.r||0)-d*14;r=Math.max(-28,Math.min(28,r));el.dataset.r=r;el.style.setProperty("--rot",r+"deg")}else el.scrollBy({left:el.clientWidth*.6*d,behavior:"smooth"})}});
+</script>
+</body>
+</html>

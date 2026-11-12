@@ -40,6 +40,10 @@ import {
     FileText
 } from 'lucide-react';
 import LoginPage from './LoginPage';
+import DashboardLayout from './DashboardLayout';
+import PatientDashboard from './PatientDashboard';
+import DoctorDashboard from './DoctorDashboard';
+import AdminDashboard from './AdminDashboard';
 
 // Komponen Video Jantung dengan Real-Time Luma-Keying (Menghapus Latar Belakang Hitam 100%)
 function TransparentHeartbeat() {
@@ -111,16 +115,231 @@ function TransparentHeartbeat() {
     );
 }
 
+const clinicStaffPhotocards = [
+    {
+        id: 1,
+        name: "Prof. Dr. Ir. Tri Yogi Yuwono",
+        degree: "DEA, IPU, ASEAN.Eng.",
+        role: "Rektor UNUSA",
+        category: "Pimpinan",
+        unit: "Rektorat UNUSA",
+        tag: "Pimpinan Tertinggi",
+        photo: "/staff/rektor.jpg",
+        desc: "Pimpinan tertinggi institusi pembina dan pengarah kelembagaan Faskes UNUSA."
+    },
+    {
+        id: 2,
+        name: "dr. Paramita Sari",
+        degree: "M.Sc",
+        role: "Kepala Klinik Pratama",
+        category: "Pimpinan",
+        unit: "Manajemen Faskes",
+        tag: "Kepala Faskes",
+        photo: "/staff/kepala_klinik.jpg",
+        desc: "Pimpinan faskes penanggung jawab tata kelola mutu klinis dan akreditasi."
+    },
+    {
+        id: 3,
+        name: "dr. David Sajid Muhammad",
+        degree: "Dokter Penanggung Jawab Teknis",
+        role: "PJ Operasional & Dokter",
+        category: "Pimpinan",
+        unit: "Pelayanan Medis",
+        tag: "PJ Operasional",
+        photo: "/staff/pj_operasional.jpg",
+        desc: "Dokter penanggung jawab teknis operasional BPJS FKTP 0217B166."
+    },
+    {
+        id: 4,
+        name: "drg. Umi Hanik",
+        degree: "M.Kes.",
+        role: "Tim Mutu Faskes",
+        category: "Pimpinan",
+        unit: "Penjaminan Mutu",
+        tag: "Kendali Mutu",
+        photo: "/staff/mutu_umi.jpg",
+        desc: "Pengendalian mutu klinis dan standarisasi akreditasi paripurna klinik."
+    },
+    {
+        id: 5,
+        name: "Imamatul Faizah",
+        degree: "S.Kep.Ns., M.Tr.Kep",
+        role: "Tim Mutu Faskes",
+        category: "Pimpinan",
+        unit: "Penjaminan Mutu",
+        tag: "Keselamatan Pasien",
+        photo: "/staff/mutu_imamatul.jpg",
+        desc: "Monitoring evaluasi tata kelola kepatuhan SOP medis dan keselamatan pasien."
+    },
+    {
+        id: 6,
+        name: "drg. Dhiya Atika",
+        degree: "Dokter Gigi",
+        role: "Pelayanan Gigi & Mulut",
+        category: "Medis",
+        unit: "Poli Gigi",
+        tag: "Dokter Gigi",
+        photo: "/staff/dokter_dhiya.jpg",
+        desc: "Pemeriksaan, penambalan, pembersihan karang gigi (scaling), dan ekstraksi gigi."
+    },
+    {
+        id: 7,
+        name: "Dr. Eppy Setiyowati",
+        degree: "SPd., S.Kep., M.Kes",
+        role: "Perawat Senior",
+        category: "Medis",
+        unit: "Unit Pelayanan Medis",
+        tag: "Perawat",
+        photo: "/staff/perawat_eppy.jpg",
+        desc: "Asuhan keperawatan primer, perawatan luka modern, dan triase kegawatdaruratan."
+    },
+    {
+        id: 8,
+        name: "Arif Rahman Saleh",
+        degree: "S.Kep",
+        role: "Perawat & PJ Administrasi",
+        category: "Medis",
+        unit: "Unit Pelayanan Medis",
+        tag: "Perawat & Adm",
+        photo: "/staff/perawat_arif.jpg",
+        desc: "Pelayanan tindakan keperawatan rawat jalan dan koordinasi pendaftaran faskes."
+    },
+    {
+        id: 9,
+        name: "Yati Isnaini Safitri",
+        degree: "SST., Bdn., M.Kes.",
+        role: "Bidan Klinik Pratama",
+        category: "Medis",
+        unit: "KIA & KB",
+        tag: "Bidan",
+        photo: "/staff/bidan_yati.jpg",
+        desc: "Pelayanan KB injeksi, konsultasi kebidanan, dan kesehatan ibu anak terstandar."
+    },
+    {
+        id: 10,
+        name: "Lubna Luk Luk",
+        degree: "S.Si, Apt.",
+        role: "PJ Unit Farmasi",
+        category: "Farmasi",
+        unit: "Instalasi Farmasi",
+        tag: "Apoteker",
+        photo: "/staff/farmasi_lubna.jpg",
+        desc: "Penanggung jawab resep obat, formularium nasional BPJS, dan konseling obat."
+    },
+    {
+        id: 11,
+        name: "Rista Ria Puspita",
+        degree: "A.Md.Far.",
+        role: "Tenaga Teknis Farmasi",
+        category: "Farmasi",
+        unit: "Instalasi Farmasi",
+        tag: "Teknisi Farmasi",
+        photo: "/staff/farmasi_rista.jpg",
+        desc: "Peracikan obat, verifikasi stok sediaan farmasi, dan administrasi obat resep."
+    },
+    {
+        id: 12,
+        name: "Akmal Fahrizal",
+        degree: "S.Kep., Ners",
+        role: "Petugas Rekam Medis",
+        category: "Administrasi",
+        unit: "Administrasi & RME",
+        tag: "Rekam Medis",
+        photo: "/staff/rekam_medis_akmal.jpg",
+        desc: "Pencatatan rekam medis elektronik (RME) dan validasi berkas kepesertaan pasien."
+    },
+    {
+        id: 13,
+        name: "Abu Bakar",
+        degree: "S.Kom.",
+        role: "IT & SIM Klinik",
+        category: "Administrasi",
+        unit: "IT & Sistem Informasi",
+        tag: "IT & SIM",
+        photo: "/staff/it_abubakar.jpg",
+        desc: "Pengelolaan sistem informasi manajemen klinik terintegrasi dan bridging BPJS."
+    },
+    {
+        id: 14,
+        name: "Rukayati",
+        degree: "S.E., M.M",
+        role: "PJ Umum & Penunjang",
+        category: "Penunjang",
+        unit: "Unit Umum",
+        tag: "PJ Umum",
+        photo: "/staff/umum_rukayati.jpg",
+        desc: "Supervisi operasional sarana gedung faskes, logistik, dan kenyamanan lingkungan."
+    },
+    {
+        id: 15,
+        name: "Yauwan Tobing Lukiyono",
+        degree: "S.S.T., M.T",
+        role: "Kesehatan Lingkungan",
+        category: "Penunjang",
+        unit: "Kesling & K3",
+        tag: "Sanitasi & K3",
+        photo: "/staff/kesling_yauwan.jpg",
+        desc: "Pengelolaan limbah medis B3, baku mutu sterilisasi, dan higiene lingkungan faskes."
+    },
+    {
+        id: 16,
+        name: "Tri Atmoko",
+        degree: "S.E., M.M",
+        role: "Sarana Prasarana",
+        category: "Penunjang",
+        unit: "Logistik & Sarpras",
+        tag: "Sarpras",
+        photo: "/staff/sarpras_tri.jpg",
+        desc: "Pemeliharaan instrumen medis sterilisasi autoklaf dan inventaris alat klinik."
+    },
+    {
+        id: 17,
+        name: "Deny Yuli Purwadi",
+        degree: "Regu Pengamanan Faskes",
+        role: "Petugas Security",
+        category: "Penunjang",
+        unit: "Keamanan",
+        tag: "Security",
+        photo: "/staff/security_deny.jpg",
+        desc: "Protokol keamanan faskes 24 jam, ketertiban akses pasien, dan tanggap darurat."
+    },
+    {
+        id: 18,
+        name: "Zainal Arifin",
+        degree: "Sanitasi Ruang & Faskes",
+        role: "Cleaning Service",
+        category: "Penunjang",
+        unit: "Sanitasi Gedung",
+        tag: "Sanitasi",
+        photo: "/staff/cleaning_zainal.jpg",
+        desc: "Sterilisasi harian ruang tindakan medis, ruang tunggu, dan higienitas fasilitas faskes."
+    },
+    {
+        id: 19,
+        name: "Korps Medis Terpadu",
+        degree: "Sertifikasi Faskes UNUSA",
+        role: "Kolaborasi Dokter & Nakes",
+        category: "Medis",
+        unit: "Satu Faskes Terpadu",
+        tag: "Tim Faskes",
+        photo: "/staff/medis_paripurna.jpg",
+        desc: "Sinergi 19 tenaga medis & penunjang dalam melayani pasien primer BPJS dan umum."
+    }
+];
+
 export default function App() {
-    const [currentView, setCurrentView] = useState('landing'); // 'landing' | 'login'
+    const [activeStaffFilter, setActiveStaffFilter] = useState('Semua');
+    const [currentView, setCurrentView] = useState('landing'); // 'landing' | 'login' | 'dashboard'
     const [authTab, setAuthTab] = useState('login'); // 'login' | 'register'
     const [currentUser, setCurrentUser] = useState(null);
+    const [dashboardMenu, setDashboardMenu] = useState('home');
 
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [showTopBar, setShowTopBar] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const [activeVideoTab, setActiveVideoTab] = useState(0);
     const [videoPlaying, setVideoPlaying] = useState(false);
+    const [playingVideoId, setPlayingVideoId] = useState(null);
     
     // State Dark Mode (Simpan di localStorage & Sync dengan html.dark)
     const [darkMode, setDarkMode] = useState(() => {
@@ -364,18 +583,36 @@ export default function App() {
 
     const youtubeVideos = [
         {
-            id: "_WqTZAoy3fI",
-            title: "Pelayanan Kesehatan & Pengabdian Medis",
-            url: "https://www.youtube-nocookie.com/embed/_WqTZAoy3fI?autoplay=1",
-            originalLink: "https://www.youtube.com/watch?v=_WqTZAoy3fI",
-            desc: "Dedikasi dokter penanggung jawab dan tim medis dalam melayani faskes BPJS dan civitas akademika."
-        },
-        {
             id: "6i0NBWCYFjI",
             title: "Profil & Fasilitas Klinik Pratama UNUSA",
-            url: "https://www.youtube-nocookie.com/embed/6i0NBWCYFjI?autoplay=1",
+            url: "https://www.youtube.com/watch?v=6i0NBWCYFjI",
             originalLink: "https://www.youtube.com/watch?v=6i0NBWCYFjI",
-            desc: "Pengenalan fasilitas sterilisasi, sarana IGD primer, dan sistem penanganan pasien terintegrasi."
+            desc: "Pengenalan sarana sterilisasi, IGD primer, dan penanganan faskes terintegrasi.",
+            badge: "Fasilitas Medis"
+        },
+        {
+            id: "_WqTZAoy3fI",
+            title: "Pelayanan Kesehatan & Pengabdian Medis",
+            url: "https://www.youtube.com/watch?v=_WqTZAoy3fI",
+            originalLink: "https://www.youtube.com/watch?v=_WqTZAoy3fI",
+            desc: "Dedikasi dokter penanggung jawab dan tim medis melayani BPJS sivitas akademika.",
+            badge: "Pelayanan Faskes"
+        },
+        {
+            id: "3dwJF5BKYyw",
+            title: "Profil Sivitas & Lingkungan Kampus UNUSA",
+            url: "https://www.youtube.com/watch?v=3dwJF5BKYyw",
+            originalLink: "https://www.youtube.com/watch?v=3dwJF5BKYyw",
+            desc: "Dokumentasi keunggulan akademik, sarana prasarana kesehatan modern, dan ekosistem kampus.",
+            badge: "Kampus UNUSA"
+        },
+        {
+            id: "eJ3TG0eoRRE",
+            title: "Kiprah & Inovasi Kesehatan UNUSA",
+            url: "https://www.youtube.com/watch?v=eJ3TG0eoRRE",
+            originalLink: "https://www.youtube.com/watch?v=eJ3TG0eoRRE",
+            desc: "Transformasi layanan digital dan komitmen mutu pelayanan kesehatan primer bagi masyarakat.",
+            badge: "Inovasi Klinik"
         }
     ];
 
@@ -565,9 +802,33 @@ export default function App() {
                 onBackToHome={() => setCurrentView('landing')}
                 onLoginSuccess={(user) => {
                     setCurrentUser(user);
-                    alert(`Autentikasi Berhasil!\n\nSelamat datang: ${user.name}\nPeran: ${user.role.toUpperCase()}\n\nSistem siap dihubungkan ke Dashboard ${user.role.toUpperCase()} begitu referensi layout dikirimkan.`);
+                    setCurrentView('dashboard');
                 }}
             />
+        );
+    }
+
+    if (currentView === 'dashboard') {
+        const userRole = currentUser?.role || 'pasien';
+        return (
+            <DashboardLayout
+                currentUser={currentUser}
+                activeMenu={dashboardMenu}
+                onMenuChange={(menuId) => setDashboardMenu(menuId)}
+                onLogout={() => {
+                    setCurrentUser(null);
+                    setCurrentView('landing');
+                }}
+                onBackToLanding={() => setCurrentView('landing')}
+            >
+                {userRole === 'dokter' ? (
+                    <DoctorDashboard currentUser={currentUser} activeTab={dashboardMenu} onTabChange={setDashboardMenu} />
+                ) : userRole === 'admin' || userRole === 'super_admin' ? (
+                    <AdminDashboard currentUser={currentUser} activeTab={dashboardMenu} onTabChange={setDashboardMenu} />
+                ) : (
+                    <PatientDashboard currentUser={currentUser} activeTab={dashboardMenu} onTabChange={setDashboardMenu} />
+                )}
+            </DashboardLayout>
         );
     }
 
@@ -773,20 +1034,24 @@ export default function App() {
                                 )}
                             </div>
 
-                            {/* Tombol Login */}
+                            {/* Tombol Login / Dashboard */}
                             <button
                                 onClick={() => {
-                                    setAuthTab('login');
-                                    setCurrentView('login');
+                                    if (currentUser) {
+                                        setCurrentView('dashboard');
+                                    } else {
+                                        setAuthTab('login');
+                                        setCurrentView('login');
+                                    }
                                 }}
-                                className={`inline-flex items-center gap-1 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-xs font-bold whitespace-nowrap transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer ${
+                                className={`inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-xs font-bold whitespace-nowrap transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer ${
                                     isScrolled 
                                         ? 'bg-emerald-50 text-[#0A5C36] border border-[#0A5C36]/25 hover:bg-[#0A5C36] hover:text-white' 
                                         : 'border border-white/40 bg-white/20 text-white hover:bg-white hover:text-[#0A5C36]'
                                 }`}
                             >
                                 <LogIn className="size-3.5" />
-                                <span>Login</span>
+                                <span>{currentUser ? `Dashboard (${currentUser.role})` : 'Login'}</span>
                             </button>
 
                             {/* Tombol Daftar */}
@@ -975,58 +1240,43 @@ export default function App() {
                                     <div className="pointer-events-none absolute top-12 right-1/4 size-96 rounded-full bg-[#7CD66B]/20 blur-[110px] animate-pulse-glow"></div>
                                     <div className="pointer-events-none absolute bottom-10 left-10 size-80 rounded-full bg-[#06301D]/70 blur-[100px]"></div>
 
-                                    {/* Konten Utama Promo (Lebar Penuh & Mewah) */}
-                                    <div className="relative z-10 max-w-4xl pt-8 sm:pt-12">
+                                    {/* Konten Utama Promo (Minimalist & Editorial) */}
+                                    <div className="relative z-10 max-w-3xl pt-8 sm:pt-12">
                                         
-                                        {/* Kategori & Badges Promo */}
-                                        <div className="flex flex-wrap items-center gap-2.5 mb-4">
-                                            <span className="inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-black shadow-lg shadow-black/20 bg-white/20 backdrop-blur-xl border border-white/35 text-white">
-                                                <Sparkles className="size-3.5 text-[#F2B705]" />
-                                                <span>{promo.category}</span>
+                                        {/* Kategori Minimalist (Tanpa Tumpukan Pill Kaca) */}
+                                        <div className="flex items-center gap-2 mb-3">
+                                            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#7CD66B]">
+                                                {promo.category}
                                             </span>
-                                            <span className={`inline-block rounded-full px-3.5 py-1 text-xs font-black shadow-md ${promo.badgeColor}`}>
+                                            <span className="text-white/40">•</span>
+                                            <span className="text-[11px] sm:text-xs font-bold text-amber-300">
                                                 {promo.badge}
-                                            </span>
-                                            <span className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold bg-black/35 backdrop-blur-md text-emerald-200 border border-white/20">
-                                                <Clock className="size-3 text-[#F2B705]" />
-                                                <span>{promo.tag}</span>
                                             </span>
                                         </div>
 
                                         {/* Judul Besar Promo */}
-                                        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight leading-[1.1] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)] mb-3 sm:mb-4">
+                                        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-black tracking-tight leading-[1.12] text-white drop-shadow-md mb-3">
                                             {promo.title}
                                         </h1>
 
                                         {/* Tagline */}
-                                        <p className="text-sm sm:text-lg lg:text-xl font-bold text-emerald-200 drop-shadow-sm mb-3">
+                                        <p className="text-sm sm:text-lg font-bold text-emerald-100 drop-shadow-sm mb-3">
                                             {promo.tagline}
                                         </p>
 
                                         {/* Deskripsi Lengkap Promo */}
-                                        <p className="text-xs sm:text-sm lg:text-base text-white/90 leading-relaxed max-w-2xl drop-shadow-sm mb-6">
+                                        <p className="text-xs sm:text-sm text-white/85 leading-relaxed max-w-xl mb-7">
                                             {promo.desc}
                                         </p>
 
-                                        {/* Poin Keunggulan / Pills */}
-                                        <div className="flex flex-wrap items-center gap-2 mb-8">
-                                            {promo.pills.map((pill, pIdx) => (
-                                                <span key={pIdx} className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-white/25 shadow-sm">
-                                                    <CheckCircle2 className="size-3.5 text-[#7CD66B]" />
-                                                    <span>{pill}</span>
-                                                </span>
-                                            ))}
-                                        </div>
-
-                                        {/* Tombol Aksi Klaim Promo & Masuk SIM */}
-                                        <div className="flex flex-wrap items-center gap-3.5">
+                                        {/* Tombol Aksi Bersih & Minimalis */}
+                                        <div className="flex flex-wrap items-center gap-4">
                                             <a 
                                                 href={`https://wa.me/6282141190600?text=${encodeURIComponent(promo.waText)}`}
                                                 target="_blank" 
                                                 rel="noreferrer"
-                                                className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-xs sm:text-sm font-black text-[#0A4D2E] shadow-[0_16px_36px_rgba(0,0,0,0.4)] transition-all duration-300 hover:bg-[#F2B705] hover:text-[#2A2000] hover:scale-105 active:scale-95 cursor-pointer"
+                                                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-xs sm:text-sm font-black text-[#0A4D2E] shadow-xl transition-all duration-200 hover:bg-[#F2B705] hover:text-black hover:scale-[1.02] active:scale-95"
                                             >
-                                                <MessageCircle className="size-4.5 fill-current" />
                                                 <span>Ambil Promo via WhatsApp</span>
                                                 <ArrowRight className="size-4" />
                                             </a>
@@ -1036,12 +1286,9 @@ export default function App() {
                                                     setAuthTab('register');
                                                     setCurrentView('login');
                                                 }}
-                                                className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-xs sm:text-sm font-bold text-white backdrop-blur-xl border border-white/40 bg-white/15 shadow-lg transition-all duration-300 hover:scale-105 hover:bg-white/25 cursor-pointer"
+                                                className="text-xs sm:text-sm font-bold text-white/90 hover:text-white underline underline-offset-4 transition cursor-pointer"
                                             >
-                                                <span>Daftar Pasien Baru</span>
-                                                <span className="grid size-5 place-items-center rounded-full bg-white/20 text-[#F2B705] text-xs font-black">
-                                                    +
-                                                </span>
+                                                Daftar Pasien Baru →
                                             </button>
                                         </div>
 
@@ -1099,177 +1346,97 @@ export default function App() {
                 {/* ========================================================
                     ISLAND: PROFIL INSTITUSI — VISI, MISI, TUJUAN & MOTTO
                     ======================================================== */}
-                <section id="profil" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/30 backdrop-blur-3xl border border-white/60 p-8 sm:p-14 lg:p-20 shadow-[0_20px_50px_rgba(10,77,46,0.08)]">
+                <section id="profil" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/40 backdrop-blur-3xl border border-white/70 p-8 sm:p-14 lg:p-20 shadow-[0_20px_50px_rgba(10,77,46,0.06)]">
                     
-                    {/* Header Section */}
-                    <div className="max-w-3xl mb-8 sm:mb-12">
-                        <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/70 backdrop-blur-md px-3.5 py-1 text-xs font-bold text-[#0F7B45] border border-white/80 shadow-xs mb-3">
-                            <Award className="size-3.5 text-[#0F7B45]" />
-                            Profil & Komitmen Mutu
-                        </span>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0E1A14] leading-[1.15]">
-                            Landasan Visi, Misi & <br className="hidden sm:inline" />
+                    {/* Header Section — Tanpa Sub-Header, Typography Bersih */}
+                    <div className="max-w-3xl mb-10 sm:mb-12">
+                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-[#0E1A14] leading-[1.12]">
+                            Landasan Visi, Misi &amp; <br className="hidden sm:inline" />
                             <span className="text-[#0A4D2E]">Komitmen Pelayanan Medis</span>
                         </h2>
-                        <p className="mt-3.5 text-sm sm:text-base text-[#5B6B62] leading-relaxed max-w-2xl">
-                            Dedikasi institusional Klinik Pratama UNUSA dalam mewujudkan pelayanan kesehatan primer berstandar tinggi, profesional, dan akuntabel bagi seluruh sivitas dan masyarakat.
-                        </p>
+                        
                     </div>
 
-                    {/* HERO MOTTO BANNER */}
-                    <div className="group relative overflow-hidden rounded-[2.5rem] p-8 sm:p-10 text-white shadow-[0_20px_50px_-10px_rgba(6,48,29,0.45)] border border-emerald-500/30 mb-8 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl"
-                         style={{ background: 'linear-gradient(135deg, #06301D 0%, #0A4D2E 50%, #0F7B45 100%)' }}>
-                        {/* Ambient Glow Orbs */}
-                        <div className="pointer-events-none absolute -bottom-10 -right-10 size-60 rounded-full bg-[#7CD66B]/20 blur-3xl animate-pulse-glow" aria-hidden="true" />
-                        <div className="pointer-events-none absolute -top-10 -left-10 size-60 rounded-full bg-[#F2B705]/15 blur-3xl" aria-hidden="true" />
-
-                        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                            <div>
-                                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-black tracking-wider uppercase bg-white/15 text-[#F2B705] border border-white/20 shadow-xs mb-3">
-                                    <Sparkles className="size-3.5 fill-current" />
-                                    Motto Klinik Pratama UNUSA
-                                </span>
-                                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-tight text-white drop-shadow-sm">
-                                    “Profesional, Cepat, Tanggap & Menjunjung Tinggi Integritas”
-                                </h3>
-                                <p className="mt-2 text-xs sm:text-sm text-emerald-100/90 leading-relaxed max-w-xl">
-                                    Empat pilar nilai yang menjadi nafas operasional setiap dokter, perawat, analis, dan tenaga penunjang medis dalam melayani pasien setiap hari.
-                                </p>
-                            </div>
-                            <div className="shrink-0">
-                                <div className="size-16 sm:size-20 rounded-3xl bg-white/10 backdrop-blur-xl border border-white/25 flex items-center justify-center text-white shadow-inner transition-transform duration-300 group-hover:scale-110">
-                                    <ShieldCheck className="size-8 sm:size-10 text-[#7CD66B]" />
+                    {/* MOTTO BANNER — Bold, Clean, Sedikit Icon Animasi */}
+                    <div className="relative overflow-hidden rounded-[2.5rem] p-8 sm:p-12 text-white mb-10 border border-emerald-500/20"
+                         style={{ background: 'linear-gradient(135deg, #052617 0%, #0A4D2E 55%, #0F7B45 100%)' }}>
+                        {/* Subtle animated glow */}
+                        <div className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-emerald-400/10 blur-3xl animate-pulse-glow"></div>
+                        <div className="pointer-events-none absolute -bottom-10 -left-10 size-40 rounded-full bg-emerald-700/20 blur-2xl"></div>
+                        
+                        <div className="relative z-10 flex items-start gap-6">
+                            {/* Icon kecil — satu, animasi pulse */}
+                            <div className="hidden sm:flex shrink-0 mt-1">
+                                <div className="size-10 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm flex items-center justify-center">
+                                    <ShieldCheck className="size-5 text-emerald-300 animate-pulse" />
                                 </div>
+                            </div>
+                            <div className="max-w-4xl">
+                                <h3 className="text-2xl sm:text-3xl lg:text-[2.1rem] font-heading font-black tracking-tight text-white leading-[1.2] mb-3">
+                                    "Profesional, Cepat, Tanggap &amp; Menjunjung Tinggi Integritas"
+                                </h3>
+                                <p className="text-sm sm:text-[15px] text-emerald-100/85 leading-[1.75]">
+                                    Empat pilar nilai operasional setiap dokter, perawat, analis, dan tenaga penunjang medis dalam memberikan asuhan pasien terbaik setiap hari.
+                                </p>
                             </div>
                         </div>
                     </div>
 
-                    {/* BENTO GRID: VISI & TUJUAN (Top Row) + MISI (Bottom Row) */}
+                    {/* BENTO GRID: VISI & TUJUAN */}
                     <div className="grid gap-6">
                         
-                        {/* ROW 1: VISI & TUJUAN */}
                         <div className="grid gap-6 md:grid-cols-2">
                             
                             {/* Card Visi */}
-                            <div className="group rounded-[2.5rem] bg-white/80 hover:bg-white/95 backdrop-blur-2xl p-7 sm:p-9 border border-white/90 shadow-[0_16px_40px_-8px_rgba(10,77,46,0.12),inset_0_1.5px_2px_rgba(255,255,255,0.95)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl flex flex-col justify-between">
-                                <div>
-                                    <div className="flex items-center justify-between gap-4 mb-5">
-                                        <div className="size-12 rounded-2xl bg-gradient-to-br from-[#0A5C36] to-[#1FA45B] text-white flex items-center justify-center shadow-lg shadow-[#0A5C36]/25 transition-transform duration-300 group-hover:scale-110">
-                                            <Compass className="size-6 text-white" />
-                                        </div>
-                                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-emerald-50 text-[#0F7B45] border border-emerald-200/60 shadow-xs">
-                                            <span className="size-1.5 rounded-full bg-[#0F7B45]" />
-                                            Visi Institusi
-                                        </span>
+                            <div className="rounded-3xl bg-gradient-to-br from-white/95 to-emerald-50/40 backdrop-blur-xl p-7 sm:p-9 border border-white/80 shadow-sm hover:shadow-md transition-all">
+                                <div className="flex items-center gap-3 mb-4">
+                                    <div className="size-8 rounded-xl bg-emerald-100/80 flex items-center justify-center shrink-0">
+                                        <Compass className="size-4 text-[#0F7B45]" />
                                     </div>
-                                    <h3 className="text-xl sm:text-2xl font-black text-[#0E1A14] tracking-tight mb-3">
+                                    <h3 className="text-lg sm:text-xl font-heading font-black text-[#0E1A14] tracking-tight">
                                         Visi Klinik Pratama UNUSA
                                     </h3>
-                                    <div className="relative pl-4 border-l-3 border-[#0F7B45] mb-4">
-                                        <p className="text-sm sm:text-base font-bold text-[#0E1A14] leading-relaxed italic">
-                                            “Klinik Pratama dengan pelayanan kesehatan berkualitas yang mengedepankan profesionalisme, dan integritas untuk kepuasan pelanggan.”
-                                        </p>
-                                    </div>
                                 </div>
-                                <div className="pt-4 border-t border-emerald-900/10 flex items-center gap-2">
-                                    <CheckCircle2 className="size-4 text-[#0F7B45]" />
-                                    <span className="text-xs font-semibold text-[#5B6B62]">Orientasi Mutu & Keselamatan Pasien</span>
+                                <div className="pl-4 border-l-2 border-[#0F7B45]/60">
+                                    <p className="text-sm sm:text-[15px] font-medium text-[#0E1A14] leading-[1.75] italic">
+                                        "Klinik Pratama dengan pelayanan kesehatan berkualitas yang mengedepankan profesionalisme, dan integritas untuk kepuasan pelanggan."
+                                    </p>
                                 </div>
                             </div>
 
                             {/* Card Tujuan */}
-                            <div className="group rounded-[2.5rem] bg-white/80 hover:bg-white/95 backdrop-blur-2xl p-7 sm:p-9 border border-white/90 shadow-[0_16px_40px_-8px_rgba(10,77,46,0.12),inset_0_1.5px_2px_rgba(255,255,255,0.95)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl flex flex-col justify-between">
-                                <div>
-                                    <div className="flex items-center justify-between gap-4 mb-5">
-                                        <div className="size-12 rounded-2xl bg-gradient-to-br from-[#0F7B45] to-[#34A853] text-white flex items-center justify-center shadow-lg shadow-[#0F7B45]/25 transition-transform duration-300 group-hover:scale-110">
-                                            <Target className="size-6 text-white" />
-                                        </div>
-                                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-emerald-50 text-[#0F7B45] border border-emerald-200/60 shadow-xs">
-                                            <span className="size-1.5 rounded-full bg-[#0F7B45]" />
-                                            Tujuan Strategis
-                                        </span>
+                            <div className="rounded-3xl bg-gradient-to-br from-white/95 to-emerald-50/40 backdrop-blur-xl p-7 sm:p-9 border border-white/80 shadow-sm hover:shadow-md transition-all">
+                                <div className="flex items-center gap-3 mb-4">
+                                    <div className="size-8 rounded-xl bg-emerald-100/80 flex items-center justify-center shrink-0">
+                                        <Target className="size-4 text-[#0F7B45]" />
                                     </div>
-                                    <h3 className="text-xl sm:text-2xl font-black text-[#0E1A14] tracking-tight mb-3">
+                                    <h3 className="text-lg sm:text-xl font-heading font-black text-[#0E1A14] tracking-tight">
                                         Tujuan Klinik Pratama UNUSA
                                     </h3>
-                                    <p className="text-xs sm:text-sm text-[#5B6B62] leading-relaxed mb-4">
-                                        Sebagai pemenuhan peraturan dan perundang-undangan serta upaya peningkatan pelayanan kesehatan dan upaya pemberian Pertolongan Pertama Pada Kecelakaan (P3K) bagi seluruh pekerja yang terlibat dalam kegiatan bisnis di UNUSA.
-                                    </p>
                                 </div>
-                                <div className="pt-4 border-t border-emerald-900/10 flex flex-wrap items-center gap-2">
-                                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0E1A14] bg-white/80 px-2.5 py-0.5 rounded-md border border-slate-200 shadow-xs">
-                                        <CheckCircle2 className="size-3 text-[#0F7B45]" /> Standar K3 Kampus
-                                    </span>
-                                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0E1A14] bg-white/80 px-2.5 py-0.5 rounded-md border border-slate-200 shadow-xs">
-                                        <CheckCircle2 className="size-3 text-[#0F7B45]" /> Tanggap Darurat P3K
-                                    </span>
-                                </div>
+                                <p className="text-sm text-[#5B6B62] leading-[1.75]">
+                                    Sebagai pemenuhan peraturan dan perundang-undangan serta upaya peningkatan pelayanan kesehatan dan upaya pemberian Pertolongan Pertama Pada Kecelakaan (P3K) bagi seluruh pekerja yang terlibat dalam kegiatan bisnis di UNUSA.
+                                </p>
                             </div>
 
                         </div>
 
-                        {/* ROW 2: MISI (4 PILAR BESAR) */}
-                        <div className="rounded-[2.5rem] bg-white/80 hover:bg-white/95 backdrop-blur-2xl p-8 sm:p-10 border border-white/90 shadow-[0_16px_40px_-8px_rgba(10,77,46,0.12),inset_0_1.5px_2px_rgba(255,255,255,0.95)] transition-all duration-300">
-                            <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-                                <div>
-                                    <div className="flex items-center gap-2 mb-1.5">
-                                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-emerald-50 text-[#0F7B45] border border-emerald-200/60 shadow-xs">
-                                            <Award className="size-3 text-[#0F7B45]" />
-                                            Pedoman Kerja
-                                        </span>
-                                    </div>
-                                    <h3 className="text-2xl sm:text-3xl font-black text-[#0E1A14] tracking-tight">
-                                        Misi Klinik Pratama UNUSA
-                                    </h3>
-                                </div>
-                                <span className="text-xs font-bold text-[#5B6B62]">
-                                    4 Pilar Operasional Berkelanjutan
-                                </span>
-                            </div>
-
+                        {/* MISI — 4 Pilar */}
+                        <div className="rounded-3xl bg-gradient-to-br from-white/95 to-emerald-50/30 backdrop-blur-xl p-8 sm:p-10 border border-white/80 shadow-sm">
+                            <h3 className="text-xl sm:text-2xl font-heading font-black text-[#0E1A14] tracking-tight mb-7">
+                                Misi Klinik Pratama UNUSA
+                            </h3>
                             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                                 {[
-                                    {
-                                        no: '01',
-                                        title: 'Pelayanan Medis Terbaik',
-                                        desc: 'Memberikan pelayanan kesehatan terbaik dan dapat dipertanggung jawabkan secara medis professional.'
-                                    },
-                                    {
-                                        no: '02',
-                                        title: 'Kepatuhan Regulasi',
-                                        desc: 'Pemenuhan peraturan dan perundang-undangan Kesehatan yang berlaku.'
-                                    },
-                                    {
-                                        no: '03',
-                                        title: 'Kesehatan Lingkungan',
-                                        desc: 'Perlindungan kesehatan lingkungan di wilayah Klinik Pratama dan perusahaan.'
-                                    },
-                                    {
-                                        no: '04',
-                                        title: 'Mutu Berkesinambungan',
-                                        desc: 'Pengembangan pelayanan dan mutu Klinik Pratama secara berkesinambungan.'
-                                    }
+                                    { no: '01', title: 'Pelayanan Medis Terbaik', desc: 'Memberikan pelayanan kesehatan terbaik dan dapat dipertanggung jawabkan secara medis profesional.' },
+                                    { no: '02', title: 'Kepatuhan Regulasi', desc: 'Pemenuhan peraturan dan perundang-undangan kesehatan yang berlaku.' },
+                                    { no: '03', title: 'Kesehatan Lingkungan', desc: 'Perlindungan kesehatan lingkungan di wilayah Klinik Pratama dan kampus.' },
+                                    { no: '04', title: 'Mutu Berkesinambungan', desc: 'Pengembangan pelayanan dan mutu Klinik Pratama secara berkesinambungan.' }
                                 ].map((misi, i) => (
-                                    <div 
-                                        key={i}
-                                        className="group/item rounded-2xl bg-white/90 p-5 sm:p-6 border border-emerald-900/10 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#0F7B45]/40 flex flex-col justify-between min-h-[170px]"
-                                    >
-                                        <div>
-                                            <div className="flex items-center justify-between gap-2 mb-3">
-                                                <span className="text-xl font-black text-[#0F7B45] tracking-tight font-mono">
-                                                    {misi.no}
-                                                </span>
-                                                <div className="size-7 rounded-lg bg-emerald-50 text-[#0F7B45] grid place-items-center group-hover/item:bg-[#0F7B45] group-hover/item:text-white transition-colors">
-                                                    <CheckCircle2 className="size-4" />
-                                                </div>
-                                            </div>
-                                            <h4 className="text-sm font-black text-[#0E1A14] mb-1.5 group-hover/item:text-[#0F7B45] transition-colors">
-                                                {misi.title}
-                                            </h4>
-                                            <p className="text-xs text-[#5B6B62] leading-relaxed">
-                                                {misi.desc}
-                                            </p>
-                                        </div>
+                                    <div key={i} className="rounded-2xl bg-white/90 p-5 border border-slate-200/50 shadow-xs hover:border-[#0F7B45]/30 hover:shadow-sm transition-all">
+                                        <span className="text-2xl font-black text-[#0F7B45] font-mono block mb-2 leading-none">{misi.no}</span>
+                                        <h4 className="text-sm font-black text-[#0E1A14] mb-1.5 leading-snug">{misi.title}</h4>
+                                        <p className="text-xs text-[#5B6B62] leading-[1.65]">{misi.desc}</p>
                                     </div>
                                 ))}
                             </div>
@@ -1280,319 +1447,412 @@ export default function App() {
 
 
                 {/* ========================================================
-                    ISLAND: VIDEO PROFIL RESMI — FLOATING GLASS PLAYER
+                    ISLAND: VIDEO PROFIL UNUSA — STAGGERED BENTO GRID (2x2 BERSELANG-SELING)
                     ======================================================== */}
-                <section id="video" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/30 backdrop-blur-3xl border border-white/60 p-8 sm:p-14 lg:p-20 shadow-[0_12px_40px_rgba(10,77,46,0.04)]">
+                <section id="video" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/40 dark:bg-slate-900/40 backdrop-blur-3xl border border-white/70 dark:border-white/10 p-6 sm:p-12 lg:p-16 shadow-[0_12px_40px_rgba(10,77,46,0.04)]">
                     
-                    {/* Header Video yang Menarik & Berwibawa */}
-                    <div className="max-w-3xl mb-8 sm:mb-10">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-emerald-900/10 text-emerald-800 text-xs font-bold tracking-wider uppercase mb-3 shadow-xs">
-                            <span className="w-2 h-2 rounded-full bg-[#0F7B45] animate-pulse"></span>
-                            Dokumentasi & Tur Fasilitas
+                    {/* Header Video Sesuai Judul Sketsa User: "Video profil unusa" */}
+                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10 pb-5 border-b border-slate-200/60 dark:border-white/10">
+                        <div>
+                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-[#0A4D2E]/10 dark:bg-emerald-500/20 text-[#0A4D2E] dark:text-emerald-400 mb-2.5 border border-[#0A4D2E]/20">
+                                <Sparkles className="size-3.5" />
+                                <span>Galeri Video Resmi</span>
+                            </div>
+                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-[#0E1A14] dark:text-white">
+                                Video Profil UNUSA
+                            </h2>
+                            <p className="mt-1 text-xs sm:text-sm text-[#4A5D52] dark:text-slate-400 max-w-2xl">
+                                Mengenal lebih dekat fasilitas rawat jalan, tim dokter, layanan kesehatan sivitas, dan ekosistem kampus terpadu.
+                            </p>
                         </div>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0E1A14] leading-[1.15]">
-                            Melihat Lebih Dekat <br className="hidden sm:inline" />
-                            <span className="text-[#0A4D2E]">Pelayanan & Fasilitas Medis Kami</span>
-                        </h2>
+
+                        <div className="flex items-center gap-2 self-start sm:self-end">
+                            <span className="text-xs font-mono font-bold text-[#0A4D2E] dark:text-emerald-400 px-3.5 py-1.5 rounded-full bg-emerald-500/10 dark:bg-white/10 border border-emerald-500/20">
+                                4 Video Dokumentasi
+                            </span>
+                        </div>
                     </div>
 
-                    {/* Frame Video: Lebar Maksimal Megah (Full Width Pulau) + Bayangan Melayang */}
-                    <div className="relative w-full mx-auto my-4">
+                    {/* STAGGERED BENTO GRID SESUAI SKETSA USER (BARIS 1: 5-7 | BARIS 2: 7-5) */}
+                    <div className="space-y-5">
                         
-                        {/* Floor Shadow Realistis di Bawah Video */}
-                        <div className="absolute -bottom-8 inset-x-8 sm:inset-x-14 h-28 bg-black/60 blur-3xl rounded-full -z-10 pointer-events-none"></div>
-                        <div className="absolute -bottom-4 inset-x-16 sm:inset-x-24 h-20 bg-[#0A4D2E]/40 blur-2xl rounded-full -z-10 pointer-events-none"></div>
+                        {/* ----------------------------------------------------
+                            BARIS 1: KIRI SEDANG (5 Kolom) + KANAN LEBAR (7 Kolom)
+                            ---------------------------------------------------- */}
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                            
+                            {/* Kotak 1: Video 1 (Kompak / Sedang - 5 Kolom) */}
+                            <div className="lg:col-span-5">
+                                <div className="relative group overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-black border border-white/20 shadow-[0_15px_35px_rgba(0,0,0,0.2)] aspect-video transition-all duration-300 hover:shadow-2xl hover:border-emerald-500/40">
+                                    {playingVideoId === youtubeVideos[0].id ? (
+                                        <div className="relative w-full h-full">
+                                            <iframe
+                                                src={`https://www.youtube.com/embed/${youtubeVideos[0].id}?autoplay=1&rel=0&modestbranding=1`}
+                                                title={youtubeVideos[0].title}
+                                                className="w-full h-full border-0"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                allowFullScreen
+                                            />
+                                            <button
+                                                type="button"
+                                                onClick={() => setPlayingVideoId(null)}
+                                                title="Tutup Video"
+                                                className="absolute top-3 right-3 z-20 size-8 rounded-full bg-black/80 hover:bg-black text-white flex items-center justify-center backdrop-blur-md border border-white/20 transition-all cursor-pointer shadow-lg active:scale-95"
+                                            >
+                                                <X className="size-4" />
+                                            </button>
+                                        </div>
+                                    ) : (
+                                        <div 
+                                            onClick={() => setPlayingVideoId(youtubeVideos[0].id)}
+                                            className="relative w-full h-full cursor-pointer overflow-hidden"
+                                        >
+                                            <img
+                                                src={`https://img.youtube.com/vi/${youtubeVideos[0].id}/hqdefault.jpg`}
+                                                alt={youtubeVideos[0].title}
+                                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                                loading="lazy"
+                                            />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/20 group-hover:via-black/25 transition-all" />
 
-                        {/* Player Video Langsung (Full-Width, Border Hairline Kaca Presisi) */}
-                        <div className="relative overflow-hidden rounded-[2.5rem] sm:rounded-[3.25rem] bg-black shadow-[0_35px_80px_-15px_rgba(0,0,0,0.6)] border border-white/25 w-full" style={{ aspectRatio: '16/9' }}>
-                            <iframe 
-                                src={`https://www.youtube.com/embed/${youtubeVideos[activeVideoTab].id}?rel=0&modestbranding=1`}
-                                title={youtubeVideos[activeVideoTab].title}
-                                className="absolute inset-0 w-full h-full border-0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                allowFullScreen
-                            />
+                                            <div className="absolute top-3.5 left-4 z-10">
+                                                <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-white/20 text-white backdrop-blur-md border border-white/25">
+                                                    {youtubeVideos[0].badge}
+                                                </span>
+                                            </div>
+
+                                            <div className="absolute inset-0 flex items-center justify-center z-10">
+                                                <div className="size-13 sm:size-14 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-400 group-hover:from-emerald-500 group-hover:to-teal-300 text-white flex items-center justify-center shadow-[0_0_30px_rgba(16,185,129,0.6)] group-hover:scale-110 transition-all duration-300">
+                                                    <Play className="size-5 sm:size-6 fill-white translate-x-0.5" />
+                                                </div>
+                                            </div>
+
+                                            <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 z-10">
+                                                <h3 className="text-sm sm:text-base font-bold text-white line-clamp-1 group-hover:text-emerald-300 transition-colors">
+                                                    {youtubeVideos[0].title}
+                                                </h3>
+                                                <p className="text-[11px] text-white/70 line-clamp-1 mt-0.5">
+                                                    {youtubeVideos[0].desc}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+
+                            {/* Kotak 2: Video 2 (Lebar / Utama - 7 Kolom) */}
+                            <div className="lg:col-span-7">
+                                <div className="relative group overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-black border border-white/20 shadow-[0_15px_35px_rgba(0,0,0,0.2)] aspect-video transition-all duration-300 hover:shadow-2xl hover:border-emerald-500/40">
+                                    {playingVideoId === youtubeVideos[1].id ? (
+                                        <div className="relative w-full h-full">
+                                            <iframe
+                                                src={`https://www.youtube.com/embed/${youtubeVideos[1].id}?autoplay=1&rel=0&modestbranding=1`}
+                                                title={youtubeVideos[1].title}
+                                                className="w-full h-full border-0"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                allowFullScreen
+                                            />
+                                            <button
+                                                type="button"
+                                                onClick={() => setPlayingVideoId(null)}
+                                                title="Tutup Video"
+                                                className="absolute top-3 right-3 z-20 size-8 rounded-full bg-black/80 hover:bg-black text-white flex items-center justify-center backdrop-blur-md border border-white/20 transition-all cursor-pointer shadow-lg active:scale-95"
+                                            >
+                                                <X className="size-4" />
+                                            </button>
+                                        </div>
+                                    ) : (
+                                        <div 
+                                            onClick={() => setPlayingVideoId(youtubeVideos[1].id)}
+                                            className="relative w-full h-full cursor-pointer overflow-hidden"
+                                        >
+                                            <img
+                                                src={`https://img.youtube.com/vi/${youtubeVideos[1].id}/hqdefault.jpg`}
+                                                alt={youtubeVideos[1].title}
+                                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                                loading="lazy"
+                                            />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/20 group-hover:via-black/25 transition-all" />
+
+                                            <div className="absolute top-3.5 left-4 z-10">
+                                                <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-white/20 text-white backdrop-blur-md border border-white/25">
+                                                    {youtubeVideos[1].badge}
+                                                </span>
+                                            </div>
+
+                                            <div className="absolute inset-0 flex items-center justify-center z-10">
+                                                <div className="size-14 sm:size-16 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-400 group-hover:from-emerald-500 group-hover:to-teal-300 text-white flex items-center justify-center shadow-[0_0_30px_rgba(16,185,129,0.6)] group-hover:scale-110 transition-all duration-300">
+                                                    <Play className="size-6 sm:size-7 fill-white translate-x-0.5" />
+                                                </div>
+                                            </div>
+
+                                            <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 z-10">
+                                                <h3 className="text-sm sm:text-base font-bold text-white line-clamp-1 group-hover:text-emerald-300 transition-colors">
+                                                    {youtubeVideos[1].title}
+                                                </h3>
+                                                <p className="text-[11px] sm:text-xs text-white/70 line-clamp-1 mt-0.5">
+                                                    {youtubeVideos[1].desc}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+
                         </div>
 
-                    </div>
+                        {/* ----------------------------------------------------
+                            BARIS 2: KIRI LEBAR (7 Kolom) + KANAN SEDANG (5 Kolom)
+                            (POLA BERSELANG-SELING PERSIS GAMBAR USER)
+                            ---------------------------------------------------- */}
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                            
+                            {/* Kotak 3: Video 3 (Lebar / Utama - 7 Kolom) */}
+                            <div className="lg:col-span-7">
+                                <div className="relative group overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-black border border-white/20 shadow-[0_15px_35px_rgba(0,0,0,0.2)] aspect-video transition-all duration-300 hover:shadow-2xl hover:border-emerald-500/40">
+                                    {playingVideoId === youtubeVideos[2].id ? (
+                                        <div className="relative w-full h-full">
+                                            <iframe
+                                                src={`https://www.youtube.com/embed/${youtubeVideos[2].id}?autoplay=1&rel=0&modestbranding=1`}
+                                                title={youtubeVideos[2].title}
+                                                className="w-full h-full border-0"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                allowFullScreen
+                                            />
+                                            <button
+                                                type="button"
+                                                onClick={() => setPlayingVideoId(null)}
+                                                title="Tutup Video"
+                                                className="absolute top-3 right-3 z-20 size-8 rounded-full bg-black/80 hover:bg-black text-white flex items-center justify-center backdrop-blur-md border border-white/20 transition-all cursor-pointer shadow-lg active:scale-95"
+                                            >
+                                                <X className="size-4" />
+                                            </button>
+                                        </div>
+                                    ) : (
+                                        <div 
+                                            onClick={() => setPlayingVideoId(youtubeVideos[2].id)}
+                                            className="relative w-full h-full cursor-pointer overflow-hidden"
+                                        >
+                                            <img
+                                                src={`https://img.youtube.com/vi/${youtubeVideos[2].id}/hqdefault.jpg`}
+                                                alt={youtubeVideos[2].title}
+                                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                                loading="lazy"
+                                            />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/20 group-hover:via-black/25 transition-all" />
 
-                    {/* Switcher Tabs Video Minimalis & Sejajar Presisi dengan Video */}
-                    <div className="mt-5 flex items-center justify-between gap-4 w-full px-1">
-                        <div className="inline-flex p-1 rounded-full bg-white/70 backdrop-blur-xl border border-white/80 shadow-xs">
-                            {youtubeVideos.map((video, idx) => (
-                                <button 
-                                    key={idx}
-                                    onClick={() => handleTabChange(idx)}
-                                    className={`rounded-full px-4 sm:px-5 py-1.5 text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
-                                        activeVideoTab === idx 
-                                            ? 'bg-[#0A4D2E] text-white shadow-xs' 
-                                            : 'text-[#4A5D52] hover:text-[#0A4D2E] hover:bg-white/60'
-                                    }`}
-                                >
-                                    Video {idx + 1}
-                                </button>
-                            ))}
+                                            <div className="absolute top-3.5 left-4 z-10">
+                                                <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-white/20 text-white backdrop-blur-md border border-white/25">
+                                                    {youtubeVideos[2].badge}
+                                                </span>
+                                            </div>
+
+                                            <div className="absolute inset-0 flex items-center justify-center z-10">
+                                                <div className="size-14 sm:size-16 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-400 group-hover:from-emerald-500 group-hover:to-teal-300 text-white flex items-center justify-center shadow-[0_0_30px_rgba(16,185,129,0.6)] group-hover:scale-110 transition-all duration-300">
+                                                    <Play className="size-6 sm:size-7 fill-white translate-x-0.5" />
+                                                </div>
+                                            </div>
+
+                                            <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 z-10">
+                                                <h3 className="text-sm sm:text-base font-bold text-white line-clamp-1 group-hover:text-emerald-300 transition-colors">
+                                                    {youtubeVideos[2].title}
+                                                </h3>
+                                                <p className="text-[11px] sm:text-xs text-white/70 line-clamp-1 mt-0.5">
+                                                    {youtubeVideos[2].desc}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+
+                            {/* Kotak 4: Video 4 (Kompak / Sedang - 5 Kolom) */}
+                            <div className="lg:col-span-5">
+                                <div className="relative group overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-black border border-white/20 shadow-[0_15px_35px_rgba(0,0,0,0.2)] aspect-video transition-all duration-300 hover:shadow-2xl hover:border-emerald-500/40">
+                                    {playingVideoId === youtubeVideos[3].id ? (
+                                        <div className="relative w-full h-full">
+                                            <iframe
+                                                src={`https://www.youtube.com/embed/${youtubeVideos[3].id}?autoplay=1&rel=0&modestbranding=1`}
+                                                title={youtubeVideos[3].title}
+                                                className="w-full h-full border-0"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                allowFullScreen
+                                            />
+                                            <button
+                                                type="button"
+                                                onClick={() => setPlayingVideoId(null)}
+                                                title="Tutup Video"
+                                                className="absolute top-3 right-3 z-20 size-8 rounded-full bg-black/80 hover:bg-black text-white flex items-center justify-center backdrop-blur-md border border-white/20 transition-all cursor-pointer shadow-lg active:scale-95"
+                                            >
+                                                <X className="size-4" />
+                                            </button>
+                                        </div>
+                                    ) : (
+                                        <div 
+                                            onClick={() => setPlayingVideoId(youtubeVideos[3].id)}
+                                            className="relative w-full h-full cursor-pointer overflow-hidden"
+                                        >
+                                            <img
+                                                src={`https://img.youtube.com/vi/${youtubeVideos[3].id}/hqdefault.jpg`}
+                                                alt={youtubeVideos[3].title}
+                                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                                loading="lazy"
+                                            />
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/20 group-hover:via-black/25 transition-all" />
+
+                                            <div className="absolute top-3.5 left-4 z-10">
+                                                <span className="px-3 py-1 rounded-full text-[10px] font-bold bg-white/20 text-white backdrop-blur-md border border-white/25">
+                                                    {youtubeVideos[3].badge}
+                                                </span>
+                                            </div>
+
+                                            <div className="absolute inset-0 flex items-center justify-center z-10">
+                                                <div className="size-13 sm:size-14 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-400 group-hover:from-emerald-500 group-hover:to-teal-300 text-white flex items-center justify-center shadow-[0_0_30px_rgba(16,185,129,0.6)] group-hover:scale-110 transition-all duration-300">
+                                                    <Play className="size-5 sm:size-6 fill-white translate-x-0.5" />
+                                                </div>
+                                            </div>
+
+                                            <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 z-10">
+                                                <h3 className="text-sm sm:text-base font-bold text-white line-clamp-1 group-hover:text-emerald-300 transition-colors">
+                                                    {youtubeVideos[3].title}
+                                                </h3>
+                                                <p className="text-[11px] text-white/70 line-clamp-1 mt-0.5">
+                                                    {youtubeVideos[3].desc}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+
                         </div>
 
-                        <a 
-                            href={youtubeVideos[activeVideoTab].originalLink}
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0F7B45] hover:text-[#0A4D2E] transition-colors group"
-                        >
-                            <span>Tonton di YouTube</span>
-                            <ExternalLink className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </a>
                     </div>
                 </section>
 
 
                 {/* ========================================================
-                    ISLAND: STRUKTUR ORGANISASI RESMI SK REKTOR (TENTANG KAMI)
+                    ISLAND: STRUKTUR ORGANISASI RESMI SK REKTOR (TENTANG KAMI) — 3D MODERN & JELAS
                     ======================================================== */}
-                <section id="struktur" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/30 backdrop-blur-3xl border border-white/60 p-8 sm:p-14 lg:p-20 shadow-[0_20px_50px_rgba(10,77,46,0.08)]">
+                <section id="struktur" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/40 backdrop-blur-3xl border border-white/70 p-8 sm:p-12 lg:p-16 shadow-[0_20px_50px_rgba(10,77,46,0.06)]">
                     
-                    <div className="max-w-3xl mb-10">
-                        <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/70 backdrop-blur-md px-3.5 py-1 text-xs font-bold text-[#0F7B45] border border-white/80 shadow-xs mb-3">
-                            <Users className="size-3.5 text-[#0F7B45]" />
-                            Tata Kelola Faskes Resmi UNUSA
+                    {/* Header Struktur Organisasi (Clean & Minimalist Tanpa Sub-Header & Tanpa Paragraf) */}
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-slate-200/70">
+                        <div className="max-w-2xl">
+                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-[#0E1A14] leading-[1.12]">
+                                Struktur Organisasi &amp; <br className="hidden sm:inline" />
+                                <span className="text-[#0A4D2E]">Kepemimpinan Medis</span>
+                            </h2>
+                        </div>
+
+                        {/* Filter Tabs / Kategori Unit */}
+                        <div className="flex flex-wrap items-center gap-2">
+                            {['Semua', 'Pimpinan', 'Medis', 'Farmasi', 'Administrasi', 'Penunjang'].map((cat) => {
+                                const isSelected = activeStaffFilter === cat;
+                                return (
+                                    <button
+                                        key={cat}
+                                        type="button"
+                                        onClick={() => setActiveStaffFilter(cat)}
+                                        className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
+                                            isSelected
+                                                ? 'bg-[#0A4D2E] text-white shadow-md scale-105'
+                                                : 'bg-white/70 text-slate-600 hover:bg-white hover:text-[#0A4D2E] border border-white/80 backdrop-blur-md'
+                                        }`}
+                                    >
+                                        {cat === 'Semua' ? 'Semua (19)' : cat}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
+
+                    {/* GALERI PHOTOCARD ELEGAN (EFEK KACA + GRADASI WARNA STUDIO + BAYANGAN NYATA DI FOTO) */}
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-5">
+                        {clinicStaffPhotocards
+                            .filter((staff) => activeStaffFilter === 'Semua' || staff.category === activeStaffFilter)
+                            .map((staff) => {
+                                // Gradasi Studio Kustom Berdasarkan Kategori
+                                const studioGradients = {
+                                    'Pimpinan': 'from-[#042113] via-[#0A4D2E] to-[#127042]',
+                                    'Medis': 'from-[#063025] via-[#0D5C46] to-[#148365]',
+                                    'Farmasi': 'from-[#12213D] via-[#1E3A6D] to-[#2B5499]',
+                                    'Administrasi': 'from-[#102B3F] via-[#184B6E] to-[#256B99]',
+                                    'Penunjang': 'from-[#261E14] via-[#4D3A24] to-[#735737]'
+                                };
+                                const bgGrad = studioGradients[staff.category] || 'from-[#0A4D2E] to-[#06301D]';
+
+                                return (
+                                    <div
+                                        key={staff.id}
+                                        className="group relative rounded-[26px] bg-white/70 backdrop-blur-2xl p-3 border border-white/80 shadow-[0_12px_32px_rgba(10,77,46,0.08)] hover:shadow-[0_24px_50px_rgba(10,77,46,0.22)] hover:-translate-y-2.5 hover:border-emerald-300/80 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                                    >
+                                        {/* Shimmer Efek Kaca di Atas Kartu */}
+                                        <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-white/60 to-transparent"></div>
+
+                                        {/* Wadah Foto Portrait dengan Bayangan Tebal & Gradasi Warna Studio */}
+                                        <div 
+                                            className={`relative w-full overflow-hidden rounded-[20px] bg-gradient-to-br ${bgGrad} shadow-[0_12px_24px_rgba(0,0,0,0.32)] border border-white/40`} 
+                                            style={{ aspectRatio: '3/4' }}
+                                        >
+                                            <img
+                                                src={staff.photo}
+                                                alt={staff.name}
+                                                className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-108 contrast-[1.05] brightness-[1.02]"
+                                                onError={(e) => {
+                                                    e.target.onerror = null;
+                                                    e.target.src = '/doctor-male.png';
+                                                }}
+                                            />
+                                            
+                                            {/* Bayangan Vignette Dalam di Foto */}
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent pointer-events-none"></div>
+
+                                            {/* Floating Pill Kaca di Atas Foto */}
+                                            <div className="absolute top-2 left-2 z-10">
+                                                <span className="inline-block px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-black/40 backdrop-blur-md text-emerald-200 border border-white/30 shadow-md">
+                                                    {staff.tag}
+                                                </span>
+                                            </div>
+
+                                            {/* Label Unit di Bawah Foto */}
+                                            <div className="absolute bottom-2 left-2.5 right-2.5 z-10">
+                                                <span className="inline-block text-[10px] font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] truncate w-full">
+                                                    {staff.unit}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        {/* Informasi Profil di Bawah Foto */}
+                                        <div className="pt-3 pb-1 px-1 flex flex-col justify-between flex-1 relative z-10">
+                                            <div>
+                                                <h4 className="font-heading font-black text-xs sm:text-[13px] text-[#0E1A14] leading-snug tracking-tight group-hover:text-[#0A4D2E] transition-colors line-clamp-1">
+                                                    {staff.name}
+                                                </h4>
+                                                <div className="text-[10px] font-semibold text-[#0F7B45] truncate mt-0.5">
+                                                    {staff.role}
+                                                </div>
+                                            </div>
+                                            <div className="text-[9px] text-slate-500 line-clamp-2 mt-1.5 leading-relaxed font-medium">
+                                                {staff.desc}
+                                            </div>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                    </div>
+
+                    {/* Footer Legal SK Rektor */}
+                    <div className="mt-8 pt-4 border-t border-slate-200/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#5B6B62]">
+                        <span className="font-medium text-center sm:text-left">
+                            Bagan kepengurusan resmi berdasarkan Surat Keputusan (SK) Rektor Universitas Nahdlatul Ulama Surabaya.
                         </span>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-[#0E1A14] leading-[1.15]">
-                            Struktur Organisasi & <br className="hidden sm:inline" />
-                            <span className="text-[#0A4D2E]">Tata Kelola Faskes</span>
-                        </h2>
-                        <p className="mt-3.5 text-sm sm:text-base text-[#5B6B62] leading-relaxed">
-                            Bagan kepemimpinan medis dan manajerial operasional Klinik Pratama Universitas Nahdlatul Ulama Surabaya sesuai Surat Keputusan (SK) Rektor UNUSA tertanggal 07 Oktober 2026.
-                        </p>
+                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-[#0A4D2E] text-[11px] font-bold border border-emerald-200/60 shrink-0">
+                            <span className="size-1.5 rounded-full bg-[#0F7B45]"></span>
+                            <span>19 Personel Resmi</span>
+                        </div>
                     </div>
 
-                    {/* BAGAN STRUKTUR ORGANISASI RESMI */}
-                    <div className="space-y-6">
-
-                        {/* Level 1: REKTOR */}
-                        <div className="mx-auto max-w-lg rounded-2xl bg-gradient-to-r from-[#06301D] to-[#0A4D2E] p-5 sm:p-6 text-white text-center shadow-lg border border-emerald-500/30">
-                            <span className="inline-block px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#F2B705] text-[#2A2000] mb-1.5">
-                                Pimpinan Tertinggi Universitas
-                            </span>
-                            <div className="text-xs font-bold text-emerald-200 uppercase tracking-wider">Rektor UNUSA</div>
-                            <h3 className="text-lg sm:text-xl font-heading font-black text-white mt-0.5">
-                                Prof. Dr. Ir. Tri Yogi Yuwono, DEA, IPU, ASEAN.Eng.
-                            </h3>
-                        </div>
-
-                        {/* Connector Line */}
-                        <div className="mx-auto h-6 w-0.5 bg-[#0F7B45]/40"></div>
-
-                        {/* Level 2: KEPALA KLINIK */}
-                        <div className="mx-auto max-w-md rounded-2xl bg-white/90 backdrop-blur-xl p-4 sm:p-5 text-center shadow-md border border-emerald-900/10">
-                            <span className="inline-block px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-[#0A5C36] mb-1">
-                                Pimpinan Institusi Faskes
-                            </span>
-                            <div className="text-xs font-bold text-[#0F7B45] uppercase tracking-wider">Kepala Klinik</div>
-                            <h4 className="text-base sm:text-lg font-heading font-black text-[#0E1A14]">
-                                dr. Paramita Sari, M.Sc
-                            </h4>
-                        </div>
-
-                        {/* Connector Line */}
-                        <div className="mx-auto h-6 w-0.5 bg-[#0F7B45]/40"></div>
-
-                        {/* Level 3: PENANGGUNG JAWAB PELAYANAN */}
-                        <div className="mx-auto max-w-md rounded-2xl bg-white/90 backdrop-blur-xl p-4 sm:p-5 text-center shadow-md border border-emerald-900/10">
-                            <div className="text-xs font-bold text-[#0F7B45] uppercase tracking-wider">Penanggung Jawab Pelayanan</div>
-                            <h4 className="text-base sm:text-lg font-heading font-black text-[#0E1A14]">
-                                dr. Paramita Sari, M.Sc
-                            </h4>
-                        </div>
-
-                        {/* Connector Line */}
-                        <div className="mx-auto h-6 w-0.5 bg-[#0F7B45]/40"></div>
-
-                        {/* Level 4: PENANGGUNG JAWAB OPERASIONAL & TIM MUTU */}
-                        <div className="mx-auto max-w-4xl grid md:grid-cols-12 gap-5 items-center">
-                            
-                            {/* Tim Mutu (Staff Khusus Penjaminan Mutu & Akreditasi) */}
-                            <div className="md:col-span-5 rounded-2xl bg-amber-50/90 border border-amber-200/90 p-5 shadow-sm">
-                                <div className="flex items-center gap-2 mb-2">
-                                    <span className="size-2 rounded-full bg-amber-500 animate-pulse"></span>
-                                    <span className="text-xs font-black uppercase tracking-wider text-amber-900">Tim Mutu Faskes</span>
-                                </div>
-                                <div className="space-y-1.5 text-xs text-[#0E1A14] font-semibold">
-                                    <div className="flex items-start gap-1.5">
-                                        <span className="text-amber-800 font-bold">1.</span>
-                                        <span>drg. Umi Hanik, M.Kes.</span>
-                                    </div>
-                                    <div className="flex items-start gap-1.5">
-                                        <span className="text-amber-800 font-bold">2.</span>
-                                        <span>Imamatul Faizah, S.Kep.Ns., M.Tr.Kep</span>
-                                    </div>
-                                </div>
-                                <div className="mt-2.5 pt-2 border-t border-amber-200/60 text-[10px] text-amber-800/80 font-bold">
-                                    Pengendalian Mutu Pelayanan & Akreditasi Paripurna
-                                </div>
-                            </div>
-
-                            {/* Penanggung Jawab Operasional */}
-                            <div className="md:col-span-7 rounded-2xl bg-gradient-to-br from-[#0A4D2E] to-[#0F7B45] p-5 text-white shadow-lg border border-emerald-400/30">
-                                <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/20 text-[#F2B705] mb-1">
-                                    Operasional & Layanan
-                                </span>
-                                <div className="text-xs font-bold text-emerald-100 uppercase tracking-wider">Penanggung Jawab Operasional</div>
-                                <h4 className="text-lg font-heading font-black text-white mt-0.5">
-                                    dr. David Sajid Muhammad
-                                </h4>
-                                <p className="mt-1 text-xs text-emerald-100/90">
-                                    Dokter Penanggung Jawab Teknis Faskes BPJS FKTP 0217B166
-                                </p>
-                            </div>
-                        </div>
-
-                        {/* Connector Line ke 4 Unit */}
-                        <div className="mx-auto h-8 w-0.5 bg-[#0F7B45]/40"></div>
-
-                        {/* Level 5: 4 UNIT PELAKSANA TEKNIS */}
-                        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                            
-                            {/* Unit 1: Pelayanan Medis */}
-                            <div className="rounded-2xl bg-white/90 backdrop-blur-xl p-5 border border-emerald-900/10 shadow-md flex flex-col justify-between hover:shadow-lg transition">
-                                <div>
-                                    <div className="text-[10px] font-black uppercase tracking-wider text-[#0F7B45] bg-emerald-50 px-2.5 py-1 rounded-md inline-block mb-2">
-                                        Unit 1
-                                    </div>
-                                    <h5 className="text-sm font-black text-[#0E1A14] leading-snug">
-                                        Unit Pelayanan Medis
-                                    </h5>
-                                    <div className="mt-1 text-xs font-bold text-[#0A5C36]">
-                                        PJ: dr. David Sajid Muhammad
-                                    </div>
-
-                                    <div className="mt-3 pt-3 border-t border-slate-100 space-y-2 text-[11px] text-[#2E4035]">
-                                        <div>
-                                            <span className="font-bold text-[#0E1A14] block">Dokter Umum:</span>
-                                            <div className="pl-2 space-y-0.5 text-slate-700">
-                                                <div>a) dr. Paramita Sari, M.Sc</div>
-                                                <div>b) dr. David Sajid Muhammad</div>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <span className="font-bold text-[#0E1A14] block">Dokter Gigi:</span>
-                                            <div className="pl-2 text-slate-700">drg. Dhiya Atika</div>
-                                        </div>
-                                        <div>
-                                            <span className="font-bold text-[#0E1A14] block">Perawat:</span>
-                                            <div className="pl-2 space-y-0.5 text-slate-700">
-                                                <div>a) Dr. Eppy Setiyowati, SPd., S.Kep., M.Kes</div>
-                                                <div>b) Arif Rahman Saleh, S.Kep</div>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <span className="font-bold text-[#0E1A14] block">Bidan:</span>
-                                            <div className="pl-2 text-slate-700">Yati Isnaini Safitri, SST., Bdn., M.Kes.</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Unit 2: Farmasi */}
-                            <div className="rounded-2xl bg-white/90 backdrop-blur-xl p-5 border border-emerald-900/10 shadow-md flex flex-col justify-between hover:shadow-lg transition">
-                                <div>
-                                    <div className="text-[10px] font-black uppercase tracking-wider text-[#0F7B45] bg-emerald-50 px-2.5 py-1 rounded-md inline-block mb-2">
-                                        Unit 2
-                                    </div>
-                                    <h5 className="text-sm font-black text-[#0E1A14] leading-snug">
-                                        Unit Farmasi
-                                    </h5>
-                                    <div className="mt-1 text-xs font-bold text-[#0A5C36]">
-                                        PJ: Lubna Luk Luk, S.Si, Apt.
-                                    </div>
-
-                                    <div className="mt-3 pt-3 border-t border-slate-100 space-y-2 text-[11px] text-[#2E4035]">
-                                        <div>
-                                            <span className="font-bold text-[#0E1A14] block">Tenaga Teknis Kefarmasian:</span>
-                                            <div className="pl-2 text-slate-700 mt-0.5">
-                                                Rista Ria Puspita, A.Md.Far.
-                                            </div>
-                                        </div>
-                                        <div className="text-[10px] text-slate-500 pt-2 leading-relaxed">
-                                            Pengelolaan resep obat, formularium nasional BPJS, dan penyimpanan sediaan farmasi terstandar.
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Unit 3: Administrator & Pendaftaran */}
-                            <div className="rounded-2xl bg-white/90 backdrop-blur-xl p-5 border border-emerald-900/10 shadow-md flex flex-col justify-between hover:shadow-lg transition">
-                                <div>
-                                    <div className="text-[10px] font-black uppercase tracking-wider text-[#0F7B45] bg-emerald-50 px-2.5 py-1 rounded-md inline-block mb-2">
-                                        Unit 3
-                                    </div>
-                                    <h5 className="text-sm font-black text-[#0E1A14] leading-snug">
-                                        Unit Administrator & Pendaftaran
-                                    </h5>
-                                    <div className="mt-1 text-xs font-bold text-[#0A5C36]">
-                                        PJ: Arif Rahman Saleh, S.Kep
-                                    </div>
-
-                                    <div className="mt-3 pt-3 border-t border-slate-100 space-y-2 text-[11px] text-[#2E4035]">
-                                        <div>
-                                            <span className="font-bold text-[#0E1A14] block">1. Rekam Medis:</span>
-                                            <div className="pl-2 text-slate-700">Akmal Fahrizal, S.Kep., Ners</div>
-                                        </div>
-                                        <div>
-                                            <span className="font-bold text-[#0E1A14] block">2. IT & SIM Klinik:</span>
-                                            <div className="pl-2 text-slate-700">Abu Bakar, S.Kom.</div>
-                                        </div>
-                                        <div className="text-[10px] text-slate-500 pt-2 leading-relaxed">
-                                            Pencatatan rekam medis elektronik, bridging BPJS P-Care & Mobile JKN, dan infrastruktur SIM.
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Unit 4: Umum */}
-                            <div className="rounded-2xl bg-white/90 backdrop-blur-xl p-5 border border-emerald-900/10 shadow-md flex flex-col justify-between hover:shadow-lg transition">
-                                <div>
-                                    <div className="text-[10px] font-black uppercase tracking-wider text-[#0F7B45] bg-emerald-50 px-2.5 py-1 rounded-md inline-block mb-2">
-                                        Unit 4
-                                    </div>
-                                    <h5 className="text-sm font-black text-[#0E1A14] leading-snug">
-                                        Unit Umum & Penunjang
-                                    </h5>
-                                    <div className="mt-1 text-xs font-bold text-[#0A5C36]">
-                                        PJ: Rukayani, S.E., M.M
-                                    </div>
-
-                                    <div className="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-[11px] text-[#2E4035]">
-                                        <div>
-                                            <span className="font-bold text-[#0E1A14] block">1. Kesehatan Lingkungan:</span>
-                                            <div className="pl-2 text-slate-700">Yauwan Tobing Lukiyono, S.S.T., M.T</div>
-                                        </div>
-                                        <div>
-                                            <span className="font-bold text-[#0E1A14] block">2. Sarana Prasarana:</span>
-                                            <div className="pl-2 text-slate-700">Tri Atmoko, S.E., M.M</div>
-                                        </div>
-                                        <div>
-                                            <span className="font-bold text-[#0E1A14] block">3. Security:</span>
-                                            <div className="pl-2 text-slate-700">Deny Yuli Purwadi</div>
-                                        </div>
-                                        <div>
-                                            <span className="font-bold text-[#0E1A14] block">4. Cleaning Service:</span>
-                                            <div className="pl-2 text-slate-700">Zainal Arifin</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        {/* Footer Catatan SK */}
-                        <div className="rounded-2xl bg-white/70 p-4 border border-white/90 text-center shadow-xs">
-                            <span className="text-xs font-bold text-[#5B6B62]">
-                                📜 Bagan struktur organisasi disahkan berdasarkan SK Rektor Universitas Nahdlatul Ulama Surabaya Tanggal 07 Oktober 2026.
-                            </span>
-                        </div>
-
-                    </div>
                 </section>
 
 
@@ -1601,121 +1861,181 @@ export default function App() {
                     ======================================================== */}
                 <section id="layanan" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/30 backdrop-blur-3xl border border-white/60 p-8 sm:p-14 lg:p-20 shadow-[0_12px_40px_rgba(10,77,46,0.04)]">
                     
-                    <div className="mb-10 text-center sm:text-left max-w-3xl">
-                        <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/70 backdrop-blur-md px-3.5 py-1 text-xs font-bold text-[#0F7B45] border border-white/80 shadow-xs mb-3">
-                            <HeartPulse className="size-3.5 text-[#0F7B45]" />
-                            Layanan Medis Klinik Pratama UNUSA
-                        </span>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-[#0E1A14] leading-[1.15]">
-                            Layanan Klinik Terpadu & <br className="hidden sm:inline" />
-                            <span className="text-[#0A4D2E]">Berstandar Akreditasi</span>
+                    {/* Header Layanan — Minimalist & Bersih Tanpa Paragraf & Tanpa Sub-Header */}
+                    <div className="mb-6 max-w-3xl">
+                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-[#0E1A14] leading-[1.12]">
+                            Layanan Klinik Terpadu <br className="hidden sm:inline" />
+                            <span className="text-[#0A4D2E]">&amp; Berstandar Akreditasi</span>
                         </h2>
-                        <p className="mt-3 text-sm sm:text-base text-[#5B6B62] leading-relaxed">
-                            8 layanan klinis komprehensif berbasis bukti untuk seluruh pasien umum, peserta BPJS Kesehatan, dan sivitas akademika UNUSA.
-                        </p>
                     </div>
 
-                    {/* OPSI A: 4 KARTU KIRI - JANTUNG 3D DI TENGAH - 4 KARTU KANAN */}
-                    <div className="grid lg:grid-cols-12 items-center gap-6">
+                    {/* TAMPILAN DESKTOP: FULL 360 DEGREE RADIAL ORBIT RING (BUKAN 4 KIRI 4 KANAN KAKU) */}
+                    <div className="hidden lg:block relative w-full select-none" style={{ height: '760px' }}>
                         
-                        {/* KOLOM KIRI (4 Layanan: Pengobatan Umum, KB Injeksi, Rawat Luka, Laboratorium Sederhana) */}
-                        <div className="lg:col-span-4 space-y-4 order-2 lg:order-1">
-                            {medicalServicesLeft.map((svc) => {
-                                const IconComponent = svc.icon;
-                                return (
-                                    <div 
-                                        key={svc.id}
-                                        className="group rounded-2xl sm:rounded-3xl p-5 sm:p-6 backdrop-blur-2xl bg-white/50 hover:bg-white/90 border border-white/80 shadow-[0_12px_32px_rgba(10,77,46,0.06),inset_0_1.5px_2px_rgba(255,255,255,0.95)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-                                    >
-                                        <div className="flex items-start justify-between gap-3 mb-2.5">
-                                            <div className="size-10 rounded-xl bg-gradient-to-br from-[#0A5C36] to-[#1FA45B] text-white flex items-center justify-center shadow-md shadow-[#0A5C36]/20 transition-transform duration-300 group-hover:scale-110">
-                                                <IconComponent className="size-5 text-white" />
-                                            </div>
-                                            <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#0F7B45] border border-emerald-200/60 shadow-xs">
-                                                {svc.badge}
-                                            </span>
-                                        </div>
-                                        <h3 className="text-base sm:text-lg font-heading font-black text-[#0E1A14] tracking-tight mb-1.5 group-hover:text-[#0A5C36] transition-colors">
-                                            {svc.title}
-                                        </h3>
-                                        <p className="text-xs sm:text-[13px] text-[#5B6B62] leading-relaxed">
-                                            {svc.desc}
-                                        </p>
-                                        <a 
-                                            href={`https://wa.me/6282141190600?text=${encodeURIComponent(svc.waMsg)}`}
-                                            target="_blank" 
-                                            rel="noreferrer"
-                                            className="mt-3.5 inline-flex items-center gap-1.5 font-bold text-xs text-[#0F7B45] group-hover:text-[#0A4D2E] transition"
-                                        >
-                                            <span>Konsultasi Layanan</span>
-                                            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
-                                        </a>
-                                    </div>
-                                );
-                            })}
+                        {/* Lingkaran Orbit Konsentris */}
+                        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                            <div className="size-[640px] rounded-full border border-dashed border-[#0F7B45]/20 animate-spin-slow"></div>
+                            <div className="absolute size-[480px] rounded-full border border-emerald-800/10"></div>
+                            <div className="absolute size-[340px] rounded-full bg-emerald-400/5 blur-3xl"></div>
                         </div>
 
-                        {/* KOLOM TENGAH: JANTUNG 3D BERPUTAR DENGAN AMBIENT RADAR & GLOW */}
-                        <div className="lg:col-span-4 flex flex-col items-center justify-center relative min-h-[460px] sm:min-h-[520px] lg:min-h-[580px] order-1 lg:order-2">
-                            
-                            {/* Lingkaran Konsentris Radar Berputar */}
-                            <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[340px] sm:size-[420px] rounded-full border border-dashed border-[#0F7B45]/25 animate-spin-slow"></div>
-                            <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[440px] sm:size-[520px] rounded-full border border-slate-200/80"></div>
-
-                            {/* Pendaran Aura Hijau Bulat */}
-                            <div className="absolute size-[300px] sm:size-[360px] rounded-full animate-pulse-glow bg-[#7CD66B]/35 blur-3xl pointer-events-none"></div>
-                            <div className="absolute size-[240px] sm:size-[300px] rounded-full bg-[#0F7B45]/25 blur-2xl pointer-events-none"></div>
-
-                            {/* Video Canvas Jantung 3D Transparan */}
-                            <div className="relative z-10 pointer-events-none">
+                        {/* PUSAT ORBIT: JANTUNG 3D BERPUTAR & BERDETAK TRANSPARAN */}
+                        <div className="absolute z-20" style={{ left: '50%', top: '50%', transform: 'translate(-50%, -50%)' }}>
+                            <div className="relative pointer-events-none">
+                                <div className="absolute inset-0 size-[280px] rounded-full bg-[#7CD66B]/25 blur-3xl pointer-events-none"></div>
                                 <TransparentHeartbeat />
                             </div>
+                        </div>
 
-                            {/* Badge Status di Bawah Jantung */}
-                            <div className="relative z-20 mt-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-white text-xs font-black text-[#0A5C36] shadow-lg flex items-center gap-2">
-                                <HeartPulse className="size-4 text-rose-500 animate-pulse" />
-                                <span>Pusat Layanan Medis Terpadu</span>
+                        {/* 8 LAYANAN MELINGKAR PENUH 360 DERAJAT (JAM 12, 1:30, 3, 4:30, 6, 7:30, 9, 10:30) */}
+
+                        {/* 1. JAM 12 (ATAS MURNI) — Kapsul Horizontal Lebar Melayang di Atas Jantung */}
+                        <div className="absolute z-30 group" style={{ top: '15px', left: '50%', transform: 'translateX(-50%)', width: '420px' }}>
+                            <div className="rounded-full bg-white/90 backdrop-blur-2xl px-6 py-3.5 border border-white shadow-[0_12px_32px_rgba(10,77,46,0.08)] hover:shadow-[0_20px_42px_rgba(10,77,46,0.18)] hover:-translate-y-1 hover:border-emerald-400/60 transition-all duration-300 flex items-center justify-between gap-4">
+                                <div className="flex items-center gap-3">
+                                    <span className="font-mono text-xs font-black text-[#0A5C36] bg-emerald-100/80 px-2.5 py-1 rounded-full">01</span>
+                                    <div>
+                                        <h3 className="text-sm font-black text-[#0E1A14] group-hover:text-[#0A4D2E] transition-colors leading-tight">Pengobatan Umum</h3>
+                                        <p className="text-[11px] text-[#5B6B62] line-clamp-1">Demam, infeksi saluran napas, hipertensi & flu.</p>
+                                    </div>
+                                </div>
+                                <a href="https://wa.me/6282141190600?text=Halo%20Dokter%2C%20saya%20ingin%20Pengobatan%20Umum" target="_blank" rel="noreferrer" className="shrink-0 size-8 rounded-full bg-emerald-50 group-hover:bg-[#0A4D2E] text-[#0A4D2E] group-hover:text-white flex items-center justify-center transition-all shadow-xs">
+                                    <ArrowRight className="size-4" />
+                                </a>
                             </div>
                         </div>
 
-                        {/* KOLOM KANAN (4 Layanan: Operasi Kecil, Pengeluaran Benda Asing, Nebulizer, Dan Lain Sebagainya) */}
-                        <div className="lg:col-span-4 space-y-4 order-3">
-                            {medicalServicesRight.map((svc) => {
-                                const IconComponent = svc.icon;
-                                return (
-                                    <div 
-                                        key={svc.id}
-                                        className="group rounded-2xl sm:rounded-3xl p-5 sm:p-6 backdrop-blur-2xl bg-white/50 hover:bg-white/90 border border-white/80 shadow-[0_12px_32px_rgba(10,77,46,0.06),inset_0_1.5px_2px_rgba(255,255,255,0.95)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-                                    >
-                                        <div className="flex items-start justify-between gap-3 mb-2.5">
-                                            <div className="size-10 rounded-xl bg-gradient-to-br from-[#0F7B45] to-[#34A853] text-white flex items-center justify-center shadow-md shadow-[#0F7B45]/20 transition-transform duration-300 group-hover:scale-110">
-                                                <IconComponent className="size-5 text-white" />
-                                            </div>
-                                            <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#0F7B45] border border-emerald-200/60 shadow-xs">
-                                                {svc.badge}
-                                            </span>
-                                        </div>
-                                        <h3 className="text-base sm:text-lg font-heading font-black text-[#0E1A14] tracking-tight mb-1.5 group-hover:text-[#0A5C36] transition-colors">
-                                            {svc.title}
-                                        </h3>
-                                        <p className="text-xs sm:text-[13px] text-[#5B6B62] leading-relaxed">
-                                            {svc.desc}
-                                        </p>
-                                        <a 
-                                            href={`https://wa.me/6282141190600?text=${encodeURIComponent(svc.waMsg)}`}
-                                            target="_blank" 
-                                            rel="noreferrer"
-                                            className="mt-3.5 inline-flex items-center gap-1.5 font-bold text-xs text-[#0F7B45] group-hover:text-[#0A4D2E] transition"
-                                        >
-                                            <span>Konsultasi Layanan</span>
-                                            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
-                                        </a>
+                        {/* 2. JAM 1:30 (KANAN ATAS) — Kartu Organik Asimetris Lembut */}
+                        <div className="absolute z-30 group" style={{ top: '110px', right: '3%', width: '270px' }}>
+                            <div className="rounded-[32px] rounded-tl-lg bg-gradient-to-br from-white/95 to-emerald-50/50 backdrop-blur-2xl p-5 border border-white shadow-[0_12px_30px_rgba(10,77,46,0.07)] hover:shadow-[0_20px_40px_rgba(10,77,46,0.16)] hover:-translate-y-1 hover:border-emerald-400/60 transition-all duration-300">
+                                <div className="flex items-center justify-between mb-2">
+                                    <span className="font-mono text-xs font-black text-[#0A5C36]/50">02</span>
+                                    <span className="text-[10px] font-bold uppercase text-[#0A5C36] bg-emerald-100/80 px-2 py-0.5 rounded-full">Keluarga Berencana</span>
+                                </div>
+                                <h3 className="text-sm font-black text-[#0E1A14] group-hover:text-[#0A4D2E] transition-colors mb-1">KB Injeksi</h3>
+                                <p className="text-[11px] text-[#5B6B62] leading-relaxed mb-2.5">KB suntik 1 & 3 bulan aman dengan bidan profesional.</p>
+                                <a href="https://wa.me/6282141190600?text=Halo%2C%20konsultasi%20KB%20Injeksi" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F7B45] group-hover:gap-2 transition-all">
+                                    <span>Konsultasi</span><ArrowRight className="size-3" />
+                                </a>
+                            </div>
+                        </div>
+
+                        {/* 3. JAM 3 (KANAN MURNI) — Kartu Organik Lengkung Sisi Kanan */}
+                        <div className="absolute z-30 group" style={{ top: '50%', right: '0%', transform: 'translateY(-50%)', width: '275px' }}>
+                            <div className="rounded-[28px] rounded-bl-[36px] bg-white/95 backdrop-blur-2xl p-5 border border-white shadow-[0_12px_30px_rgba(10,77,46,0.07)] hover:shadow-[0_20px_40px_rgba(10,77,46,0.16)] hover:-translate-y-1 hover:border-emerald-400/60 transition-all duration-300">
+                                <div className="flex items-center justify-between mb-2">
+                                    <span className="font-mono text-xs font-black text-[#0A5C36]/50">03</span>
+                                    <span className="text-[10px] font-bold uppercase text-[#0A5C36] bg-emerald-100/80 px-2 py-0.5 rounded-full">Tindakan Steril</span>
+                                </div>
+                                <h3 className="text-sm font-black text-[#0E1A14] group-hover:text-[#0A4D2E] transition-colors mb-1">Rawat Luka</h3>
+                                <p className="text-[11px] text-[#5B6B62] leading-relaxed mb-2.5">Perawatan luka diabetes, luka bakar & perban autoklaf.</p>
+                                <a href="https://wa.me/6282141190600?text=Halo%2C%20butuh%20Rawat%20Luka" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F7B45] group-hover:gap-2 transition-all">
+                                    <span>Konsultasi</span><ArrowRight className="size-3" />
+                                </a>
+                            </div>
+                        </div>
+
+                        {/* 4. JAM 4:30 (KANAN BAWAH) — Kartu Organik Asimetris Bawah */}
+                        <div className="absolute z-30 group" style={{ bottom: '105px', right: '3%', width: '270px' }}>
+                            <div className="rounded-[34px] rounded-tr-[38px] bg-gradient-to-br from-white/95 to-emerald-50/50 backdrop-blur-2xl p-5 border border-white shadow-[0_12px_30px_rgba(10,77,46,0.07)] hover:shadow-[0_20px_40px_rgba(10,77,46,0.16)] hover:-translate-y-1 hover:border-emerald-400/60 transition-all duration-300">
+                                <div className="flex items-center justify-between mb-2">
+                                    <span className="font-mono text-xs font-black text-[#0A5C36]/50">04</span>
+                                    <span className="text-[10px] font-bold uppercase text-[#0A5C36] bg-emerald-100/80 px-2 py-0.5 rounded-full">Hasil 5 Menit</span>
+                                </div>
+                                <h3 className="text-sm font-black text-[#0E1A14] group-hover:text-[#0A4D2E] transition-colors mb-1">Laboratorium Sederhana</h3>
+                                <p className="text-[11px] text-[#5B6B62] leading-relaxed mb-2.5">Cek cepat GDA, Asam Urat, dan Kolesterol instan.</p>
+                                <a href="https://wa.me/6282141190600?text=Halo%2C%20cek%20Laboratorium" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F7B45] group-hover:gap-2 transition-all">
+                                    <span>Konsultasi</span><ArrowRight className="size-3" />
+                                </a>
+                            </div>
+                        </div>
+
+                        {/* 5. JAM 6 (BAWAH MURNI) — Kapsul Horizontal Lebar Melayang di Bawah Jantung */}
+                        <div className="absolute z-30 group" style={{ bottom: '15px', left: '50%', transform: 'translateX(-50%)', width: '420px' }}>
+                            <div className="rounded-full bg-white/90 backdrop-blur-2xl px-6 py-3.5 border border-white shadow-[0_12px_32px_rgba(10,77,46,0.08)] hover:shadow-[0_20px_42px_rgba(10,77,46,0.18)] hover:-translate-y-1 hover:border-emerald-400/60 transition-all duration-300 flex items-center justify-between gap-4">
+                                <div className="flex items-center gap-3">
+                                    <span className="font-mono text-xs font-black text-[#0A5C36] bg-emerald-100/80 px-2.5 py-1 rounded-full">05</span>
+                                    <div>
+                                        <h3 className="text-sm font-black text-[#0E1A14] group-hover:text-[#0A4D2E] transition-colors leading-tight">Operasi Kecil (Bedah Minor)</h3>
+                                        <p className="text-[11px] text-[#5B6B62] line-clamp-1">Pembedahan mata ikan, ekstraksi kuku & rawat luka bedah.</p>
                                     </div>
-                                );
-                            })}
+                                </div>
+                                <a href="https://wa.me/6282141190600?text=Halo%20Dokter%2C%20saya%20ingin%20Operasi%20Kecil" target="_blank" rel="noreferrer" className="shrink-0 size-8 rounded-full bg-emerald-50 group-hover:bg-[#0A4D2E] text-[#0A4D2E] group-hover:text-white flex items-center justify-center transition-all shadow-xs">
+                                    <ArrowRight className="size-4" />
+                                </a>
+                            </div>
+                        </div>
+
+                        {/* 6. JAM 7:30 (KIRI BAWAH) — Kartu Organik Asimetris Bawah Kiri */}
+                        <div className="absolute z-30 group" style={{ bottom: '105px', left: '3%', width: '270px' }}>
+                            <div className="rounded-[34px] rounded-tl-[38px] bg-gradient-to-br from-white/95 to-emerald-50/50 backdrop-blur-2xl p-5 border border-white shadow-[0_12px_30px_rgba(10,77,46,0.07)] hover:shadow-[0_20px_40px_rgba(10,77,46,0.16)] hover:-translate-y-1 hover:border-emerald-400/60 transition-all duration-300">
+                                <div className="flex items-center justify-between mb-2">
+                                    <span className="font-mono text-xs font-black text-[#0A5C36]/50">06</span>
+                                    <span className="text-[10px] font-bold uppercase text-[#0A5C36] bg-emerald-100/80 px-2 py-0.5 rounded-full">Corpus Alienum</span>
+                                </div>
+                                <h3 className="text-sm font-black text-[#0E1A14] group-hover:text-[#0A4D2E] transition-colors mb-1">Pengeluaran Benda Asing</h3>
+                                <p className="text-[11px] text-[#5B6B62] leading-relaxed mb-2.5">Ekstraksi higienis benda asing di telinga atau hidung.</p>
+                                <a href="https://wa.me/6282141190600?text=Halo%2C%20bantuan%20Pengeluaran%20Benda%20Asing" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F7B45] group-hover:gap-2 transition-all">
+                                    <span>Konsultasi</span><ArrowRight className="size-3" />
+                                </a>
+                            </div>
+                        </div>
+
+                        {/* 7. JAM 9 (KIRI MURNI) — Kartu Organik Lengkung Sisi Kiri */}
+                        <div className="absolute z-30 group" style={{ top: '50%', left: '0%', transform: 'translateY(-50%)', width: '275px' }}>
+                            <div className="rounded-[28px] rounded-br-[36px] bg-white/95 backdrop-blur-2xl p-5 border border-white shadow-[0_12px_30px_rgba(10,77,46,0.07)] hover:shadow-[0_20px_40px_rgba(10,77,46,0.16)] hover:-translate-y-1 hover:border-emerald-400/60 transition-all duration-300">
+                                <div className="flex items-center justify-between mb-2">
+                                    <span className="font-mono text-xs font-black text-[#0A5C36]/50">07</span>
+                                    <span className="text-[10px] font-bold uppercase text-[#0A5C36] bg-emerald-100/80 px-2 py-0.5 rounded-full">Inhalasi O2</span>
+                                </div>
+                                <h3 className="text-sm font-black text-[#0E1A14] group-hover:text-[#0A4D2E] transition-colors mb-1">Nebulizer</h3>
+                                <p className="text-[11px] text-[#5B6B62] leading-relaxed mb-2.5">Terapi bronkodilator untuk asma akut & batuk sesak.</p>
+                                <a href="https://wa.me/6282141190600?text=Halo%2C%20penanganan%20Nebulizer" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F7B45] group-hover:gap-2 transition-all">
+                                    <span>Konsultasi</span><ArrowRight className="size-3" />
+                                </a>
+                            </div>
+                        </div>
+
+                        {/* 8. JAM 10:30 (KIRI ATAS) — Kartu Organik Asimetris Kiri Atas */}
+                        <div className="absolute z-30 group" style={{ top: '110px', left: '3%', width: '270px' }}>
+                            <div className="rounded-[32px] rounded-tr-lg bg-gradient-to-br from-white/95 to-emerald-50/50 backdrop-blur-2xl p-5 border border-white shadow-[0_12px_30px_rgba(10,77,46,0.07)] hover:shadow-[0_20px_40px_rgba(10,77,46,0.16)] hover:-translate-y-1 hover:border-emerald-400/60 transition-all duration-300">
+                                <div className="flex items-center justify-between mb-2">
+                                    <span className="font-mono text-xs font-black text-[#0A5C36]/50">08</span>
+                                    <span className="text-[10px] font-bold uppercase text-[#0A5C36] bg-emerald-100/80 px-2 py-0.5 rounded-full">Faskes Primer</span>
+                                </div>
+                                <h3 className="text-sm font-black text-[#0E1A14] group-hover:text-[#0A4D2E] transition-colors mb-1">Dan Lain Sebagainya</h3>
+                                <p className="text-[11px] text-[#5B6B62] leading-relaxed mb-2.5">Surat sehat, edukasi gizi & rujukan BPJS terpadu.</p>
+                                <a href="https://wa.me/6282141190600?text=Halo%2C%20layanan%20klinik%20lainnya" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F7B45] group-hover:gap-2 transition-all">
+                                    <span>Konsultasi</span><ArrowRight className="size-3" />
+                                </a>
+                            </div>
                         </div>
 
                     </div>
+
+                    {/* TAMPILAN MOBILE: KARTU-KARTU ORGANIK RESPONSIVE */}
+                    <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-4">
+                        {[
+                            { no: '01', title: 'Pengobatan Umum', badge: 'Pemeriksaan Primer', desc: 'Demam akut, infeksi pernapasan, hipertensi & flu harian.' },
+                            { no: '02', title: 'KB Injeksi', badge: 'Keluarga Berencana', desc: 'Suntik KB 1 & 3 bulan aman dengan bidan profesional.' },
+                            { no: '03', title: 'Rawat Luka', badge: 'Tindakan Steril', desc: 'Perawatan luka diabetes, luka bakar & balut autoklaf.' },
+                            { no: '04', title: 'Laboratorium Sederhana', badge: 'Hasil 5 Menit', desc: 'Skrining cepat GDA, Asam Urat, dan Kolesterol instan.' },
+                            { no: '05', title: 'Operasi Kecil', badge: 'Bedah Minor', desc: 'Pembedahan mata ikan, ekstraksi kuku & hecting luka.' },
+                            { no: '06', title: 'Pengeluaran Benda Asing', badge: 'Corpus Alienum', desc: 'Ekstraksi aman benda asing di telinga dan hidung.' },
+                            { no: '07', title: 'Nebulizer', badge: 'Inhalasi O2', desc: 'Terapi bronkodilator untuk asma akut & batuk sesak.' },
+                            { no: '08', title: 'Dan Lain Sebagainya', badge: 'Faskes Primer', desc: 'Surat sehat resmi, edukasi gizi & rujukan BPJS.' },
+                        ].map((svc, i) => (
+                            <div key={i} className="rounded-2xl bg-white/90 backdrop-blur-md p-4 border border-white/80 shadow-xs">
+                                <div className="flex items-center justify-between mb-1.5">
+                                    <span className="font-mono text-xs font-black text-[#0A5C36]/50">0{i+1}</span>
+                                    <span className="text-[10px] font-bold uppercase text-[#0A5C36] bg-emerald-100/70 px-2 py-0.5 rounded-full">{svc.badge}</span>
+                                </div>
+                                <h4 className="text-sm font-black text-[#0E1A14] mb-1">{svc.title}</h4>
+                                <p className="text-[11px] text-[#5B6B62] leading-relaxed">{svc.desc}</p>
+                            </div>
+                        ))}
+                    </div>
+
                 </section>
 
 
@@ -1726,17 +2046,12 @@ export default function App() {
                     
                     {/* Header Fasilitas Bersih & Berwibawa */}
                     <div className="mb-8 sm:mb-10 pb-6 border-b border-[#0A4D2E]/10">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-emerald-900/10 text-emerald-800 text-xs font-bold tracking-wider uppercase mb-3 shadow-xs">
-                            <span className="w-2 h-2 rounded-full bg-[#0F7B45] animate-pulse"></span>
-                            Fasilitas Klinik Pratama UNUSA
-                        </div>
+
                         <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-black tracking-tight text-[#0E1A14] leading-[1.15]">
                             Sarana & Fasilitas Medis <br className="hidden sm:inline" />
                             <span className="text-[#0A4D2E]">Lengkap & Terstandar</span>
                         </h2>
-                        <p className="mt-3 text-sm sm:text-base text-[#5B6B62] max-w-2xl leading-relaxed">
-                            Standar kebersihan, sterilisasi autoklaf, dan kenyamanan terbaik bagi seluruh pasien serta keluarga selama menjalani asuhan medis di faskes kami.
-                        </p>
+                        
                     </div>
 
                     {/* 3D SOLAR ARC CAROUSEL (LENGKUNGAN BUSUR MATAHARI DENGAN 8 FASILITAS ASLI) */}
@@ -1877,25 +2192,22 @@ export default function App() {
                 {/* ========================================================
                     ISLAND 6: KALKULATOR KESEHATAN MULTI-TOOL (SARAN BU SULIS)
                     ======================================================== */}
-                <section id="kalkulator" className="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-white/30 backdrop-blur-3xl border border-white/60 p-8 sm:p-14 lg:p-20 shadow-[0_20px_50px_rgba(10,77,46,0.08)]">
+                <section id="kalkulator" className="relative w-full overflow-hidden rounded-[2.5rem] sm:rounded-[3rem] bg-white/50 backdrop-blur-3xl border border-white/80 p-6 sm:p-8 lg:p-10 shadow-[0_20px_50px_rgba(10,77,46,0.06)]">
                     
-                    {/* Header Section */}
-                    <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
+                    {/* Header Section — Bersih, Kompak & Terpadu */}
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-8 pb-5 border-b border-slate-200/80">
                         <div>
-                            <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/70 backdrop-blur-md px-3.5 py-1 text-xs font-bold text-[#0F7B45] border border-white/80 shadow-xs">
-                                <Calculator className="size-3.5" />
-                                Rekomendasi Klinis Mandiri
-                            </span>
-                            <h2 className="mt-3.5 text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-[#0E1A14]">
-                                Kalkulator kesehatan interaktif
+                            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-[#0A5C36] text-[11px] font-bold border border-emerald-200/60 shadow-2xs mb-2">
+                                <Sparkles className="size-3 text-[#F2B705]" />
+                                Skrining Mandiri Digital
+                            </div>
+                            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-black tracking-tight text-[#0E1A14]">
+                                Kalkulator Kesehatan <span className="text-[#0A4D2E]">Interaktif</span>
                             </h2>
-                            <p className="mt-2 text-xs sm:text-sm text-[#5B6B62] max-w-xl">
-                                Skrining cepat indikator fisiologis Anda secara mandiri sebelum berkonsultasi langsung dengan dr. David Sajid Muhammad.
-                            </p>
                         </div>
 
-                        {/* Switcher Tab 4 Alat */}
-                        <div className="inline-flex p-1.5 rounded-2xl bg-white/80 backdrop-blur-xl border border-white/90 shadow-md">
+                        {/* Switcher Tab 4 Alat — Modern Glassmorphism Pill */}
+                        <div className="inline-flex flex-wrap p-1.5 rounded-2xl bg-white/80 backdrop-blur-xl border border-white/90 shadow-sm">
                             {[
                                 { id: 'bmi', label: 'BMI / IMT', icon: Scale },
                                 { id: 'tensi', label: 'Tekanan Darah', icon: HeartPulse },
@@ -1909,10 +2221,10 @@ export default function App() {
                                         key={tab.id}
                                         type="button"
                                         onClick={() => setCalcTab(tab.id)}
-                                        className={`inline-flex items-center gap-1.5 rounded-xl px-3 sm:px-4 py-2 text-xs sm:text-xs font-black transition-all cursor-pointer ${
+                                        className={`inline-flex items-center gap-2 rounded-xl px-3 sm:px-4 py-2 text-xs font-bold transition-all duration-300 cursor-pointer ${
                                             isActive 
-                                                ? 'bg-[#0A5C36] text-white shadow-sm' 
-                                                : 'text-[#4A5D52] hover:text-[#0A5C36] hover:bg-white/60'
+                                                ? 'bg-[#0A4D2E] text-white shadow-md scale-[1.02]' 
+                                                : 'text-[#4A5D52] hover:text-[#0A4D2E] hover:bg-white/70'
                                         }`}
                                     >
                                         <Icon className="size-3.5" />
@@ -1923,394 +2235,596 @@ export default function App() {
                         </div>
                     </div>
 
-                    {/* Content Box Kalkulator Aktif */}
-                    <div className="rounded-[2.5rem] bg-white/80 hover:bg-white/95 backdrop-blur-2xl p-7 sm:p-10 border border-white/90 shadow-[0_16px_40px_-8px_rgba(10,77,46,0.12)] transition-all">
-                        
-                        {/* TAB 1: KALKULATOR BMI */}
-                        {calcTab === 'bmi' && (() => {
-                            const res = calculateBMI();
-                            return (
-                                <div className="grid gap-8 lg:grid-cols-2 items-center">
-                                    <div className="space-y-5">
-                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-[#0F7B45] text-xs font-black uppercase tracking-wider">
-                                            <Scale className="size-3.5" />
-                                            Indeks Massa Tubuh (Kemenkes RI)
-                                        </div>
-                                        <h3 className="text-2xl font-heading font-black text-[#0E1A14] tracking-tight">
-                                            Hitung Berat Badan Ideal Anda
-                                        </h3>
-                                        <p className="text-xs sm:text-sm text-[#5B6B62] leading-relaxed">
-                                            Ketahui status gizi dan proporsi tubuh untuk mencegah komplikasi kardiovaskular serta sindrom metabolik.
-                                        </p>
+                    {/* KONTEN KALKULATOR UTAMA DENGAN DUA KOLOM PADAT & SEIMBANG */}
+                    {(() => {
+                        // 1. HITUNG HASIL BERDASARKAN TAB AKTIF
+                        let valDisplay = '0';
+                        let unit = '';
+                        let title = '';
+                        let standardTag = '';
+                        let statusText = 'Normal';
+                        let statusColor = 'text-emerald-700 bg-emerald-100/90 border-emerald-300';
+                        let gaugePercent = 50;
+                        let advice = '';
+                        let targetRange = '';
+                        let riskLevel = 'Rendah (Aman)';
+                        let clinicalGuide = '';
 
-                                        <div className="grid sm:grid-cols-2 gap-4 pt-2">
-                                            <div>
-                                                <label className="block text-xs font-bold text-[#0E1A14] mb-1.5">
-                                                    Tinggi Badan (cm)
-                                                </label>
-                                                <input 
-                                                    type="number"
-                                                    value={bmiHeight}
-                                                    onChange={(e) => setBmiHeight(e.target.value)}
-                                                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-black text-slate-800 focus:border-[#0F7B45] focus:outline-none"
-                                                    placeholder="170"
-                                                    min="50"
-                                                    max="250"
-                                                />
-                                            </div>
-                                            <div>
-                                                <label className="block text-xs font-bold text-[#0E1A14] mb-1.5">
-                                                    Berat Badan (kg)
-                                                </label>
-                                                <input 
-                                                    type="number"
-                                                    value={bmiWeight}
-                                                    onChange={(e) => setBmiWeight(e.target.value)}
-                                                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-black text-slate-800 focus:border-[#0F7B45] focus:outline-none"
-                                                    placeholder="65"
-                                                    min="20"
-                                                    max="250"
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
+                        if (calcTab === 'bmi') {
+                            title = 'Indeks Massa Tubuh (BMI / IMT)';
+                            standardTag = 'Standar WHO & Kemenkes RI';
+                            unit = 'kg/m²';
+                            clinicalGuide = 'Klasifikasi Kemenkes RI: <18.5 (Underweight) • 18.5–24.9 (Normal/Ideal) • 25.0–29.9 (Kelebihan BB) • ≥30.0 (Obesitas). Pengukuran akurat rasio lingkar perut & komposisi lemak tubuh dapat dikonfirmasi di ruang periksa faskes.';
+                            const bmi = calculateBMI();
+                            if (bmi) {
+                                valDisplay = bmi.value;
+                                statusText = bmi.category;
+                                targetRange = 'Rentang Ideal Normal: 18.5 – 24.9';
+                                if (bmi.value < 18.5) {
+                                    gaugePercent = Math.max(10, (bmi.value / 18.5) * 25);
+                                    statusColor = 'text-sky-700 bg-sky-100/90 border-sky-300';
+                                    riskLevel = 'Perlu Nutrisi Tambahan';
+                                    advice = 'Tingkatkan asupan kalori bernutrisi seimbang & perbanyak protein.';
+                                } else if (bmi.value <= 24.9) {
+                                    gaugePercent = 25 + ((bmi.value - 18.5) / 6.4) * 35;
+                                    statusColor = 'text-emerald-700 bg-emerald-100/90 border-emerald-300';
+                                    riskLevel = 'Sangat Sehat (Ideal)';
+                                    advice = 'Pertahankan pola makan seimbang dan olahraga teratur 150 menit/minggu.';
+                                } else if (bmi.value <= 29.9) {
+                                    gaugePercent = 60 + ((bmi.value - 25) / 4.9) * 25;
+                                    statusColor = 'text-amber-700 bg-amber-100/90 border-amber-300';
+                                    riskLevel = 'Waspada (Pre-Obesitas)';
+                                    advice = 'Batasi konsumsi gula, karbohidrat olahan, dan tingkatkan kardio harian.';
+                                } else {
+                                    gaugePercent = Math.min(100, 85 + ((bmi.value - 30) / 10) * 15);
+                                    statusColor = 'text-rose-700 bg-rose-100/90 border-rose-300';
+                                    riskLevel = 'Risiko Tinggi (Obesitas)';
+                                    advice = 'Sangat disarankan konsultasi panduan nutrisi medis dengan dokter faskes.';
+                                }
+                            }
+                        } else if (calcTab === 'tensi') {
+                            title = 'Interpretasi Tekanan Darah Klinis';
+                            standardTag = 'Panduan JNC-8 & AHA';
+                            unit = 'mmHg';
+                            clinicalGuide = 'Panduan JNC-8: Normal (<120/<80) • Pre-Hipertensi (120–129/<80) • Hipertensi Tk 1 (130–139/80–89) • Hipertensi Tk 2 (≥140/≥90). Sebelum tensi dianjurkan duduk rileks 5 menit dan hindari kopi/rokok 30 menit sebelumnya.';
+                            const tensi = calculateTensi();
+                            if (tensi) {
+                                valDisplay = `${tensiSys}/${tensiDia}`;
+                                statusText = tensi.category;
+                                targetRange = 'Target Normal: <120 / <80 mmHg';
+                                const s = parseInt(tensiSys) || 120;
+                                gaugePercent = Math.min(100, Math.max(10, ((s - 90) / 90) * 100));
+                                if (s < 120) {
+                                    statusColor = 'text-emerald-700 bg-emerald-100/90 border-emerald-300';
+                                    riskLevel = 'Optimal Sehat';
+                                    advice = 'Pertahankan tekanan darah stabil dengan mengurangi asupan natrium/garam.';
+                                } else if (s <= 129) {
+                                    statusColor = 'text-amber-700 bg-amber-100/90 border-amber-300';
+                                    riskLevel = 'Pre-Hipertensi';
+                                    advice = 'Batasi garam < 1 sendok teh/hari dan kelola stres dengan relaksasi.';
+                                } else {
+                                    statusColor = 'text-rose-700 bg-rose-100/90 border-rose-300';
+                                    riskLevel = 'Hipertensi Klinis';
+                                    advice = 'Segera periksakan tensi berkala ke ruang periksa Klinik UNUSA.';
+                                }
+                            }
+                        } else if (calcTab === 'gda') {
+                            title = 'Interpretasi Kadar Glukosa Darah';
+                            standardTag = 'Standar PERKENI 2021';
+                            unit = 'mg/dL';
+                            clinicalGuide = 'Standar PERKENI 2021: Puasa >8 Jam (Normal: 70–99, Pre-Diabetes: 100–125, Diabetes: ≥126). Sewaktu / 2 Jam Pasca Makan (Normal: <140, Pre-Diabetes: 140–199, Diabetes: ≥200). Hasil abnormal dikonfirmasi uji lab instan faskes.';
+                            const gda = calculateGDA();
+                            if (gda) {
+                                valDisplay = gdaVal;
+                                statusText = gda.category;
+                                const val = parseInt(gdaVal) || 110;
+                                targetRange = gdaCondition === 'puasa' ? 'Target Puasa: 70 – 99 mg/dL' : 'Target Sewaktu: < 140 mg/dL';
+                                gaugePercent = Math.min(100, Math.max(10, ((val - 60) / 200) * 100));
+                                if (val < 140) {
+                                    statusColor = 'text-emerald-700 bg-emerald-100/90 border-emerald-300';
+                                    riskLevel = 'Normal Terkendali';
+                                    advice = 'Kadar gula dalam batas aman. Pertahankan pola makan serat tinggi.';
+                                } else if (val <= 199) {
+                                    statusColor = 'text-amber-700 bg-amber-100/90 border-amber-300';
+                                    riskLevel = 'Waspada (Pre-Diabetes)';
+                                    advice = 'Kurangi minuman manis, camilan olahan, dan jadwalkan cek GDA berkala.';
+                                } else {
+                                    statusColor = 'text-rose-700 bg-rose-100/90 border-rose-300';
+                                    riskLevel = 'Risiko Tinggi (Diabetes)';
+                                    advice = 'Lakukan skrining konfirmasi laboratorium lengkap 5 menit di Klinik UNUSA.';
+                                }
+                            }
+                        } else if (calcTab === 'kalori') {
+                            title = 'Kebutuhan Kalori Harian (TDEE & BMR)';
+                            standardTag = 'Formula Mifflin-St Jeor';
+                            unit = 'kkal/hari';
+                            clinicalGuide = 'Formula Mifflin-St Jeor: BMR (Basal Metabolic Rate) adalah kebutuhan energi minimal saat istirahat total. TDEE (Total Daily Energy Expenditure) adalah kebutuhan energi riil harian berdasarkan tingkat aktivitas fisik Anda.';
+                            const kal = calculateKalori();
+                            if (kal) {
+                                valDisplay = kal.tdee;
+                                statusText = `BMR: ${kal.bmr} kkal`;
+                                targetRange = `Pemeliharaan: ${kal.tdee} kkal/hari`;
+                                gaugePercent = Math.min(100, Math.max(15, (parseInt(kal.tdee) / 3200) * 100));
+                                statusColor = 'text-emerald-700 bg-emerald-100/90 border-emerald-300';
+                                riskLevel = 'Kebutuhan Metabolisme';
+                                advice = `Defisit 400 kkal (${kal.tdee - 400} kkal) untuk turun BB, atau surplus 400 kkal untuk naik BB.`;
+                            }
+                        }
 
-                                    {/* Hasil BMI */}
-                                    <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-emerald-50/80 to-white border border-emerald-200/80 shadow-inner flex flex-col justify-between">
-                                        <div>
-                                            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0F7B45]">
-                                                Hasil Evaluasi BMI
+                        // Konversi gaugePercent (0-100%) ke rotasi jarum (-90 derajat ke +90 derajat)
+                        const needleRotation = -90 + (gaugePercent / 100) * 180;
+
+                        let activeZone = 1;
+                        if (gaugePercent < 25) activeZone = 0;
+                        else if (gaugePercent <= 58) activeZone = 1;
+                        else if (gaugePercent <= 82) activeZone = 2;
+                        else activeZone = 3;
+
+                        const zoneLabels = {
+                            bmi: [
+                                { label: 'Underweight', sub: '< 18.5', color: 'bg-sky-500' },
+                                { label: 'Normal / Ideal', sub: '18.5 - 24.9', color: 'bg-emerald-500' },
+                                { label: 'Pre-Obesitas', sub: '25.0 - 29.9', color: 'bg-amber-500' },
+                                { label: 'Obesitas', sub: '≥ 30.0', color: 'bg-rose-500' }
+                            ],
+                            tensi: [
+                                { label: 'Hipotensi', sub: '< 90/60', color: 'bg-sky-500' },
+                                { label: 'Optimal Normal', sub: '< 120/80', color: 'bg-emerald-500' },
+                                { label: 'Pre-Hipertensi', sub: '120-129', color: 'bg-amber-500' },
+                                { label: 'Hipertensi', sub: '≥ 130/80', color: 'bg-rose-500' }
+                            ],
+                            gda: [
+                                { label: 'Rendah', sub: '< 70 mg/dL', color: 'bg-sky-500' },
+                                { label: 'Normal Faskes', sub: gdaCondition === 'puasa' ? '70-99' : '< 140', color: 'bg-emerald-500' },
+                                { label: 'Pre-Diabetes', sub: gdaCondition === 'puasa' ? '100-125' : '140-199', color: 'bg-amber-500' },
+                                { label: 'Diabetes', sub: gdaCondition === 'puasa' ? '≥ 126' : '≥ 200', color: 'bg-rose-500' }
+                            ],
+                            kalori: [
+                                { label: 'Defisit Ketat', sub: '-500 kkal', color: 'bg-sky-500' },
+                                { label: 'Defisit Sehat', sub: '-300 kkal', color: 'bg-emerald-500' },
+                                { label: 'Maintenance', sub: 'TDEE Pas', color: 'bg-amber-500' },
+                                { label: 'Surplus Bulking', sub: '+350 kkal', color: 'bg-purple-500' }
+                            ]
+                        }[calcTab] || [];
+
+                        return (
+                            <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+                                
+                                {/* KOLOM KIRI: PANEL PARAMETER KLINIS (PADAT, RAPI, LENGKAP) */}
+                                <div className="lg:col-span-7 rounded-3xl bg-white/90 backdrop-blur-xl p-6 sm:p-7 border border-slate-200/80 shadow-xs flex flex-col justify-between space-y-6">
+                                    
+                                    {/* Header Panel Kiri */}
+                                    <div>
+                                        <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-[#0A5C36] text-[11px] font-bold border border-emerald-200/60 shadow-2xs">
+                                                <Sparkles className="size-3 text-[#F2B705]" />
+                                                {standardTag}
                                             </span>
-                                            <div className="mt-2 flex items-baseline gap-3">
-                                                <b className="text-5xl font-mono font-black text-[#0A5C36]">
-                                                    {res ? res.val : '--'}
-                                                </b>
-                                                <span className="text-xs font-bold text-[#5B6B62]">kg/m²</span>
-                                            </div>
-                                            <div className={`mt-3 inline-block px-3.5 py-1 rounded-full text-xs font-black border ${res ? res.color : 'text-slate-600 bg-slate-100 border-slate-200'}`}>
-                                                {res ? res.category : 'Lengkapi data'}
-                                            </div>
-                                            <p className="mt-4 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-emerald-900/10 pt-3">
-                                                {res ? res.advice : 'Masukkan tinggi dan berat badan Anda untuk melihat rekomendasi.'}
-                                            </p>
+                                            <span className="text-xs font-semibold text-slate-400">Parameter Pasien</span>
                                         </div>
-
-                                        <div className="mt-6 pt-4 border-t border-emerald-900/10 flex items-center justify-between">
-                                            <span className="text-[11px] font-bold text-[#0F7B45]">Butuh program diet terarah?</span>
-                                            <a 
-                                                href="https://wa.me/6282141190600?text=Halo%20Dokter%20David,%20saya%20ingin%20konsultasi%20program%20berat%20badan%20ideal"
-                                                target="_blank"
-                                                rel="noreferrer"
-                                                className="inline-flex items-center gap-1 text-xs font-black text-[#0A5C36] hover:underline"
-                                            >
-                                                <span>Konsultasi Prolanis</span>
-                                                <ArrowRight className="size-3.5" />
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            );
-                        })()}
-
-                        {/* TAB 2: KALKULATOR TEKANAN DARAH */}
-                        {calcTab === 'tensi' && (() => {
-                            const res = calculateTensi();
-                            return (
-                                <div className="grid gap-8 lg:grid-cols-2 items-center">
-                                    <div className="space-y-5">
-                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-[#0F7B45] text-xs font-black uppercase tracking-wider">
-                                            <HeartPulse className="size-3.5" />
-                                            Klasifikasi AHA / PERHI 2024
-                                        </div>
-                                        <h3 className="text-2xl font-heading font-black text-[#0E1A14] tracking-tight">
-                                            Evaluasi Tekanan Darah (Tensi)
+                                        <h3 className="mt-3 text-xl sm:text-2xl font-heading font-black text-[#0E1A14] tracking-tight">
+                                            {title}
                                         </h3>
-                                        <p className="text-xs sm:text-sm text-[#5B6B62] leading-relaxed">
-                                            Pemeriksaan rutin untuk mendeteksi dini hipertensi tanpa gejala ("silent killer") dan melindungi fungsi jantung serta ginjal.
-                                        </p>
-
-                                        <div className="grid sm:grid-cols-2 gap-4 pt-2">
-                                            <div>
-                                                <label className="block text-xs font-bold text-[#0E1A14] mb-1.5">
-                                                    Sistolik (mmHg) — Angka Atas
-                                                </label>
-                                                <input 
-                                                    type="number"
-                                                    value={tensiSys}
-                                                    onChange={(e) => setTensiSys(e.target.value)}
-                                                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-black text-slate-800 focus:border-[#0F7B45] focus:outline-none"
-                                                    placeholder="120"
-                                                    min="50"
-                                                    max="260"
-                                                />
-                                            </div>
-                                            <div>
-                                                <label className="block text-xs font-bold text-[#0E1A14] mb-1.5">
-                                                    Diastolik (mmHg) — Angka Bawah
-                                                </label>
-                                                <input 
-                                                    type="number"
-                                                    value={tensiDia}
-                                                    onChange={(e) => setTensiDia(e.target.value)}
-                                                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-black text-slate-800 focus:border-[#0F7B45] focus:outline-none"
-                                                    placeholder="80"
-                                                    min="30"
-                                                    max="160"
-                                                />
-                                            </div>
-                                        </div>
                                     </div>
 
-                                    {/* Hasil Tensi */}
-                                    <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-emerald-50/80 to-white border border-emerald-200/80 shadow-inner flex flex-col justify-between">
-                                        <div>
-                                            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0F7B45]">
-                                                Hasil Klasifikasi Tekanan Darah
-                                            </span>
-                                            <div className="mt-2 flex items-baseline gap-2">
-                                                <b className="text-5xl font-mono font-black text-[#0A5C36]">
-                                                    {res ? `${res.sys}/${res.dia}` : '--/--'}
-                                                </b>
-                                                <span className="text-xs font-bold text-[#5B6B62]">mmHg</span>
-                                            </div>
-                                            <div className={`mt-3 inline-block px-3.5 py-1 rounded-full text-xs font-black border ${res ? res.color : 'text-slate-600 bg-slate-100 border-slate-200'}`}>
-                                                {res ? res.category : 'Lengkapi data'}
-                                            </div>
-                                            <p className="mt-4 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-emerald-900/10 pt-3">
-                                                {res ? res.advice : 'Masukkan hasil tensi Anda.'}
-                                            </p>
-                                        </div>
+                                    {/* Form Kontrol Sesuai Tab */}
+                                    <div className="space-y-4">
+                                        {calcTab === 'bmi' && (
+                                            <>
+                                                <div className="grid sm:grid-cols-2 gap-4">
+                                                    <div className="rounded-2xl bg-slate-50/80 p-4 border border-slate-200/60">
+                                                        <div className="flex justify-between items-center mb-2">
+                                                            <label className="text-xs font-bold text-slate-700">Tinggi Badan</label>
+                                                            <span className="text-sm font-black text-[#0F7B45] font-mono bg-white px-2.5 py-0.5 rounded-lg border border-slate-200 shadow-2xs">{bmiHeight} cm</span>
+                                                        </div>
+                                                        <input 
+                                                            type="range" 
+                                                            min="120" 
+                                                            max="220" 
+                                                            value={bmiHeight} 
+                                                            onChange={(e) => setBmiHeight(e.target.value)} 
+                                                            className="w-full accent-[#0A5C36] cursor-pointer"
+                                                        />
+                                                    </div>
 
-                                        <div className="mt-6 pt-4 border-t border-emerald-900/10 flex items-center justify-between">
-                                            <span className="text-[11px] font-bold text-[#0F7B45]">Tensi tinggi berulang?</span>
-                                            <a 
-                                                href="https://wa.me/6282141190600?text=Halo%20Dokter%20David,%20saya%20ingin%20konsultasi%20penanganan%20tekanan%20darah%20tinggi"
-                                                target="_blank"
-                                                rel="noreferrer"
-                                                className="inline-flex items-center gap-1 text-xs font-black text-[#0A5C36] hover:underline"
-                                            >
-                                                <span>Jadwalkan Pemeriksaan</span>
-                                                <ArrowRight className="size-3.5" />
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            );
-                        })()}
+                                                    <div className="rounded-2xl bg-slate-50/80 p-4 border border-slate-200/60">
+                                                        <div className="flex justify-between items-center mb-2">
+                                                            <label className="text-xs font-bold text-slate-700">Berat Badan</label>
+                                                            <span className="text-sm font-black text-[#0F7B45] font-mono bg-white px-2.5 py-0.5 rounded-lg border border-slate-200 shadow-2xs">{bmiWeight} kg</span>
+                                                        </div>
+                                                        <input 
+                                                            type="range" 
+                                                            min="30" 
+                                                            max="160" 
+                                                            value={bmiWeight} 
+                                                            onChange={(e) => setBmiWeight(e.target.value)} 
+                                                            className="w-full accent-[#0A5C36] cursor-pointer"
+                                                        />
+                                                    </div>
+                                                </div>
 
-                        {/* TAB 3: KALKULATOR GULA DARAH ACAK (GDA) */}
-                        {calcTab === 'gda' && (() => {
-                            const res = calculateGDA();
-                            return (
-                                <div className="grid gap-8 lg:grid-cols-2 items-center">
-                                    <div className="space-y-5">
-                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-[#0F7B45] text-xs font-black uppercase tracking-wider">
-                                            <Droplet className="size-3.5" />
-                                            Standar PERKENI 2021
-                                        </div>
-                                        <h3 className="text-2xl font-heading font-black text-[#0E1A14] tracking-tight">
-                                            Interpretasi Kadar Glukosa Darah
-                                        </h3>
-                                        <p className="text-xs sm:text-sm text-[#5B6B62] leading-relaxed">
-                                            Gunakan untuk membaca hasil tes strip lab instan GDA atau tes gula darah puasa mandiri.
-                                        </p>
+                                                {/* Simulasi Cepat Preset Chips */}
+                                                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                                                    <span className="text-[11px] font-bold text-slate-500 mr-1 flex items-center gap-1">
+                                                        <Sparkles className="size-3 text-[#F2B705]" /> Preset Cepat:
+                                                    </span>
+                                                    {[
+                                                        { label: 'Underweight (45kg)', h: '165', w: '45' },
+                                                        { label: 'Ideal (58kg)', h: '165', w: '58' },
+                                                        { label: 'Pre-Obesitas (74kg)', h: '165', w: '74' },
+                                                        { label: 'Obesitas (92kg)', h: '165', w: '92' },
+                                                    ].map((preset, idx) => (
+                                                        <button
+                                                            key={idx}
+                                                            type="button"
+                                                            onClick={() => { setBmiHeight(preset.h); setBmiWeight(preset.w); }}
+                                                            className="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-50/90 hover:bg-emerald-100 text-[#0A5C36] font-bold border border-emerald-200/70 transition-all cursor-pointer hover:scale-105 active:scale-95 shadow-2xs"
+                                                        >
+                                                            {preset.label}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </>
+                                        )}
 
-                                        <div className="space-y-3 pt-2">
-                                            <div>
-                                                <label className="block text-xs font-bold text-[#0E1A14] mb-1.5">
-                                                    Kondisi Pemeriksaan
-                                                </label>
-                                                <div className="grid grid-cols-2 gap-2">
-                                                    <button
-                                                        type="button"
+                                        {calcTab === 'tensi' && (
+                                            <>
+                                                <div className="grid sm:grid-cols-2 gap-4">
+                                                    <div className="rounded-2xl bg-slate-50/80 p-4 border border-slate-200/60">
+                                                        <div className="flex justify-between items-center mb-2">
+                                                            <label className="text-xs font-bold text-slate-700">Sistolik (Atas)</label>
+                                                            <span className="text-sm font-black text-[#0F7B45] font-mono bg-white px-2.5 py-0.5 rounded-lg border border-slate-200 shadow-2xs">{tensiSys} mmHg</span>
+                                                        </div>
+                                                        <input 
+                                                            type="range" 
+                                                            min="80" 
+                                                            max="220" 
+                                                            value={tensiSys} 
+                                                            onChange={(e) => setTensiSys(e.target.value)} 
+                                                            className="w-full accent-[#0A5C36] cursor-pointer"
+                                                        />
+                                                    </div>
+
+                                                    <div className="rounded-2xl bg-slate-50/80 p-4 border border-slate-200/60">
+                                                        <div className="flex justify-between items-center mb-2">
+                                                            <label className="text-xs font-bold text-slate-700">Diastolik (Bawah)</label>
+                                                            <span className="text-sm font-black text-[#0F7B45] font-mono bg-white px-2.5 py-0.5 rounded-lg border border-slate-200 shadow-2xs">{tensiDia} mmHg</span>
+                                                        </div>
+                                                        <input 
+                                                            type="range" 
+                                                            min="50" 
+                                                            max="140" 
+                                                            value={tensiDia} 
+                                                            onChange={(e) => setTensiDia(e.target.value)} 
+                                                            className="w-full accent-[#0A5C36] cursor-pointer"
+                                                        />
+                                                    </div>
+                                                </div>
+
+                                                {/* Simulasi Cepat Preset Chips */}
+                                                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                                                    <span className="text-[11px] font-bold text-slate-500 mr-1 flex items-center gap-1">
+                                                        <Sparkles className="size-3 text-[#F2B705]" /> Preset Cepat:
+                                                    </span>
+                                                    {[
+                                                        { label: 'Optimal (115/75)', s: '115', d: '75' },
+                                                        { label: 'Normal (120/80)', s: '120', d: '80' },
+                                                        { label: 'Pre-Hipertensi (128/84)', s: '128', d: '84' },
+                                                        { label: 'Hipertensi (145/95)', s: '145', d: '95' },
+                                                    ].map((preset, idx) => (
+                                                        <button
+                                                            key={idx}
+                                                            type="button"
+                                                            onClick={() => { setTensiSys(preset.s); setTensiDia(preset.d); }}
+                                                            className="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-50/90 hover:bg-emerald-100 text-[#0A5C36] font-bold border border-emerald-200/70 transition-all cursor-pointer hover:scale-105 active:scale-95 shadow-2xs"
+                                                        >
+                                                            {preset.label}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </>
+                                        )}
+
+                                        {calcTab === 'gda' && (
+                                            <>
+                                                <div className="flex gap-2">
+                                                    <button 
+                                                        type="button" 
                                                         onClick={() => setGdaCondition('sewaktu')}
-                                                        className={`py-2 px-3 rounded-xl text-xs font-black transition cursor-pointer border ${
-                                                            gdaCondition === 'sewaktu'
-                                                                ? 'bg-[#0A5C36] text-white border-[#0A5C36]'
-                                                                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                                                        className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                                                            gdaCondition === 'sewaktu' 
+                                                                ? 'bg-[#0A4D2E] text-white border-[#0A4D2E] shadow-sm' 
+                                                                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
                                                         }`}
                                                     >
-                                                        GDA (Sewaktu / Setelah Makan)
+                                                        GDA (Sewaktu / 2 Jam Makan)
                                                     </button>
-                                                    <button
-                                                        type="button"
+                                                    <button 
+                                                        type="button" 
                                                         onClick={() => setGdaCondition('puasa')}
-                                                        className={`py-2 px-3 rounded-xl text-xs font-black transition cursor-pointer border ${
-                                                            gdaCondition === 'puasa'
-                                                                ? 'bg-[#0A5C36] text-white border-[#0A5C36]'
-                                                                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                                                        className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                                                            gdaCondition === 'puasa' 
+                                                                ? 'bg-[#0A4D2E] text-white border-[#0A4D2E] shadow-sm' 
+                                                                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
                                                         }`}
                                                     >
                                                         GDP (Puasa &gt; 8 Jam)
                                                     </button>
                                                 </div>
-                                            </div>
 
-                                            <div>
-                                                <label className="block text-xs font-bold text-[#0E1A14] mb-1.5">
-                                                    Nilai Glukosa Darah (mg/dL)
-                                                </label>
-                                                <input 
-                                                    type="number"
-                                                    value={gdaVal}
-                                                    onChange={(e) => setGdaVal(e.target.value)}
-                                                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-black text-slate-800 focus:border-[#0F7B45] focus:outline-none"
-                                                    placeholder="110"
-                                                    min="20"
-                                                    max="600"
-                                                />
-                                            </div>
-                                        </div>
+                                                <div className="rounded-2xl bg-slate-50/80 p-4 border border-slate-200/60">
+                                                    <div className="flex justify-between items-center mb-2">
+                                                        <label className="text-xs font-bold text-slate-700">Nilai Glukosa Darah</label>
+                                                        <span className="text-sm font-black text-[#0F7B45] font-mono bg-white px-2.5 py-0.5 rounded-lg border border-slate-200 shadow-2xs">{gdaVal} mg/dL</span>
+                                                    </div>
+                                                    <input 
+                                                        type="range" 
+                                                        min="50" 
+                                                        max="350" 
+                                                        value={gdaVal} 
+                                                        onChange={(e) => setGdaVal(e.target.value)} 
+                                                        className="w-full accent-[#0A5C36] cursor-pointer"
+                                                    />
+                                                </div>
+
+                                                {/* Simulasi Cepat Preset Chips */}
+                                                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                                                    <span className="text-[11px] font-bold text-slate-500 mr-1 flex items-center gap-1">
+                                                        <Sparkles className="size-3 text-[#F2B705]" /> Preset Cepat:
+                                                    </span>
+                                                    {[
+                                                        { label: 'Normal Puasa (85)', cond: 'puasa', val: '85' },
+                                                        { label: 'Normal Sewaktu (115)', cond: 'sewaktu', val: '115' },
+                                                        { label: 'Pre-Diabetes (160)', cond: 'sewaktu', val: '160' },
+                                                        { label: 'Diabetes (230)', cond: 'sewaktu', val: '230' },
+                                                    ].map((preset, idx) => (
+                                                        <button
+                                                            key={idx}
+                                                            type="button"
+                                                            onClick={() => { setGdaCondition(preset.cond); setGdaVal(preset.val); }}
+                                                            className="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-50/90 hover:bg-emerald-100 text-[#0A5C36] font-bold border border-emerald-200/70 transition-all cursor-pointer hover:scale-105 active:scale-95 shadow-2xs"
+                                                        >
+                                                            {preset.label}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </>
+                                        )}
+
+                                        {calcTab === 'kalori' && (
+                                            <>
+                                                <div className="grid grid-cols-2 gap-3">
+                                                    <div className="rounded-2xl bg-slate-50/80 p-3.5 border border-slate-200/60">
+                                                        <label className="text-[11px] font-bold text-slate-600 block mb-1">Usia Pasien</label>
+                                                        <input 
+                                                            type="number" 
+                                                            value={kalAge} 
+                                                            onChange={(e) => setKalAge(e.target.value)}
+                                                            className="w-full text-sm font-black text-[#0F7B45] font-mono outline-none bg-white p-1 rounded-md border border-slate-200"
+                                                        />
+                                                    </div>
+                                                    <div className="rounded-2xl bg-slate-50/80 p-3.5 border border-slate-200/60">
+                                                        <label className="text-[11px] font-bold text-slate-600 block mb-1">Jenis Kelamin</label>
+                                                        <div className="flex gap-1.5">
+                                                            <button 
+                                                                type="button" 
+                                                                onClick={() => setKalGender('pria')}
+                                                                className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${kalGender === 'pria' ? 'bg-[#0A4D2E] text-white shadow-2xs' : 'bg-white text-slate-600 border border-slate-200'}`}
+                                                            >
+                                                                Pria
+                                                            </button>
+                                                            <button 
+                                                                type="button" 
+                                                                onClick={() => setKalGender('wanita')}
+                                                                className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${kalGender === 'wanita' ? 'bg-[#0A4D2E] text-white shadow-2xs' : 'bg-white text-slate-600 border border-slate-200'}`}
+                                                            >
+                                                                Wanita
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div className="rounded-2xl bg-slate-50/80 p-3.5 border border-slate-200/60">
+                                                    <label className="text-xs font-bold text-slate-700 block mb-1">Aktivitas Fisik Rutin</label>
+                                                    <select 
+                                                        value={kalActivity} 
+                                                        onChange={(e) => setKalActivity(e.target.value)}
+                                                        className="w-full text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg p-2 outline-none cursor-pointer"
+                                                    >
+                                                        <option value="1.2">Sedentary (Jarang / Tidak Berolahraga)</option>
+                                                        <option value="1.375">Ringan (Olahraga 1–3 hari/minggu)</option>
+                                                        <option value="1.55">Moderat (Olahraga 3–5 hari/minggu)</option>
+                                                        <option value="1.725">Sangat Aktif (Latihan berat 6-7 hari/minggu)</option>
+                                                    </select>
+                                                </div>
+
+                                                {/* Simulasi Cepat Preset Chips */}
+                                                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                                                    <span className="text-[11px] font-bold text-slate-500 mr-1 flex items-center gap-1">
+                                                        <Sparkles className="size-3 text-[#F2B705]" /> Preset Cepat:
+                                                    </span>
+                                                    {[
+                                                        { label: 'Santai / Duduk', act: '1.2' },
+                                                        { label: 'Olahraga 2x', act: '1.375' },
+                                                        { label: 'Gym / 4x', act: '1.55' },
+                                                        { label: 'Atlet Harian', act: '1.725' },
+                                                    ].map((preset, idx) => (
+                                                        <button
+                                                            key={idx}
+                                                            type="button"
+                                                            onClick={() => setKalActivity(preset.act)}
+                                                            className="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-50/90 hover:bg-emerald-100 text-[#0A5C36] font-bold border border-emerald-200/70 transition-all cursor-pointer hover:scale-105 active:scale-95 shadow-2xs"
+                                                        >
+                                                            {preset.label}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </>
+                                        )}
                                     </div>
 
-                                    {/* Hasil GDA */}
-                                    <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-emerald-50/80 to-white border border-emerald-200/80 shadow-inner flex flex-col justify-between">
-                                        <div>
-                                            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0F7B45]">
-                                                Hasil Analisis Gula Darah
-                                            </span>
-                                            <div className="mt-2 flex items-baseline gap-2">
-                                                <b className="text-5xl font-mono font-black text-[#0A5C36]">
-                                                    {res ? res.val : '--'}
-                                                </b>
-                                                <span className="text-xs font-bold text-[#5B6B62]">mg/dL</span>
-                                            </div>
-                                            <div className={`mt-3 inline-block px-3.5 py-1 rounded-full text-xs font-black border ${res ? res.color : 'text-slate-600 bg-slate-100 border-slate-200'}`}>
-                                                {res ? res.category : 'Lengkapi data'}
-                                            </div>
-                                            <p className="mt-4 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-emerald-900/10 pt-3">
-                                                {res ? res.advice : 'Masukkan nilai hasil cek glukosa darah.'}
-                                            </p>
+                                    {/* Box Edukasi Klinis Bawah (Mengisi Ruang agar Padat & Berbobot) */}
+                                    <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200/60 p-3.5 text-xs text-slate-600 leading-relaxed">
+                                        <div className="flex items-center gap-1.5 text-emerald-800 font-bold mb-1">
+                                            <ShieldCheck className="size-3.5 text-[#0F7B45]" />
+                                            <span>Rujukan Klinis Resmi</span>
                                         </div>
-
-                                        <div className="mt-6 pt-4 border-t border-emerald-900/10 flex items-center justify-between">
-                                            <span className="text-[11px] font-bold text-[#0F7B45]">Cek Lab Instan 5 Mnt di Klinik?</span>
-                                            <a 
-                                                href="https://wa.me/6282141190600?text=Halo%20Admin%20Klinik%20UNUSA,%20saya%20ingin%20jadwalkan%20tes%20gula%20darah%20dan%20asam%20urat"
-                                                target="_blank"
-                                                rel="noreferrer"
-                                                className="inline-flex items-center gap-1 text-xs font-black text-[#0A5C36] hover:underline"
-                                            >
-                                                <span>Ambil Paket Lab</span>
-                                                <ArrowRight className="size-3.5" />
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            );
-                        })()}
-
-                        {/* TAB 4: KALKULATOR KEBUTUHAN KALORI (TDEE) */}
-                        {calcTab === 'kalori' && (() => {
-                            const res = calculateKalori();
-                            return (
-                                <div className="grid gap-8 lg:grid-cols-2 items-center">
-                                    <div className="space-y-4">
-                                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-[#0F7B45] text-xs font-black uppercase tracking-wider">
-                                            <Flame className="size-3.5" />
-                                            Rumus Harris-Benedict Revisi
-                                        </div>
-                                        <h3 className="text-2xl font-heading font-black text-[#0E1A14] tracking-tight">
-                                            Kebutuhan Kalori Harian (TDEE)
-                                        </h3>
-
-                                        <div className="grid grid-cols-2 gap-3 pt-1">
-                                            <div>
-                                                <label className="block text-xs font-bold text-[#0E1A14] mb-1">Jenis Kelamin</label>
-                                                <select
-                                                    value={kalGender}
-                                                    onChange={(e) => setKalGender(e.target.value)}
-                                                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-black text-slate-800"
-                                                >
-                                                    <option value="pria">Laki-laki</option>
-                                                    <option value="wanita">Perempuan</option>
-                                                </select>
-                                            </div>
-                                            <div>
-                                                <label className="block text-xs font-bold text-[#0E1A14] mb-1">Usia (Tahun)</label>
-                                                <input
-                                                    type="number"
-                                                    value={kalAge}
-                                                    onChange={(e) => setKalAge(e.target.value)}
-                                                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-black text-slate-800"
-                                                    placeholder="25"
-                                                />
-                                            </div>
-                                            <div>
-                                                <label className="block text-xs font-bold text-[#0E1A14] mb-1">Berat Badan (kg)</label>
-                                                <input
-                                                    type="number"
-                                                    value={kalWeight}
-                                                    onChange={(e) => setKalWeight(e.target.value)}
-                                                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-black text-slate-800"
-                                                    placeholder="65"
-                                                />
-                                            </div>
-                                            <div>
-                                                <label className="block text-xs font-bold text-[#0E1A14] mb-1">Tinggi Badan (cm)</label>
-                                                <input
-                                                    type="number"
-                                                    value={kalHeight}
-                                                    onChange={(e) => setKalHeight(e.target.value)}
-                                                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-black text-slate-800"
-                                                    placeholder="170"
-                                                />
-                                            </div>
-                                        </div>
-
-                                        <div>
-                                            <label className="block text-xs font-bold text-[#0E1A14] mb-1">Tingkat Aktivitas Fisik</label>
-                                            <select
-                                                value={kalActivity}
-                                                onChange={(e) => setKalActivity(e.target.value)}
-                                                className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-black text-slate-800"
-                                            >
-                                                <option value="1.2">Sedentari (Banyak duduk, minim olahraga)</option>
-                                                <option value="1.375">Ringan (Olahraga ringan 1-3 hari/minggu)</option>
-                                                <option value="1.55">Sedang (Olahraga sedang 3-5 hari/minggu)</option>
-                                                <option value="1.725">Aktif (Olahraga berat 6-7 hari/minggu)</option>
-                                            </select>
-                                        </div>
-                                    </div>
-
-                                    {/* Hasil Kalori */}
-                                    <div className="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-emerald-50/80 to-white border border-emerald-200/80 shadow-inner flex flex-col justify-between">
-                                        <div>
-                                            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0F7B45]">
-                                                Total Daily Energy Expenditure (TDEE)
-                                            </span>
-                                            <div className="mt-2 flex items-baseline gap-2">
-                                                <b className="text-5xl font-mono font-black text-[#0A5C36]">
-                                                    {res ? res.tdee : '----'}
-                                                </b>
-                                                <span className="text-xs font-bold text-[#5B6B62]">kkal / hari</span>
-                                            </div>
-
-                                            <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-                                                <div className="p-2.5 rounded-xl bg-white border border-slate-200">
-                                                    <span className="text-[10px] font-bold text-slate-500 block">Turun BB (Defisit)</span>
-                                                    <b className="text-sm font-mono font-black text-sky-600">{res ? res.cut : '--'} kkal</b>
-                                                </div>
-                                                <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-300">
-                                                    <span className="text-[10px] font-bold text-emerald-700 block">Jaga Berat (Ideal)</span>
-                                                    <b className="text-sm font-mono font-black text-[#0A5C36]">{res ? res.maintain : '--'} kkal</b>
-                                                </div>
-                                                <div className="p-2.5 rounded-xl bg-white border border-slate-200">
-                                                    <span className="text-[10px] font-bold text-slate-500 block">Naik BB (Surplus)</span>
-                                                    <b className="text-sm font-mono font-black text-amber-600">{res ? res.bulk : '--'} kkal</b>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <p className="mt-5 text-[11px] text-slate-600 leading-relaxed border-t border-emerald-900/10 pt-3">
-                                            BMR basal Anda: <b>{res ? res.bmr : '--'} kkal</b> (energi minimal tubuh saat istirahat total).
+                                        <p className="text-[11px] text-slate-600 font-medium">
+                                            {clinicalGuide}
                                         </p>
                                     </div>
-                                </div>
-                            );
-                        })()}
 
-                    </div>
+                                </div>
+
+                                {/* KOLOM KANAN: PANEL SPEEDOMETER & HASIL ANALISIS (KOMPAK & MODERN) */}
+                                <div className="lg:col-span-5 rounded-3xl bg-gradient-to-b from-white via-white to-emerald-50/50 backdrop-blur-xl p-6 sm:p-7 border border-emerald-500/20 shadow-md flex flex-col items-center justify-between text-center space-y-4">
+                                    
+                                    {/* Top Live Status Indicator */}
+                                    <div className="w-full flex items-center justify-between pb-3 border-b border-slate-100">
+                                        <div className="flex items-center gap-2">
+                                            <span className="relative flex h-2 w-2">
+                                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                                            </span>
+                                            <span className="text-[11px] font-black text-slate-600 tracking-wide uppercase">Hasil Skrining Realtime</span>
+                                        </div>
+                                        <span className="text-[10px] font-mono font-bold text-emerald-800 bg-emerald-100/80 px-2.5 py-0.5 rounded-full border border-emerald-300/60">
+                                            Aktif
+                                        </span>
+                                    </div>
+
+                                    {/* SPEEDOMETER / RADIAL GAUGE (SVG HALUS ANIMASI) */}
+                                    <div className="relative w-full max-w-[270px] h-[155px] flex items-end justify-center overflow-hidden">
+                                        
+                                        {/* SVG Semi-Circle Arc Meteran */}
+                                        <svg viewBox="0 0 200 110" className="w-full h-full drop-shadow-sm">
+                                            <defs>
+                                                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                    <stop offset="0%" stopColor="#38BDF8" />
+                                                    <stop offset="35%" stopColor="#10B981" />
+                                                    <stop offset="70%" stopColor="#F59E0B" />
+                                                    <stop offset="100%" stopColor="#EF4444" />
+                                                </linearGradient>
+                                            </defs>
+                                            
+                                            {/* Background Arc Abu-abu */}
+                                            <path 
+                                                d="M 20 100 A 80 80 0 0 1 180 100" 
+                                                fill="none" 
+                                                stroke="#E2E8F0" 
+                                                strokeWidth="16" 
+                                                strokeLinecap="round" 
+                                            />
+
+                                            {/* Gradient Arc Berwarna */}
+                                            <path 
+                                                d="M 20 100 A 80 80 0 0 1 180 100" 
+                                                fill="none" 
+                                                stroke="url(#gaugeGradient)" 
+                                                strokeWidth="16" 
+                                                strokeLinecap="round" 
+                                                strokeDasharray="251.3"
+                                                strokeDashoffset="0"
+                                                opacity="0.95"
+                                            />
+
+                                            {/* Arc Ticks Micro Marks */}
+                                            <line x1="20" y1="100" x2="12" y2="100" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
+                                            <line x1="60" y1="36" x2="54" y2="28" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
+                                            <line x1="100" y1="20" x2="100" y2="12" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" />
+                                            <line x1="140" y1="36" x2="146" y2="28" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
+                                            <line x1="180" y1="100" x2="188" y2="100" stroke="#94A3B8" strokeWidth="2" strokeLinecap="round" />
+                                        </svg>
+
+                                        {/* Mini Label Bawah Arc */}
+                                        <div className="absolute bottom-1 left-2 text-[9px] font-bold text-sky-600 font-mono">Min</div>
+                                        <div className="absolute top-1 left-1/2 -translate-x-1/2 text-[9px] font-black text-emerald-700 font-mono">Ideal</div>
+                                        <div className="absolute bottom-1 right-2 text-[9px] font-bold text-rose-600 font-mono">Maks</div>
+
+                                        {/* JARUM SPEEDOMETER ANIMASI DENGAN ROTASI HALUS */}
+                                        <div 
+                                            className="absolute bottom-[10px] left-1/2 w-1.5 h-[78px] bg-gradient-to-t from-slate-900 to-[#0A4D2E] rounded-full origin-bottom shadow-lg transition-transform duration-700 ease-out z-10"
+                                            style={{ transform: `translateX(-50%) rotate(${needleRotation}deg)` }}
+                                        >
+                                            <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 size-3.5 rounded-full bg-[#0F7B45] border-2 border-white shadow-xs"></div>
+                                        </div>
+
+                                        {/* Pivot Poros Jarum Tengah dengan Pulse Ring */}
+                                        <div className="absolute bottom-[2px] left-1/2 -translate-x-1/2 size-5 rounded-full bg-[#0E1A14] border-2 border-white shadow-md z-20 flex items-center justify-center">
+                                            <div className="size-1.5 rounded-full bg-emerald-400"></div>
+                                        </div>
+                                        <div className="absolute bottom-[-2px] left-1/2 -translate-x-1/2 size-7 rounded-full bg-emerald-400/30 animate-ping pointer-events-none z-10"></div>
+                                    </div>
+
+                                    {/* ANGKA HASIL BESAR */}
+                                    <div>
+                                        <div className="flex items-baseline justify-center gap-1.5">
+                                            <span className="text-4xl sm:text-5xl font-heading font-black tracking-tight text-[#0E1A14]">
+                                                {valDisplay}
+                                            </span>
+                                            <span className="text-xs sm:text-sm font-bold text-slate-500 font-mono">
+                                                {unit}
+                                            </span>
+                                        </div>
+                                        
+                                        {/* STATUS BADGE DINAMIS */}
+                                        <div className="mt-1.5">
+                                            <span className={`inline-block px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider border shadow-2xs transition-all duration-300 ${statusColor}`}>
+                                                {statusText}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    {/* 4-ZONE CLINICAL SPECTRUM METER */}
+                                    <div className="w-full pt-2">
+                                        <div className="grid grid-cols-4 gap-1.5">
+                                            {zoneLabels.map((zone, idx) => (
+                                                <div 
+                                                    key={idx} 
+                                                    className={`relative rounded-xl py-1.5 px-1 text-center transition-all duration-300 border ${
+                                                        activeZone === idx 
+                                                            ? `${zone.color} text-white shadow-md scale-105 border-white ring-2 ring-emerald-600/30` 
+                                                            : 'bg-white/80 text-slate-500 border-slate-100 hover:bg-slate-100/80'
+                                                    }`}
+                                                >
+                                                    <div className="text-[9px] font-black uppercase tracking-tight truncate">{zone.label}</div>
+                                                    <div className={`text-[8px] font-mono font-medium ${activeZone === idx ? 'text-white/90' : 'text-slate-400'}`}>{zone.sub}</div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    {/* RENTANG RUJUKAN RESMI & INSIGHT KESEHATAN */}
+                                    <div className="w-full space-y-2 text-left pt-2 border-t border-slate-100">
+                                        <div className="flex items-center justify-between text-xs">
+                                            <span className="font-semibold text-slate-500">Tingkat Risiko:</span>
+                                            <span className="font-black text-[#0E1A14]">{riskLevel}</span>
+                                        </div>
+                                        <div className="text-[11px] text-slate-600 leading-relaxed font-medium bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-100/70">
+                                            💡 <strong className="text-slate-800">Saran Medis:</strong> {advice}
+                                        </div>
+                                        <div className="text-[10px] text-emerald-800 font-bold flex items-center justify-between pt-0.5">
+                                            <span>{targetRange}</span>
+                                            <span className="text-slate-400 font-normal">Faskes BPJS UNUSA</span>
+                                        </div>
+                                    </div>
+
+                                    {/* TOMBOL QUICK ACTION RESERVASI LAB / KONSULTASI */}
+                                    <a 
+                                        href={`https://wa.me/6282141190600?text=Halo%20Admin%20Klinik%20UNUSA,%20saya%20sudah%20hitung%20kalkulator%20${calcTab}%20hasilnya%20${valDisplay}%20${unit},%20saya%20ingin%20konsultasi%20langsung`}
+                                        target="_blank" 
+                                        rel="noreferrer"
+                                        className="w-full py-2.5 rounded-xl bg-[#0A4D2E] hover:bg-[#073822] text-white text-xs font-bold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 group cursor-pointer"
+                                    >
+                                        <span>Konsultasikan Hasil ke Dokter</span>
+                                        <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                                    </a>
+
+                                </div>
+
+                            </div>
+                        );
+                    })()}
                 </section>
 
 
