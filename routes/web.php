@@ -21,9 +21,6 @@ use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', PublicController::class)->name('home');
-Route::get('/react', function () {
-    return view('react-app');
-})->name('react.home');
 Route::post('/locale', [LocaleController::class, 'update'])->name('locale.update');
 Route::post('/chat', ChatController::class)->middleware('throttle:12,1')->name('chat');
 

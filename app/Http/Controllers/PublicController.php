@@ -25,7 +25,7 @@ class PublicController extends Controller
             ->latest()
             ->get();
 
-        return view('public.home', [
+        return view('index', [
             'services' => Service::query()->where('active', true)->orderBy('sort_order')->orderBy('id')->get(),
             'openingHours' => OpeningHour::query()->orderBy('day_of_week')->get(),
             'facilities' => Facility::query()->orderBy('sort_order')->orderBy('id')->get(),

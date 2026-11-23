@@ -9,7 +9,7 @@
     {{-- Layer 1: Foto Asli Full HD dengan Ketajaman Maksimal --}}
     <div 
         class="fixed inset-0 -z-30 w-full h-full bg-cover bg-[center_top] bg-no-repeat filter brightness-[1.0] contrast-[1.15] saturate-[1.3] scale-100"
-        style="background-image: url('{{ asset('background-login-unusa.jpeg') }}')"
+        style="background-image: url('{{ asset('images/background-login-unusa.jpeg') }}')"
         aria-hidden="true"
     ></div>
 

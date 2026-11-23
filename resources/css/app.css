@@ -5,17 +5,54 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../views/**/*.blade.php';
-@source '../js/**/*.{js,jsx,ts,tsx}';
-@source '../../index.html';
+@source '../js/**/*.{js,ts}';
 
 @theme {
     --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-heading: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-serif: 'Instrument Serif', Georgia, serif;
     --color-klik: #0f8a7e;
     --color-klik-light: #14a294;
     --color-klik-dark: #073f3d;
     --color-klik-paper: #fbfdfc;
+
+    /* Tomorro Neo-Botanical Design Tokens */
+    --color-forest: #122314;
+    --color-moss: #273f2b;
+    --color-sage: #7e8371;
+    --color-fern: #b7bda5;
+    --color-sprout: #68ef3f;
+    --color-verdant: #26a200;
+    --color-sprout-wash: #e7f9dd;
+    --color-mist: #d9deca;
+    --color-onyx: #30322a;
+    --color-bone: #f2f5eb;
+    --color-soft-mist: #dcdfe3;
+    --color-cool-stone: #d6d6d6;
+    --color-carbon: #222222;
+}
+
+.display-tight {
+    line-height: 0.88;
+    letter-spacing: -0.028em;
+}
+.display-tight-sm {
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+}
+.hairline-dark {
+    border: 1px solid rgba(183, 189, 165, 0.22);
+}
+.hairline-light {
+    border: 1px solid rgba(48, 50, 42, 0.14);
+}
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
 .font-heading {
@@ -301,3 +338,84 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.15);
     box-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.25);
 }
+
+/* ═══ Smooth Section Gradient Transitions ═══ */
+.section-gradient {
+    height: 200px;
+    pointer-events: none;
+    position: relative;
+    z-index: 1;
+    margin-top: -60px;
+    margin-bottom: -60px;
+}
+
+/* Dark → Light (forest → bone) */
+.gradient-forest-to-bone {
+    background: linear-gradient(
+        to bottom,
+        #122314 0%,
+        #1a3a1e 20%,
+        #3d6b3a 35%,
+        #7a9e6e 50%,
+        #c5d4b5 70%,
+        #e5eadb 85%,
+        #f2f5eb 100%
+    );
+}
+
+/* Light → Dark (bone → forest) */
+.gradient-bone-to-forest {
+    background: linear-gradient(
+        to bottom,
+        #f2f5eb 0%,
+        #e5eadb 15%,
+        #c5d4b5 30%,
+        #7a9e6e 50%,
+        #3d6b3a 65%,
+        #1a3a1e 80%,
+        #122314 100%
+    );
+}
+
+/* Light → Dark Obsidian (bone → dark obsidian #090d0a) */
+.gradient-bone-to-dark {
+    background: linear-gradient(
+        to bottom,
+        #f2f5eb 0%,
+        #dbe4d2 15%,
+        #9ab390 30%,
+        #4c6a49 50%,
+        #213223 70%,
+        #111913 85%,
+        #090d0a 100%
+    );
+}
+
+/* Dark → White (forest → white) */
+.gradient-forest-to-white {
+    background: linear-gradient(
+        to bottom,
+        #122314 0%,
+        #1a3a1e 20%,
+        #3d6b3a 35%,
+        #7a9e6e 50%,
+        #b8ccad 65%,
+        #dce5d8 80%,
+        #ffffff 100%
+    );
+}
+
+/* White → Dark (white → forest) */
+.gradient-white-to-forest {
+    background: linear-gradient(
+        to bottom,
+        #ffffff 0%,
+        #dce5d8 20%,
+        #b8ccad 35%,
+        #7a9e6e 50%,
+        #3d6b3a 65%,
+        #1a3a1e 80%,
+        #122314 100%
+    );
+}
+
