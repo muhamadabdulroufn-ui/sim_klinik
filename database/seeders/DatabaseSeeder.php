@@ -8,6 +8,7 @@ use App\Models\OpeningHour;
 use App\Models\Setting;
 use App\Models\DoctorSchedule;
 use App\Models\Facility;
+use App\Models\Promo;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -98,6 +99,10 @@ class DatabaseSeeder extends Seeder
             'motto' => 'Melayani dengan ilmu, merawat dengan hati.',
             'purpose_description' => 'Pelayanan yang tulus, mudah diakses, dan didukung tenaga kesehatan profesional.',
             'phone' => '+62 31 8472 800',
+            'whatsapp_number' => '6281234567890',
+            'whatsapp_receiver_name' => 'Admin KLIK UNUSA',
+            'whatsapp_template' => "Halo KLIK Pratama UNUSA, saya ingin konsultasi.\nNama: {nama}\nNIK: {nik}\nKeluhan: {keluhan}",
+            'chatbot_enabled' => '1',
             'hero_title_en' => 'Trusted healthcare, closer to you.',
             'hero_description_en' => 'Find friendly, professional, and comfortable healthcare for you and your family. We are here to help you stay healthy, every day.',
             'vision_en' => 'To be a trusted primary care clinic delivering high-quality, professional healthcare grounded in Islamic values.',
@@ -113,5 +118,33 @@ class DatabaseSeeder extends Seeder
             ['doctor_id' => $doctor->id, 'day_of_week' => 1, 'starts_at' => '08:00:00'],
             ['ends_at' => '14:00:00', 'room' => 'Ruang Pemeriksaan 1', 'active' => true],
         );
+
+        $promos = [
+            [
+                'title' => 'Pemeriksaan Lab GDA, AU, dan Kolesterol',
+                'description' => 'Paket skrining laboratorium sederhana untuk memantau kadar gula darah acak, asam urat, dan kolesterol total dengan hasil cepat.',
+                'title_en' => 'Basic Blood Sugar, Uric Acid & Cholesterol Screening',
+                'description_en' => 'Simple lab checkup package to monitor random blood sugar, uric acid, and total cholesterol with quick turnaround.',
+                'is_active' => true,
+                'starts_at' => today(),
+                'ends_at' => today()->addMonths(3),
+            ],
+            [
+                'title' => 'Layanan Perawatan Luka & Nebulizer',
+                'description' => 'Tindakan medis rawat luka steril dan terapi uap nebulizer untuk melegakan saluran pernapasan oleh tenaga medis berpengalaman.',
+                'title_en' => 'Wound Care & Nebulizer Therapy',
+                'description_en' => 'Sterile wound dressing and nebulizer steam therapy provided by experienced healthcare staff.',
+                'is_active' => true,
+                'starts_at' => today(),
+                'ends_at' => today()->addMonths(6),
+            ],
+        ];
+
+        foreach ($promos as $promo) {
+            Promo::query()->updateOrCreate(
+                ['title' => $promo['title']],
+                $promo,
+            );
+        }
     }
 }

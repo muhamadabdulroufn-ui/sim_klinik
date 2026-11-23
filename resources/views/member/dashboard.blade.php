@@ -6,6 +6,26 @@
 <header class="border-b border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900"><div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8"><a href="{{ route('home') }}" class="flex items-center gap-3"><span class="grid size-10 place-items-center rounded-xl bg-[#0f8a7e] text-white"><x-icon name="heart-pulse" /></span><span><strong class="block font-extrabold text-[#073f3d] dark:text-white">KLIK UNUSA</strong><small class="text-xs text-slate-500">Area Pasien</small></span></a><div class="flex items-center gap-3"><span class="hidden text-sm font-bold sm:block">{{ auth()->user()->name }}</span><form method="POST" action="{{ route('logout') }}">@csrf<button class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold dark:border-slate-700">Keluar</button></form></div></div></header>
 <main class="mx-auto max-w-7xl px-4 py-9 sm:px-8">
     <div class="rounded-[1.75rem] bg-gradient-to-r from-[#0f8a7e] to-[#073f3d] p-7 text-white sm:p-9"><p class="text-sm font-bold text-teal-100">Area pasien</p><h1 class="mt-2 text-3xl font-extrabold tracking-tight">Halo, {{ auth()->user()->name }}.</h1><p class="mt-2 text-white/75">Kelola kunjungan kesehatan Anda di sini.</p></div>
+
+    {{-- Quick actions --}}
+    <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <a href="{{ route('member.screening') }}" class="soft-card group flex items-start gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-lg">
+            <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-red-50 text-red-600 transition group-hover:bg-red-600 group-hover:text-white dark:bg-red-950"><x-icon name="alert" class="size-6" /></span>
+            <div><h3 class="font-extrabold">Skrining Darurat</h3><p class="mt-1 text-xs text-slate-500">Asesmen kegawatdaruratan</p></div>
+        </a>
+        <a href="{{ route('member.consultation') }}" class="soft-card group flex items-start gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-lg">
+            <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-emerald-50 text-emerald-600 transition group-hover:bg-emerald-600 group-hover:text-white dark:bg-emerald-950"><x-icon name="phone" class="size-6" /></span>
+            <div><h3 class="font-extrabold">Konsultasi Online</h3><p class="mt-1 text-xs text-slate-500">Via WhatsApp</p></div>
+        </a>
+        <a href="{{ route('member.reviews') }}" class="soft-card group flex items-start gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-lg">
+            <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-amber-50 text-amber-600 transition group-hover:bg-amber-600 group-hover:text-white dark:bg-amber-950"><x-icon name="star" class="size-6" /></span>
+            <div><h3 class="font-extrabold">Ulasan Pelayanan</h3><p class="mt-1 text-xs text-slate-500">Berikan penilaian</p></div>
+        </a>
+        <a href="{{ route('home') }}#kalkulator" class="soft-card group flex items-start gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-lg">
+            <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-blue-50 text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white dark:bg-blue-950"><x-icon name="calculator" class="size-6" /></span>
+            <div><h3 class="font-extrabold">Kalkulator Kesehatan</h3><p class="mt-1 text-xs text-slate-500">Cek kesehatan mandiri</p></div>
+        </a>
+    </div>
     <div class="mt-7 grid gap-6 lg:grid-cols-[.8fr_1.2fr]">
         <section class="soft-card p-5 sm:p-7"><div><p class="section-kicker">Buat kunjungan</p><h2 class="mt-2 text-xl font-extrabold">Daftar antrean klinik</h2><p class="mt-2 text-sm leading-6 text-slate-500">Pilih tanggal kunjungan dan sampaikan keluhan awal Anda.</p></div>
             <form method="POST" action="{{ route('member.queues.store') }}" class="mt-5 space-y-4">@csrf

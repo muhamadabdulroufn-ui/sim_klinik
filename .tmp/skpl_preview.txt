@@ -1,0 +1,185 @@
+ 
+SKPL
+1. Pendahuluan 
+ 
+ Tujuan Dokumen 
+Pembuatan dokumen SKPL Sistem Informasi Klinik Pratama UNUSA  ditujukan kepada 2 stakeholder utama, yakni tim pengembang dan client (Perwakilan Klinik). Bagi tim pengembang, dokumen ini bertujuan untuk memberikan gambaran seperti apa sistem yang harus dikembangkan. Sementara itu, bagi client, dokumen ini bertujuan untuk memberikan gambaran seperti apa sistem yang akan mereka dapatkan.
+Ruang Lingkup Produk 
+Tujuan dari pengembangan Sistem Informasi Klinik Pratama UNUSA untuk menciptakan alur kerja yang terintegrasi, efisien, dan akurat untuk mendukung seluruh operasional harian serta meningkatkan kualitas pelayanan kesehatan 
+Adapun detail rincian pemetaan permasalahan, usulan solusi, dan tujuan khusus adalah sebagai berikut: 
+    
+Masalah
+Usulan Solusi
+Tujuan Khusus
+Website lama tidak terawat, rentan secara keamanan, dan pernah diretas
+Membangun website baru dengan autentikasi, otorisasi berbasis peran, dan pengelolaan konten oleh admin
+Menyediakan kanal informasi resmi klinik yang aman dan dapat dipercaya
+Informasi profil, jadwal, pelayanan, dokter, fasilitas, belum adanya banner promo, konten profil klinik, dan layanan klinik belum terpusat.
+Halaman informasi terpusat (profil, jadwal, dokter, fasilitas, layanan, tautan YouTube dan media sosial)
+Memudahkan pasien memperoleh informasi tanpa mencari terpisah atau datang langsung
+Belum ada skrining sebelum pasien datang
+Skrining kegawatdaruratan mandiri yang wajib pada setiap sesi masuk
+Mengarahkan pasien secara tepat (IGD, datang ke klinik, atau konsultasi jarak jauh) dan mendukung pengaturan prioritas pelayanan
+Pasien harus mengetik ulang identitas dan keluhan setiap berkonsultasi sehingga data tidak konsisten
+Konsultasi melalui formulir web terintegrasi Direct WhatsApp (wa.me) dengan data otomatis dari basis data CRM
+Mempercepat konsultasi, menghilangkan input berulang, dan menjaga konsistensi data pasien
+Pertanyaan berulang dilayani manual oleh admin atau dokter
+Chatbot AI terarah berbasis basis data klinik
+
+Mengurangi beban admin dan dokter penanggung jawab
+Payment gateway menambah potongan transaksi dan beban rekonsiliasi
+Pembayaran langsung melalui admin klinik
+Pencatatan keuangan tetap sederhana tanpa biaya tambahan per transaksi
+Dokter membutuhkan data untuk analisis medis
+Fitur ekspor laporan rekap data dan hasil skrining
+Mendukung analisis medis tanpa membebani dokter dengan pengelolaan teknis
+
+Pengguna dan perannya 
+Daftar pengguna Website CRM Klinik Pratama UNUSA beserta perannya adalah sebagai berikut: 
+Pengguna 
+Peran 
+Pengunjung
+Melihat informasi klinik
+
+Melakukan registrasi dan login
+Pasien
+Melakukan login
+
+Mengisi skrining kegawatdaruratan
+
+Berkonsultasi online melalui Direct WhatsApp
+
+Menggunakan chatbot AI
+
+Memberikan ulasan pelayanan
+Admin
+Memperbarui informasi landing page
+
+Memperbarui informasi Promo
+
+Memperbarui informasi konten klinik
+Super Admin
+Seluruh hak akses Admin
+
+Mengelola akun Admin dan hak akses
+
+Mengelola konfigurasi sistem
+Dokter
+Mengekspor laporan rekap data
+
+Hasil skrining untuk analisis medis
+
+Value Produk
+Value yang diberikan oleh produk kepada masing-masing pengguna adalah sebagai berikut:
+
+Pengguna 
+Peran
+Value
+Pengunjung
+Melihat informasi klinik
+Memudahkan pengunjung memperoleh informasi profil Klinik pratama UNUSA.
+
+Melakukan Registrasi dan login
+Pengunjung bisa membuat akun secara mandiri dan bisa mengakses fitur yang memerlukan akses.
+
+Pasien
+Melakukan screening kesehatan mandiri
+Pasien bisa melakukan screening kesehatan mandiri dan memperoleh arahan awal untuk penanganan terkait hasil screening. Jika ada indikasi gawat darurat, pasien dapat diarahkan untuk mendapatkan penanganan darurat. 
+
+Melakukan konsultasi online
+Memudahkan pasien untuk melanjutkan konsultasi online melalui WhatsApp untuk mendapatkan arahan dari dokter tanpa datang ke klinik.
+
+Memperoleh informasi melalui chatbot AI
+Membantu pasien memperoleh informasi umum mengenai layanan, jadwal, dan informasi klinik secara instan dengan menggunakan chatbot AI.
+
+Memberikan ulasan pelayanan
+Pasien dapat memberikan ulasan terhadap pelayanan Klinik sebagai bahan evaluasi dan peningkatan kualitas layanan.
+Admin
+Mengelola informasi dan konten website
+Memudahkan pengelolaan dan pembaharuan informasi landing page, promosi, serta konten klinik.
+Super admin
+Mengelola akun dan hak akses pengguna
+Memudahkan pengelolaan akun administrator serta pengaturan hak akses pengguna.
+Dokter
+Mengekspor laporan dan hasil screening
+Memudahkan dokter atau klinik dalam memperoleh rekap data dan hasil screening untuk analisis dan evaluasi pelayanan.
+
+2. Kebutuhan Fungsional
+Daftar kebutuhan fungsional dan sistem yang dikembangkan simpan pinjam Adalah sebagai berikut :
+
+Masalah
+Usulan Solusi
+Kebutuhan Fungsional
+Informasi profil, jadwal, pelayanan, dokter, fasilitas, belum adanya banner promo, konten profil klinik, dan layanan klinik belum terpusat.
+Halaman informasi terpusat (profil, jadwal, dokter, fasilitas, layanan, tautan YouTube dan media sosial) 
+Sistem memungkinkan pengunjung melihat profil klinik pratama UNUSA
+Sistem memungkinkan pengunjung melihat jadwal dan informasi dokter
+Sistem memungkinkan pengunjung melihat fasilitas dan layanan klinik
+sistem memungkinkan pengunjung melihat banner promosi klinik
+Sistem memungkinkan pengunjung mengakses URL menuju Youtube dan medsos klinik
+Sistem memungkinkan admin CRUD informasi terkait dan konten yang dikelola.
+Website lama tidak terawat, rentan secara keamanan, dan pernah diretas
+Membangun website baru dengan autentikasi, otorisasi berbasis peran, dan pengelolaan konten oleh admin
+Sistem memungkinkan pengunjung membuat akun secara mandiri
+Sistem memungkinkan pengguna mengakses sistem berdasarkan peran dan hak akses masing-masing.
+Belum ada skrining sebelum pasien datang
+Menyediakan fitur skrining mandiri pada setiap sesi masuk
+Sistem memungkinkan pasien untuk melakukan skrining pada setiap sesi masuk
+Sistem memungkinkan untuk menampilkan formulir skrining untuk diisi oleh pasien.
+Sistem memungkinkan untuk memberikan arahan penanganan berdasarkan jawaban formulir skrining yang telah diisi.
+Sistem memungkinkan untuk menyimpan hasil skrining untuk rekap dan analisis medis.
+Pasien harus mengetik ulang identitas dan keluhan setiap berkonsultasi sehingga data tidak konsisten
+
+Menyediakan konsultasi melalui formulir web yang terintegrasi dengan Direct WhatsApp (wa.me) dan data dari basis data CRM. 
+Sistem memungkinkan pasien klik tombol konsultasi online yang ke direct ke WhatsApp 
+Sistem memungkinkan pasien untuk mengisi pesan yang telah disusun agar mempermudah pasien dalam konsultasi.
+sistem memungkinkan dapat mengambil identitas pasien dari basis data CRM kalau data telah tersedia dan dapat diakses.
+Pertanyaan berulang dilayani manual oleh admin atau dokter
+Menyediakan chatbot AI terarah berbasis data klinik
+Sistem memungkinkan untuk menyediakan chatbot AI untuk menjawab pertanyaan pengguna mengenai informasi klinik.
+Sistem mengarahkan pengguna ke kanal informasi resmi klinik apabila pertanyaan diluar batasan chatbot.
+Payment gateway menambah potongan transaksi dan beban rekonsiliasi
+Pembayaran langsung melalui admin klinik
+
+Tidak memerlukan fitur payment gateway pada sistem. Sistem berfokus pada penyediaan informasi dan layanan klinik, sedangkan proses pembayaran dilakukan secara langsung melalui Admin klinik. 
+Dokter membutuhkan data untuk analisis medis
+Fitur ekspor laporan rekap data dan hasil skrining
+Sistem memungkinkan dokter melihat rekap data dan hasil skrining sesuai dengan hak aksesnya
+Sistem memungkinkan dokter untuk mengekspor rekap data dan hasil skrining berdasarkan format.
+
+3. Kebutuhan  
+Interface  
+Eksternal
+
+Kebutuhan User  
+Interface 
+Layout 
+Layout sistem terbagi menjadi header (logo dan nama sistem), navigasi sidebar (menu), main content (isi halaman), dan footer (informasi hak cipta).
+Warna 
+Menggunakan tema warna yang sesuai dengan identitas Kampus Jaya untuk menciptakan tampilan yang profesional dan familiar. 
+Typografi 
+Menggunakan jenis font yang mudah dibaca seperti 'Roboto' atau 'Poppins' untuk konten utama. 
+Icon 
+Menggunakan ikon yang intuitif dan universal (misal: ikon '+' untuk tambah data, ikon 'pensil' untuk edit) untuk meningkatkan kemudahan penggunaan. 
+Kebutuhan  Hardware Interface 
+Sistem Simpan Pinjam memerlukan minimal spesifikasi prosesor 
+Intel i3, RAM 4GB, penyimpanan 256GB 
+Kebutuhan  Software Interface 
+Sistem ini merupakan aplikasi berbasis web (web-based) yang kompatibel dan dapat diakses melalui peramban modern seperti Google Chrome, Mozilla Firefox, dan Safari. 
+Kebutuhan Komunikasi Interface   
+Sistem Simpan Pinjam menggunakan komunikasi interface akan terintegrasi dengan API notifikasi email/WhatsApp untuk pengingat pembayaran pinjaman. 
+4. Kebutuhan Non  Fungsional 
+ 
+ Keamanan 
+Sistem dilengkapi dengan sistem autentikasi (login) dan otorisasi berbasis peran untuk membatasi akses fitur sesuai dengan wewenang pengguna (Super Admin, Admin, Pasien, Pengunjung).
+ Kapabilitas 
+Sistem disimpan di server kampus dengan kapasitas 100 GB database awal. 
+Kompatibilitas 
+Sistem Informasi Klinik Pratama UNUSA dapat diakses : 
+di berbagai device, baik mobile maupun desktop  
+di berbagai browser 
+Reliabilitas 
+Sistem dapat diakses 24/7, namun dukungan teknis hanya tersedia pada jam operasional koperasi.
+Skalabilitas 
+Dapat menampung hingga 100 user aktif bersamaan tanpa penurunan performa. 
+

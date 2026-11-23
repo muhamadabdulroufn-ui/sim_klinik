@@ -29,14 +29,17 @@
                     <a href="{{ route('admin.services.index') }}" class="dashboard-link {{ request()->routeIs('admin.services.*') ? 'is-active' : '' }}"><x-icon name="heart-pulse" /> Layanan</a>
                     <a href="{{ route('admin.facilities.index') }}" class="dashboard-link {{ request()->routeIs('admin.facilities.*') ? 'is-active' : '' }}"><x-icon name="building" /> Fasilitas</a>
                     <a href="{{ route('admin.opening-hours.edit') }}" class="dashboard-link {{ request()->routeIs('admin.opening-hours.*') ? 'is-active' : '' }}"><x-icon name="clock-3" /> Jam Pelayanan</a>
+                    <a href="{{ route('admin.promos.index') }}" class="dashboard-link {{ request()->routeIs('admin.promos.*') ? 'is-active' : '' }}"><x-icon name="megaphone" /> Promo & Banner</a>
                     @if (auth()->user()->role === 'super_admin')
                         <a href="{{ route('admin.accounts.index') }}" class="dashboard-link {{ request()->routeIs('admin.accounts.*') ? 'is-active' : '' }}"><x-icon name="users" /> Kelola Akun</a>
+                        <a href="{{ route('admin.settings.edit') }}" class="dashboard-link {{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}"><x-icon name="settings" /> Konfigurasi</a>
                     @endif
                 @else
                     <a href="{{ route('doctor.dashboard') }}" class="dashboard-link {{ request()->routeIs('doctor.dashboard') ? 'is-active' : '' }}"><x-icon name="home" /> Ringkasan</a>
                     <a href="{{ route('doctor.queues.index') }}" class="dashboard-link {{ request()->routeIs('doctor.queues.*') ? 'is-active' : '' }}"><x-icon name="list-ordered" /> Antrean Pasien</a>
                     <a href="{{ route('doctor.records.index') }}" class="dashboard-link {{ request()->routeIs('doctor.records.*') ? 'is-active' : '' }}"><x-icon name="clipboard-heart" /> Rekam Medis</a>
                     <a href="{{ route('doctor.schedules.index') }}" class="dashboard-link {{ request()->routeIs('doctor.schedules.*') ? 'is-active' : '' }}"><x-icon name="calendar" /> Jadwal Praktik</a>
+                    <a href="{{ route('doctor.reports.index') }}" class="dashboard-link {{ request()->routeIs('doctor.reports.*') ? 'is-active' : '' }}"><x-icon name="bar-chart" /> Laporan & Ekspor</a>
                 @endif
             </nav>
             <div class="mt-auto rounded-2xl border border-white/10 bg-white/[.06] p-4">
