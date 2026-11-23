@@ -26,6 +26,24 @@
         </div>
     </section>
     <section class="soft-card p-5 sm:p-8">
+        <div class="mb-6">
+            <h2 class="text-lg font-extrabold">Susunan organisasi klinik</h2>
+            <p class="mt-1 text-sm text-slate-500">Gunakan format Jabatan | Nama. Untuk posisi bawahan, tambahkan dua spasi di awal baris untuk setiap tingkat. Susunan ini akan ditampilkan sebagai bagan organisasi.</p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+            <label class="block sm:col-span-2">
+                <span class="form-label">Susunan organisasi (Bahasa Indonesia)</span>
+                <textarea name="organization_structure" rows="24" maxlength="5000" placeholder="Rektor | Nama&#10;  Kepala Klinik | Nama&#10;    Unit | Nama&#10;      Jabatan | Nama" class="form-input font-mono text-sm">{{ old('organization_structure', $settings->get('organization_structure', $organizationStructureDefault)) }}</textarea>
+                @error('organization_structure')<small class="form-error">{{ $message }}</small>@enderror
+            </label>
+            <label class="block sm:col-span-2">
+                <span class="form-label">Organizational structure (English, optional)</span>
+                <textarea name="organization_structure_en" rows="24" maxlength="5000" placeholder="Leave empty to use the Indonesian structure." class="form-input font-mono text-sm">{{ old('organization_structure_en', $settings->get('organization_structure_en')) }}</textarea>
+                @error('organization_structure_en')<small class="form-error">{{ $message }}</small>@enderror
+            </label>
+        </div>
+    </section>
+    <section class="soft-card p-5 sm:p-8">
         <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between"><div><h2 class="text-lg font-extrabold">Video profil klinik</h2><p class="mt-1 max-w-2xl text-sm leading-6 text-slate-500">Unggah MP4/WebM maksimal 20 MB atau tempel URL YouTube/berkas video MP4/WebM. Gunakan salah satu sumber.</p></div>@if ($settings->get('hero_video_path') || $settings->get('hero_video_url'))<span class="w-fit rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-extrabold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Aktif</span>@endif</div>
         @if ($settings->get('hero_video_path'))
             <div class="mt-5 overflow-hidden rounded-2xl bg-slate-950"><video controls class="aspect-video max-h-[360px] w-full" src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($settings->get('hero_video_path')) }}"></video></div>
