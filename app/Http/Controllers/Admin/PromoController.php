@@ -89,6 +89,11 @@ class PromoController extends Controller
                 Storage::disk('public')->delete($promo->banner_path);
             }
             $data['banner_path'] = $request->file('banner')->store('clinic/promos', 'public');
+        } elseif ($request->boolean('remove_banner')) {
+            if ($promo->banner_path && Storage::disk('public')->exists($promo->banner_path)) {
+                Storage::disk('public')->delete($promo->banner_path);
+            }
+            $data['banner_path'] = null;
         }
 
         $promo->update($data);

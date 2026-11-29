@@ -25,6 +25,8 @@ class ServiceRequest extends FormRequest
             ])],
             'active' => ['sometimes', 'boolean'],
             'sort_order' => ['sometimes', 'integer', 'min:0', 'max:999'],
+            'image' => ['nullable', 'image', 'max:2048'],
+            'remove_image' => ['nullable', 'boolean'],
         ];
     }
 }

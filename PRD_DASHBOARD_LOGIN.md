@@ -4,9 +4,9 @@
 > **Dokumen:** Product Requirement Document (PRD) — Fase 2 (Aplikasi SIM)  
 > **Referensi Dokumen:** `BUSINESS CASE.docx`, `SKPL SIM KLINIK PRATAMA UNUSA.docx`, dan `DPPL_SIM_KLINIK.docx` di folder `dokumen&referensi/`  
 > **Client:** Dr. David Sajid Muhammad — Penanggung Jawab Klinis Klinik Pratama UNUSA  
-> **Tech Stack:** Vite + React 19 + Tailwind CSS v4 + Lucide React (Terintegrasi di Framework Laravel)  
+> **Tech Stack:** Laravel Blade + Tailwind CSS v4 + Alpine.js + Vite + Motion + GSAP + Lenis + Three.js  
 > **Standar Desain:** Kategori `software` mengacu pada `.agents/rules/frontend-design.md` (WCAG AA, Anti-Slop, Form Explicit Labels, Dense Data Tables)  
-> **Sistem Desain Tambahan (Kesepakatan User):** Dark/Light Mode, Bilingual (ID/EN), Sidebar Navigation, & Standar Tipografi Medis (Plus Jakarta Sans + Inter + Monospace)  
+> **Sistem Desain:** Dark/Light Mode, Bilingual (ID/EN), Sidebar Navigation, Palet KLIK UNUSA & Neo-Botanical (`#0f8a7e`, `#073f3d`, `#122314`, `#68ef3f`, `#f2f5eb`), & Standar Tipografi Medis (Plus Jakarta Sans + Inter + Instrument Serif + JetBrains Mono)  
 
 ---
 

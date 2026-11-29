@@ -14,9 +14,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 #[Fillable([
     'name',
     'email',
+    'phone',
     'password',
     'role',
+    'specialization',
     'active',
+    'preferred_locale',
+    'preferred_theme',
     'nik',
     'bpjs',
     'birth_place',
@@ -79,6 +83,11 @@ class User extends Authenticatable
     public function screenings(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Screening::class, 'patient_id');
+    }
+
+    public function consultations(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Consultation::class, 'patient_id');
     }
 
     public function isAdmin(): bool

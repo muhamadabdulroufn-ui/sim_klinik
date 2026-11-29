@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
-    'queue_id',
     'patient_id',
     'doctor_id',
     'complaint',
@@ -21,11 +20,6 @@ class MedicalRecord extends Model
     protected function casts(): array
     {
         return ['vitals' => 'array'];
-    }
-
-    public function queue(): BelongsTo
-    {
-        return $this->belongsTo(Queue::class);
     }
 
     public function patient(): BelongsTo

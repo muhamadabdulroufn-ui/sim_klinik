@@ -42,6 +42,7 @@ class ContentController extends Controller
             'hero_title_en', 'hero_description_en', 'vision_en', 'mission_en', 'motto_en',
             'purpose_description_en',
             'organization_structure', 'organization_structure_en',
+            'social_instagram', 'social_youtube', 'social_facebook', 'social_tiktok',
         ] as $key) {
             Setting::put($key, $data[$key] ?? null);
         }
@@ -62,6 +63,26 @@ class ContentController extends Controller
 
             Setting::put('hero_video_path', null);
             Setting::put('hero_video_url', $data['video_url']);
+        }
+
+        foreach ([
+            'hero_bg' => 'hero_bg_path',
+            'profile_bg' => 'profile_bg_path',
+            'hours_bg' => 'hours_bg_path',
+        ] as $input => $settingKey) {
+            if ($request->hasFile($input)) {
+                $old = Setting::get($settingKey);
+                if ($old && Storage::disk('public')->exists($old)) {
+                    Storage::disk('public')->delete($old);
+                }
+                Setting::put($settingKey, $request->file($input)->store('clinic/banners', 'public'));
+            } elseif ($request->boolean('remove_' . $input)) {
+                $old = Setting::get($settingKey);
+                if ($old && Storage::disk('public')->exists($old)) {
+                    Storage::disk('public')->delete($old);
+                }
+                Setting::put($settingKey, null);
+            }
         }
 
         return back()->with('toast', 'Konten klinik berhasil diperbarui.');

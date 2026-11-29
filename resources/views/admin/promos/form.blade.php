@@ -17,6 +17,10 @@
                 <div class="mb-3 overflow-hidden rounded-xl">
                     <img src="{{ Storage::disk('public')->url($promo->banner_path) }}" alt="Banner {{ $promo->title }}" class="aspect-video w-full max-w-md object-cover">
                 </div>
+                <label class="mb-3 flex items-center gap-2 text-xs font-bold text-red-600">
+                    <input type="checkbox" name="remove_banner" value="1" class="size-4 rounded border-slate-300 text-red-600">
+                    Hapus banner saat disimpan
+                </label>
             @endif
             <input type="file" name="banner" accept="image/*" class="form-input file:mr-4 file:rounded-lg file:border-0 file:bg-teal-50 file:px-4 file:py-2 file:text-sm file:font-bold file:text-[#0f8a7e] dark:file:bg-teal-950">
             <small class="mt-1 block text-xs text-slate-500">Format: JPG, PNG, WebP. Maks 2 MB. Rasio 16:9 disarankan.</small>

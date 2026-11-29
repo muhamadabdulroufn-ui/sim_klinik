@@ -1,140 +1,556 @@
 @extends('layouts.app')
 
-@section('title', 'Login — SIM & CRM Klinik Pratama UNUSA')
+@section('title', __('Masuk Akun') . ' — SIM & CRM Klinik Pratama UNUSA')
 
 @section('content')
-<main class="relative min-h-screen w-full flex items-center justify-center p-4 sm:p-6 font-sans antialiased text-white selection:bg-[#F2B705] selection:text-black overflow-hidden">
+<style>
+    /* ═══ TEMA GELAP (TUKAR POLARITAS: BACKGROUND HIJAU, CARD FORM PUTIH, KOTAK DOKTER HIJAU) ═══ */
+    html.dark .auth-main {
+        background-color: #122314 !important;
+    }
+    html.dark .auth-card {
+        background-color: rgba(242, 245, 235, 0.96) !important;
+        border-color: #d9deca !important;
+        color: #122314 !important;
+    }
+    html.dark .auth-doctor-box {
+        background-color: #1a2d1d !important;
+        border-color: rgba(183, 189, 165, 0.25) !important;
+    }
+    html.dark .auth-doctor-box .auth-ring {
+        border-color: rgba(183, 189, 165, 0.16) !important;
+    }
+    html.dark .auth-medical-card {
+        background-color: rgba(20, 38, 23, 0.96) !important;
+        border-color: rgba(183, 189, 165, 0.28) !important;
+    }
+    html.dark .auth-medical-card .med-title {
+        color: #f2f5eb !important;
+    }
+    html.dark .auth-medical-card .med-label {
+        color: #d9deca !important;
+    }
+    html.dark .auth-medical-card .med-val {
+        color: #f2f5eb !important;
+    }
+    html.dark .auth-medical-card .med-track {
+        background-color: #142617 !important;
+    }
+    html.dark .auth-medical-card .med-badge {
+        background-color: rgba(104, 239, 63, 0.16) !important;
+        color: #68ef3f !important;
+        border-color: rgba(104, 239, 63, 0.3) !important;
+    }
+    html.dark .auth-card h1,
+    html.dark .auth-card label span,
+    html.dark .auth-card label {
+        color: #122314 !important;
+    }
+    html.dark .auth-card .auth-badge {
+        background-color: #ffffff !important;
+        border-color: #d9deca !important;
+        color: #273f2b !important;
+    }
+    html.dark .auth-card input[type="email"],
+    html.dark .auth-card input[type="password"],
+    html.dark .auth-card input[type="text"] {
+        background-color: #ffffff !important;
+        border-color: #d9deca !important;
+        color: #122314 !important;
+    }
+    html.dark .auth-card input:focus {
+        background-color: #ffffff !important;
+        border-color: #26a200 !important;
+    }
+    html.dark .auth-card .auth-input-icon {
+        color: #505643 !important;
+    }
+    html.dark .auth-card .auth-divider-text {
+        background-color: #f2f5eb !important;
+        color: #505643 !important;
+    }
+    html.dark .auth-card .auth-chip {
+        background-color: #ffffff !important;
+        border-color: #d9deca !important;
+        color: #122314 !important;
+    }
+    html.dark .auth-card .auth-chip:hover {
+        background-color: #e7f9dd !important;
+        border-color: #26a200 !important;
+    }
+    html.dark .auth-card .auth-footer {
+        color: #505643 !important;
+    }
+    html.dark .auth-card .auth-footer a {
+        color: #122314 !important;
+    }
+    html.dark .auth-card .auth-forgot {
+        color: #b48600 !important;
+    }
+    html.dark .auth-top-btn {
+        background-color: #ffffff !important;
+        border-color: #d9deca !important;
+        color: #122314 !important;
+    }
+    html.dark .auth-top-btn:hover {
+        background-color: #e7f9dd !important;
+    }
+</style>
+
+<main class="auth-main min-h-screen w-full flex items-center justify-center p-3 sm:p-6 lg:p-8 bg-[#f2f5eb] font-heading antialiased text-[#f2f5eb] selection:bg-[#68ef3f] selection:text-[#122314] relative overflow-hidden transition-colors duration-300">
     
-    {{-- 1. LATAR BELAKANG FULLSCREEN FOTO GEDUNG UNUSA HD + EFEK HIJAU EMERALD INTENS --}}
-    {{-- Layer 1: Foto Asli Full HD dengan Ketajaman Maksimal --}}
-    <div 
-        class="fixed inset-0 -z-30 w-full h-full bg-cover bg-[center_top] bg-no-repeat filter brightness-[1.0] contrast-[1.15] saturate-[1.3] scale-100"
-        style="background-image: url('{{ asset('images/background-login-unusa.jpeg') }}')"
-        aria-hidden="true"
-    ></div>
+    {{-- CANVAS PLEXUS / JARING-JARING BERGERAK (SEPERTI DI STRUKTUR ORGANISASI) --}}
+    <canvas id="authPlexusCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-    {{-- Layer 2: Color Grade Hijau Emerald Menyeluruh (Rona Bangunan & Langit ke Hijau UNUSA) --}}
-    <div 
-        class="fixed inset-0 -z-20 bg-gradient-to-br from-[#022e19]/80 via-[#075c34]/65 to-[#0d8249]/55 mix-blend-color pointer-events-none" 
-        aria-hidden="true" 
-    ></div>
+    {{-- AMBIENT GLOW LEMBUT DI BELAKANG KARTU --}}
+    <div class="absolute -top-32 -left-32 size-96 rounded-full bg-[#e7f9dd]/70 dark:bg-[#273f2b]/40 blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 -right-40 size-[500px] rounded-full bg-[#d9deca]/50 dark:bg-[#1a2d1d]/40 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-32 left-1/3 size-96 rounded-full bg-[#e7f9dd]/60 dark:bg-[#273f2b]/30 blur-3xl pointer-events-none"></div>
 
-    {{-- Layer 3: Multiply Hijau Medis Pekat untuk Kontras HD yang Mewah & Sinematik --}}
-    <div 
-        class="fixed inset-0 -z-15 bg-gradient-to-b from-[#022414]/65 via-[#064225]/40 to-[#01170d]/80 mix-blend-multiply pointer-events-none" 
-        aria-hidden="true" 
-    ></div>
-
-    {{-- Layer 4: Aura Hijau Emerald Terang di Tengah (Pendaran Belakang Kartu Kaca) --}}
-    <div 
-        class="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,_rgba(16,185,129,0.30)_0%,_rgba(5,150,105,0.18)_45%,_transparent_75%)] pointer-events-none" 
-        aria-hidden="true" 
-    ></div>
-
-    {{-- Ambient Pendaran Hijau Sudut Layar --}}
-    <div class="fixed inset-0 -z-5 pointer-events-none overflow-hidden">
-        <div class="absolute top-1/4 -right-20 size-[600px] rounded-full bg-emerald-500/25 blur-[160px]"></div>
-        <div class="absolute bottom-1/4 -left-20 size-[600px] rounded-full bg-[#0A5C36]/40 blur-[160px]"></div>
-    </div>
-
-    {{-- Tombol Melayang "Kembali ke Beranda" di Pojok Kiri Atas --}}
-    <div class="fixed top-5 left-5 z-30">
-        <a 
-            href="{{ route('home') }}" 
-            class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold bg-black/40 hover:bg-black/60 text-white backdrop-blur-md border border-white/20 transition-all duration-200 hover:-translate-x-0.5 cursor-pointer shadow-lg"
-        >
-            <x-icon name="arrow-right" class="size-3.5 rotate-180" />
-            <span>Kembali ke Beranda</span>
-        </a>
-    </div>
-
-    {{-- Badge Identitas Klinik Melayang di Pojok Kanan Atas --}}
-    <div class="fixed top-5 right-5 z-30 hidden sm:flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold bg-black/40 text-white/95 backdrop-blur-md border border-white/20 shadow-lg">
-        <x-icon name="shield-check" class="size-3.5 text-emerald-400" />
-        <span>SIM & CRM Klinik Pratama UNUSA</span>
-    </div>
-
-    {{-- 2. KARTU LOGIN KACA BENING KRISTAL (CRYSTAL CLEAR GLASSMORPHISM) --}}
-    <div class="relative z-10 w-full max-w-[390px] rounded-[32px] bg-white/[0.06] hover:bg-white/[0.08] backdrop-blur-[6px] border border-white/35 p-7 sm:p-9 shadow-[0_25px_60px_rgba(0,0,0,0.45),inset_0_1px_2px_rgba(255,255,255,0.45)] my-6 transition-all duration-300">
+    {{-- CARD UTAMA --}}
+    <div class="auth-card relative w-[96vw] max-w-[1600px] min-h-[740px] rounded-[44px] bg-[#1a2d1d]/95 backdrop-blur-2xl border border-fern/30 shadow-[0_25px_60px_-12px_rgba(10,22,12,0.55),0_12px_28px_-8px_rgba(0,0,0,0.35),0_50px_110px_-20px_rgba(18,35,20,0.38)] p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center overflow-visible z-10 transition-colors duration-300">
         
-        <div class="pointer-events-none absolute -top-px left-10 right-10 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent"></div>
-
-        <h1 class="text-3xl sm:text-4xl font-black text-center text-white tracking-wide mb-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
-            login
-        </h1>
-
-        <form method="POST" action="{{ route('login.store') }}" class="space-y-4">
-            @csrf
-
-            {{-- Input Username / Email --}}
-            <div class="relative">
-                <input 
-                    type="email" 
-                    name="email" 
-                    value="{{ old('email') }}" 
-                    autocomplete="email" 
-                    required 
-                    placeholder="username"
-                    class="w-full rounded-full bg-white/[0.04] hover:bg-white/[0.08] focus:bg-white/[0.12] border border-white/35 focus:border-white px-5 py-3 text-sm text-white placeholder:text-white/65 focus:outline-none transition-all shadow-[inset_0_1px_2px_rgba(255,255,255,0.15)] drop-shadow-sm"
-                >
-                @error('email')
-                    <small class="mt-1 block text-rose-300 text-xs px-2">{{ $message }}</small>
-                @enderror
-            </div>
-
-            {{-- Input Password --}}
-            <div class="relative">
-                <input 
-                    type="password" 
-                    name="password" 
-                    autocomplete="current-password" 
-                    required 
-                    placeholder="password"
-                    class="w-full rounded-full bg-white/[0.04] hover:bg-white/[0.08] focus:bg-white/[0.12] border border-white/35 focus:border-white px-5 py-3 text-sm text-white placeholder:text-white/65 focus:outline-none transition-all shadow-[inset_0_1px_2px_rgba(255,255,255,0.15)] drop-shadow-sm"
-                >
-                @error('password')
-                    <small class="mt-1 block text-rose-300 text-xs px-2">{{ $message }}</small>
-                @enderror
-            </div>
-
-            {{-- Checkbox Remember Me & Forget Password --}}
-            <div class="flex items-center justify-between px-2 pt-1 text-xs text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">
-                <label class="flex items-center gap-2 cursor-pointer select-none">
-                    <input 
-                        type="checkbox" 
-                        name="remember" 
-                        value="1" 
-                        class="size-3.5 rounded border border-white/50 bg-white/20 text-slate-900 focus:ring-white accent-white cursor-pointer"
-                    >
-                    <span class="font-medium text-white/95">remember me</span>
-                </label>
-
-                <a 
-                    href="https://wa.me/6282141190600?text=Halo%20Admin%20Klinik%20UNUSA,%20saya%20lupa%20kata%20sandi%20SIM" 
-                    target="_blank" 
-                    class="font-medium text-white/95 hover:text-white hover:underline transition-colors"
-                >
-                    forget password
-                </a>
-            </div>
-
-            {{-- Tombol Login Putih Solid Kapsul --}}
-            <button 
-                type="submit" 
-                class="w-full mt-2 rounded-full bg-white hover:bg-slate-100 text-slate-950 font-black py-3 px-6 text-sm shadow-[0_12px_28px_rgba(0,0,0,0.45)] hover:shadow-[0_16px_36px_rgba(0,0,0,0.55)] transition-all duration-200 active:scale-[0.98] cursor-pointer"
+        {{-- CONTROLS TOP-RIGHT: BAHASA, TEMA, & TOMBOL TUTUP (X) --}}
+        <div class="absolute top-6 right-6 sm:top-8 sm:right-8 flex items-center gap-2.5 z-30">
+            {{-- TOGGLE BAHASA --}}
+            <a 
+                href="{{ route('lang.switch', app()->getLocale() === 'id' ? 'en' : 'id') }}" 
+                class="auth-top-btn h-10 px-3.5 rounded-full bg-[#142617]/85 hover:bg-[#273f2b] text-[#e7f9dd] text-xs font-bold border border-fern/25 flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
+                title="{{ app()->getLocale() === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia' }}"
+                aria-label="Switch Language"
             >
-                login
-            </button>
-        </form>
+                <span>{{ app()->getLocale() === 'id' ? '🇮🇩 ID' : '🇬🇧 EN' }}</span>
+            </a>
 
-        {{-- Footer --}}
-        <div class="mt-6 text-center text-xs text-white/90 drop-shadow-sm">
-            <span>Dont have an account? </span>
-            <a href="{{ route('register') }}" class="font-bold text-white underline hover:text-emerald-300 transition-colors">
-                register
+            {{-- TOGGLE TEMA GELAP / TERANG --}}
+            <button 
+                type="button" 
+                onclick="toggleTheme()"
+                class="auth-top-btn size-10 rounded-full bg-[#142617]/85 hover:bg-[#273f2b] text-[#e7f9dd] flex items-center justify-center transition-all border border-fern/25 cursor-pointer shadow-xs"
+                title="{{ __('Ubah Tema') }}"
+                aria-label="{{ __('Ubah Tema') }}"
+            >
+                <span class="theme-icon-sun hidden text-amber-400">
+                    <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                </span>
+                <span class="theme-icon-moon text-emerald-400">
+                    <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                </span>
+            </button>
+
+            {{-- TOMBOL TUTUP / KEMBALI KE BERANDA (X) --}}
+            <a 
+                href="{{ route('home') }}" 
+                class="auth-top-btn size-10 rounded-full bg-[#142617]/85 hover:bg-[#273f2b] text-[#d9deca] hover:text-[#f2f5eb] flex items-center justify-center transition-all border border-fern/25 cursor-pointer shadow-xs"
+                title="{{ __('Kembali ke Beranda') }}"
+                aria-label="{{ __('Kembali ke Beranda') }}"
+            >
+                <x-icon name="x" class="size-4" />
             </a>
         </div>
 
+        {{-- KOTAK KECIL DI SISI KIRI (TERANG: PUTIH, GELAP: HIJAU) --}}
+        <div class="auth-doctor-box lg:col-span-5 xl:col-span-5 rounded-[36px] bg-white border border-[#d9deca] h-[540px] lg:h-[700px] relative flex items-end justify-center overflow-visible shadow-md transition-colors duration-300">
+            
+            {{-- Cahaya Ambient Lembut --}}
+            <div class="absolute -top-8 -left-8 size-48 rounded-full bg-[#f2f5eb] dark:bg-sprout/10 blur-2xl pointer-events-none"></div>
+            <div class="absolute bottom-10 -right-8 size-48 rounded-full bg-[#e7f9dd]/40 dark:bg-emerald-500/10 blur-2xl pointer-events-none"></div>
+
+            {{-- Pola Lingkaran Tipis --}}
+            <div class="auth-ring absolute top-12 left-10 size-72 rounded-full border border-[#d9deca]/50 pointer-events-none"></div>
+            <div class="auth-ring absolute top-24 left-20 size-52 rounded-full border border-[#d9deca]/30 pointer-events-none"></div>
+
+            {{-- LAYER 1: DOKTER 2D UNUSA CLOSE-UP HD --}}
+            <div 
+                class="absolute bottom-0 -left-1 sm:-left-2 lg:-left-2 h-[88%] sm:h-[92%] lg:h-[96%] w-auto aspect-square pointer-events-none drop-shadow-[0_24px_45px_rgba(18,35,20,0.22)] z-10 select-none"
+                style="clip-path: inset(0 -350px 0 0 round 36px 0 0 36px);"
+            >
+                <img 
+                    src="{{ asset('images/doctor-bust.png') }}" 
+                    alt="Dokter UNUSA" 
+                    class="w-full h-full object-contain object-bottom pointer-events-none select-none"
+                >
+            </div>
+
+            {{-- LAYER 2: DOKUMEN REKAM MEDIS PORTRAIT --}}
+            <div class="auth-medical-card absolute top-6 sm:top-7 lg:top-8 -right-8 sm:-right-10 lg:-right-12 z-40 w-[148px] sm:w-[162px] rounded-2xl bg-white/98 backdrop-blur-md border border-[#d9deca] p-3 sm:p-3.5 shadow-[0_20px_45px_rgba(0,0,0,0.22)] rotate-[6deg] pointer-events-none select-none transition-colors duration-300">
+                <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-[#f2f5eb] dark:border-fern/20">
+                    <div class="flex items-center gap-1.5">
+                        <span class="size-4.5 rounded-md bg-[#122314] text-[#68ef3f] flex items-center justify-center text-[10px] font-black">
+                            +
+                        </span>
+                        <span class="med-title text-[10px] sm:text-[11px] font-black text-[#122314] tracking-tight">{{ __('Rekam Medis') }}</span>
+                    </div>
+                    <span class="med-badge inline-flex items-center px-1.5 py-0.5 rounded-full text-[7.5px] font-extrabold bg-[#e7f9dd] text-[#122314] border border-[#273f2b]/20">
+                        {{ __('VALID') }}
+                    </span>
+                </div>
+                
+                <div class="space-y-2">
+                    <div>
+                        <div class="flex items-center justify-between text-[8px] font-bold mb-1">
+                            <span class="med-label text-[#505643]">{{ __('Vital Sign') }}</span>
+                            <span class="med-val text-[#122314] font-black">120/80</span>
+                        </div>
+                        <div class="med-track w-full h-1.5 bg-[#f2f5eb] rounded-full overflow-hidden">
+                            <div class="h-full bg-[#122314] dark:bg-sprout rounded-full w-[85%]"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between text-[8px] font-bold mb-1">
+                            <span class="med-label text-[#505643]">{{ __('Hasil Lab') }}</span>
+                            <span class="text-[#273f2b] dark:text-emerald-400 font-black">{{ __('Normal') }}</span>
+                        </div>
+                        <div class="med-track w-full h-1.5 bg-[#f2f5eb] rounded-full overflow-hidden">
+                            <div class="h-full bg-[#273f2b] dark:bg-emerald-400 rounded-full w-[92%]"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between text-[8px] font-bold mb-1">
+                            <span class="med-label text-[#505643]">{{ __('Glukosa') }}</span>
+                            <span class="text-[#F2B705] font-black">95 mg/dL</span>
+                        </div>
+                        <div class="med-track w-full h-1.5 bg-[#f2f5eb] rounded-full overflow-hidden">
+                            <div class="h-full bg-[#F2B705] rounded-full w-[65%]"></div>
+                        </div>
+                    </div>
+
+                    <div class="pt-1.5 border-t border-[#f2f5eb] dark:border-fern/20 flex items-center justify-between">
+                        <span class="med-label text-[8px] font-bold text-[#7e8371]">{{ __('Status Fisik') }}</span>
+                        <span class="med-badge text-[8px] font-black text-[#122314] bg-[#e7f9dd] px-1.5 py-0.5 rounded">{{ __('PRIMA') }}</span>
+                    </div>
+                </div>
+            </div>
+
+            {{-- LAYER 3: DUA KAPSUL BILAH WARNA KONTRAS TINGGI --}}
+            <div class="absolute top-[230px] sm:top-[248px] lg:top-[260px] -right-6 sm:-right-8 lg:-right-10 z-40 flex flex-col gap-2 pointer-events-none select-none">
+                <div class="flex items-center gap-2">
+                    <span class="size-2.5 rounded-full bg-[#F2B705] shadow-[0_2px_8px_rgba(242,183,5,0.4)]"></span>
+                    <span class="w-16 h-2.5 rounded-full bg-[#F2B705] shadow-[0_2px_8px_rgba(242,183,5,0.4)]"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="size-2.5 rounded-full bg-[#68ef3f] shadow-[0_2px_8px_rgba(104,239,63,0.4)]"></span>
+                    <span class="w-22 h-2.5 rounded-full bg-[#68ef3f] shadow-[0_2px_8px_rgba(104,239,63,0.4)]"></span>
+                </div>
+            </div>
+        </div>
+
+        {{-- KOLOM KANAN: KONTEN FORM LOGIN --}}
+        <div class="lg:col-span-7 xl:col-span-7 px-2 sm:px-6 lg:px-12 py-2 flex flex-col justify-center">
+            
+            {{-- Header Form --}}
+            <div class="auth-form-item text-left mb-6 pr-8">
+                <div class="auth-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#142617]/80 border border-fern/25 text-[#d9deca] text-xs font-extrabold tracking-wider uppercase mb-3 shadow-2xs">
+                    <span class="size-2 rounded-full bg-sprout animate-pulse"></span>
+                    <span>{{ __('Portal Layanan Medis Resmi') }}</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-[#f2f5eb] tracking-tight leading-none">
+                    {{ __('Masuk Akun') }}
+                </h1>
+            </div>
+
+            {{-- FORMULIR --}}
+            <form method="POST" action="{{ route('login.store') }}" class="space-y-4 sm:space-y-5">
+                @csrf
+
+                {{-- Kolom Email --}}
+                <div class="auth-form-item space-y-2 text-left">
+                    <label for="email" class="block text-xs sm:text-sm font-bold text-[#f2f5eb]">
+                        {{ __('Alamat Email') }}
+                    </label>
+                    <div class="relative flex items-center">
+                        <span class="auth-input-icon absolute left-4.5 text-[#d9deca] pointer-events-none">
+                            <x-icon name="user" class="size-5" />
+                        </span>
+                        <input 
+                            id="email"
+                            type="email" 
+                            name="email" 
+                            value="{{ old('email') }}" 
+                            autocomplete="email" 
+                            required 
+                            placeholder="nama@klik.unusa.ac.id"
+                            class="w-full rounded-2xl bg-[#142617]/80 border border-fern/30 focus:border-fern/70 focus:bg-[#122314] focus:ring-4 focus:ring-fern/15 pl-13 pr-4 py-3.5 sm:py-4 text-sm sm:text-base text-[#f2f5eb] placeholder-[#7e8371] focus:outline-none transition-all shadow-2xs font-normal"
+                        >
+                    </div>
+                    @error('email')
+                        <p class="mt-1 text-xs text-rose-400 font-semibold">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                {{-- Kolom Kata Sandi --}}
+                <div class="auth-form-item space-y-2 text-left">
+                    <label for="password" class="block text-xs sm:text-sm font-bold text-[#f2f5eb]">
+                        {{ __('Kata Sandi') }}
+                    </label>
+                    <div class="relative flex items-center">
+                        <span class="auth-input-icon absolute left-4.5 text-[#d9deca] pointer-events-none">
+                            <x-icon name="shield-check" class="size-5" />
+                        </span>
+                        <input 
+                            id="password"
+                            type="password" 
+                            name="password" 
+                            autocomplete="current-password" 
+                            required 
+                            placeholder="••••••••"
+                            class="w-full rounded-2xl bg-[#142617]/80 border border-fern/30 focus:border-fern/70 focus:bg-[#122314] focus:ring-4 focus:ring-fern/15 pl-13 pr-12 py-3.5 sm:py-4 text-sm sm:text-base text-[#f2f5eb] placeholder-[#7e8371] focus:outline-none transition-all shadow-2xs font-normal"
+                        >
+                        <button 
+                            type="button" 
+                            onclick="togglePassword()"
+                            class="auth-input-icon absolute right-4 text-[#d9deca] hover:text-[#f2f5eb] transition-colors cursor-pointer p-1"
+                            title="{{ __('Tampilkan / Sembunyikan Sandi') }}"
+                        >
+                            <svg id="eye-icon" class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                    @error('password')
+                        <p class="mt-1 text-xs text-rose-400 font-semibold">{{ $message }}</p>
+                    @enderror
+
+                    {{-- Lupa Kata Sandi --}}
+                    <div class="flex justify-end pt-0.5">
+                        <a 
+                            href="https://wa.me/6282141190600?text=Halo%20Admin%20Klinik%20UNUSA,%20saya%20butuh%20bantuan%20reset%20kata%20sandi" 
+                            target="_blank" 
+                            class="auth-forgot text-xs sm:text-sm font-bold text-[#F2B705] hover:underline transition-colors"
+                        >
+                            {{ __('Lupa Kata Sandi?') }}
+                        </a>
+                    </div>
+                </div>
+
+                {{-- Ingat Saya --}}
+                <div class="auth-form-item flex items-center text-xs sm:text-sm text-[#d9deca] pt-0.5">
+                    <label class="flex items-center gap-3 cursor-pointer select-none">
+                        <input 
+                            type="checkbox" 
+                            name="remember" 
+                            value="1" 
+                            class="size-4.5 rounded-md border border-fern/30 bg-[#142617] text-[#122314] focus:ring-0 accent-sprout cursor-pointer"
+                        >
+                        <span class="font-medium text-[#f2f5eb]">{{ __('Ingat saya di perangkat ini') }}</span>
+                    </label>
+                </div>
+
+                {{-- TOMBOL UTAMA: HIJAU SPROUT --}}
+                <button 
+                    type="submit" 
+                    class="auth-submit-btn auth-form-item w-full rounded-2xl bg-[#68ef3f] hover:bg-[#5ae630] text-[#122314] font-black py-3.5 px-6 text-sm sm:text-base tracking-wide shadow-[0_8px_25px_rgba(104,239,63,0.35)] hover:shadow-[0_12px_35px_rgba(104,239,63,0.5)] transition-all duration-200 cursor-pointer flex items-center justify-center gap-2.5 active:scale-[0.99]"
+                >
+                    <span>{{ __('Masuk ke Sistem') }}</span>
+                    <x-icon name="arrow-right" class="size-4.5" />
+                </button>
+            </form>
+
+            {{-- PEMBATAS "Atau Masuk Cepat Sebagai:" --}}
+            <div class="auth-form-item relative my-6 sm:my-7">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-fern/20"></div>
+                </div>
+                <div class="relative flex justify-center text-xs uppercase">
+                    <span class="auth-divider-text bg-[#1a2d1d] px-4 font-bold text-[#7e8371] transition-colors duration-300">
+                        {{ __('Atau Masuk Cepat Sebagai:') }}
+                    </span>
+                </div>
+            </div>
+
+            {{-- QUICK DEMO CHIPS --}}
+            <div class="auth-form-item grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <button 
+                    type="button" 
+                    onclick="fillAccount('superadmin@klik.unusa.ac.id', 'superadmin123')"
+                    class="auth-chip rounded-xl px-3 py-2.5 text-xs font-bold bg-[#142617]/70 hover:bg-[#273f2b] text-[#f2f5eb] border border-fern/25 hover:border-fern/50 transition-all cursor-pointer text-center truncate shadow-2xs hover:shadow-sm"
+                    title="{{ __('Super Administrator') }}"
+                >
+                    {{ __('Super Admin') }}
+                </button>
+                <button 
+                    type="button" 
+                    onclick="fillAccount('admin@klik.unusa.ac.id', 'admin123')"
+                    class="auth-chip rounded-xl px-3 py-2.5 text-xs font-bold bg-[#142617]/70 hover:bg-[#273f2b] text-[#f2f5eb] border border-fern/25 hover:border-fern/50 transition-all cursor-pointer text-center truncate shadow-2xs hover:shadow-sm"
+                    title="{{ __('Administrator Klinik') }}"
+                >
+                    {{ __('Admin') }}
+                </button>
+                <button 
+                    type="button" 
+                    onclick="fillAccount('dokter@klik.unusa.ac.id', 'dokter123')"
+                    class="auth-chip rounded-xl px-3 py-2.5 text-xs font-bold bg-[#142617]/70 hover:bg-[#273f2b] text-[#f2f5eb] border border-fern/25 hover:border-fern/50 transition-all cursor-pointer text-center truncate shadow-2xs hover:shadow-sm"
+                    title="{{ __('Dokter Pemeriksa') }}"
+                >
+                    {{ __('Dokter') }}
+                </button>
+                <button 
+                    type="button" 
+                    onclick="fillAccount('member@klik.unusa.ac.id', 'member123')"
+                    class="auth-chip rounded-xl px-3 py-2.5 text-xs font-bold bg-[#142617]/70 hover:bg-[#273f2b] text-[#f2f5eb] border border-fern/25 hover:border-fern/50 transition-all cursor-pointer text-center truncate shadow-2xs hover:shadow-sm"
+                    title="{{ __('Pasien Member') }}"
+                >
+                    {{ __('Pasien') }}
+                </button>
+            </div>
+
+            {{-- FOOTER --}}
+            <div class="auth-footer auth-form-item mt-6 sm:mt-7 text-center text-xs sm:text-sm text-[#d9deca]">
+                <span>{{ __('Belum memiliki akun rekam medis?') }} </span>
+                <a href="{{ route('register') }}" class="font-extrabold text-[#f2f5eb] hover:text-sprout underline decoration-fern/40 decoration-2 underline-offset-4 ml-1 transition-colors">
+                    {{ __('Daftar Pasien Baru') }}
+                </a>
+            </div>
+
+        </div>
+
     </div>
+
 </main>
+
+<script>
+    function fillAccount(email, password) {
+        document.getElementById('email').value = email;
+        document.getElementById('password').value = password;
+        document.getElementById('password').focus();
+    }
+
+    function togglePassword() {
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eye-icon');
+        
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            eyeIcon.innerHTML = `
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+            `;
+        } else {
+            passwordInput.type = 'password';
+            eyeIcon.innerHTML = `
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            `;
+        }
+    }
+
+    // ═══ 3D PARTICLE NETWORK PLEXUS CANVAS (PERSIS DI STRUKTUR ORGANISASI) ═══
+    (function initAuthPlexus() {
+        const canvas = document.getElementById('authPlexusCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const PARTICLE_COUNT = 75;
+        const CONNECTION_DIST = 160;
+        const FOV = 400;
+        let mouse = { x: -9999, y: -9999, active: false };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function createParticles() {
+            particles = [];
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    z: Math.random() * 500,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    vz: (Math.random() - 0.5) * 0.35,
+                    baseR: Math.random() * 2.5 + 1.2,
+                });
+            }
+        }
+        createParticles();
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+            mouse.active = true;
+        });
+        window.addEventListener('mouseleave', () => {
+            mouse.active = false;
+            mouse.x = -9999;
+            mouse.y = -9999;
+        });
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const isDark = document.documentElement.classList.contains('dark');
+            const greenRGB = isDark ? '104, 239, 63' : '38, 162, 0';
+
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.z += p.vz;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                if (p.z < 0 || p.z > 500) p.vz *= -1;
+
+                if (mouse.active) {
+                    const dx = mouse.x - p.x;
+                    const dy = mouse.y - p.y;
+                    const d = Math.sqrt(dx * dx + dy * dy);
+                    if (d < 180 && d > 1) {
+                        const force = (180 - d) / 180;
+                        p.x += (dx / d) * force * 1.2;
+                        p.y += (dy / d) * force * 1.2;
+                    }
+                }
+
+                const scale = FOV / (FOV + p.z);
+                p.projX = p.x;
+                p.projY = p.y;
+                p.projR = p.baseR * scale;
+                p.alpha = Math.min(1, Math.max(0.15, scale * 0.85));
+            });
+
+            // Garis koneksi
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p1 = particles[i];
+                    const p2 = particles[j];
+                    const dx = p1.projX - p2.projX;
+                    const dy = p1.projY - p2.projY;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < CONNECTION_DIST) {
+                        const lineAlpha = (1 - dist / CONNECTION_DIST) * 0.25 * Math.min(p1.alpha, p2.alpha);
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(${greenRGB}, ${lineAlpha})`;
+                        ctx.lineWidth = (1 - dist / CONNECTION_DIST) * 1.1;
+                        ctx.moveTo(p1.projX, p1.projY);
+                        ctx.lineTo(p2.projX, p2.projY);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Titik partikel
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.projX, p.projY, p.projR, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${greenRGB}, ${p.alpha * 0.45})`;
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(p.projX, p.projY, p.projR * 0.4, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${greenRGB}, ${p.alpha * 0.85})`;
+                ctx.fill();
+            });
+
+            requestAnimationFrame(drawParticles);
+        }
+
+        requestAnimationFrame(drawParticles);
+    })();
+</script>
 @endsection

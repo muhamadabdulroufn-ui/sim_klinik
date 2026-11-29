@@ -9,6 +9,7 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/js/app.js',
                 'resources/js/doctor-3d.js',
+                'resources/js/screening-3d.js',
             ],
             refresh: true,
         }),

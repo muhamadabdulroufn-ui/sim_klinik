@@ -18,6 +18,8 @@ class ChatRequest extends FormRequest
             'history' => ['sometimes', 'array', 'max:12'],
             'history.*.role' => ['required', 'in:user,assistant'],
             'history.*.content' => ['required', 'string', 'max:2000'],
+            'mode' => ['sometimes', 'in:general,screening'],
+            'patient_context' => ['sometimes', 'array'],
         ];
     }
 }

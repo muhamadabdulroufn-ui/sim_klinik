@@ -1,9 +1,64 @@
+@php
+    $isEn = app()->getLocale() === 'en';
+    $storageUrl = fn (?string $path, string $fallback) => filled($path)
+        ? \Illuminate\Support\Facades\Storage::disk('public')->url($path)
+        : asset($fallback);
+
+    $rawWa = isset($settings) ? preg_replace('/\D+/', '', (string) $settings->get('whatsapp_number', '')) : '';
+    $waNumber = ($rawWa !== '' && $rawWa !== '6281234567890') ? $rawWa : '6282141190600';
+    $rawPhone = isset($settings) ? trim((string) $settings->get('phone', '')) : '';
+    $clinicPhone = ($rawPhone !== '' && $rawPhone !== '+62 31 8472 800') ? $rawPhone : '(031) 8291920';
+
+    $heroBgUrl = $storageUrl($settings?->get('hero_bg_path'), 'images/background-konten-utama.jpeg');
+    $profileBgUrl = $storageUrl($settings?->get('profile_bg_path'), 'images/background-login-unusa.jpeg');
+    $hoursBgUrl = $storageUrl($settings?->get('hours_bg_path'), 'images/doctor-corridor-bg.jpg');
+
+    $defaultHeroTitle = $isEn ? 'Comprehensive Healthcare for Campus & Public' : 'Kesehatan Paripurna Sivitas & Masyarakat';
+    $rawHeroTitle = isset($settings) ? ($isEn && filled($settings->get('hero_title_en')) ? $settings->get('hero_title_en') : $settings->get('hero_title')) : null;
+    $displayHeroTitle = filled($rawHeroTitle) ? $rawHeroTitle : $defaultHeroTitle;
+
+    $defaultHeroDesc = $isEn ? 'Featured Primary Healthcare Facility Program' : 'Program Unggulan Faskes Tingkat Pertama';
+    $rawHeroDesc = isset($settings) ? ($isEn && filled($settings->get('hero_description_en')) ? $settings->get('hero_description_en') : $settings->get('hero_description')) : null;
+    $displayHeroDesc = filled($rawHeroDesc) ? $rawHeroDesc : $defaultHeroDesc;
+
+    $defaultMotto = 'Profesional, Cepat, Tanggap & Integritas';
+    $rawMotto = isset($settings) ? ($isEn && filled($settings->get('motto_en')) ? $settings->get('motto_en') : $settings->get('motto')) : null;
+    $displayMotto = (filled($rawMotto) && $rawMotto !== 'Melayani dengan ilmu, merawat dengan hati.') ? $rawMotto : $defaultMotto;
+
+    $defaultVision = 'Klinik Pratama dengan pelayanan kesehatan berkualitas yang mengedepankan profesionalisme, dan integritas untuk kepuasan pelanggan.';
+    $rawVision = isset($settings) ? ($isEn && filled($settings->get('vision_en')) ? $settings->get('vision_en') : $settings->get('vision')) : null;
+    $displayVision = (filled($rawVision) && ! str_contains((string) $rawVision, 'berlandaskan nilai-nilai Islam')) ? $rawVision : $defaultVision;
+
+    $defaultMissions = [
+        'Memberikan pelayanan kesehatan terbaik dan dapat dipertanggungjawabkan klinis profesional.',
+        'Kepatuhan penuh terhadap standar mutu, regulasi, dan akreditasi faskes nasional.',
+        'Pencegahan penyakit dan perlindungan kesehatan lingkungan kampus sivitas.',
+        'Pengembangan sarana prasarana modern & kepuasan pasien berkelanjutan.',
+    ];
+    $rawMission = isset($settings) ? ($isEn && filled($settings->get('mission_en')) ? $settings->get('mission_en') : $settings->get('mission')) : null;
+    $missionItems = filled($rawMission)
+        ? array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', (string) $rawMission))))
+        : $defaultMissions;
+    if (count($missionItems) === 0) {
+        $missionItems = $defaultMissions;
+    }
+
+    $defaultPurposeDesc = 'Terletak strategis di Gedung Tower Kampus A Wonokromo, Klinik Pratama UNUSA hadir memberikan kepastian asuhan medis primer yang ramah, higienis, dan terintegrasi rekam medis digital.';
+    $rawPurposeDesc = isset($settings) ? ($isEn && filled($settings->get('purpose_description_en')) ? $settings->get('purpose_description_en') : $settings->get('purpose_description')) : null;
+    $displayPurposeDesc = (filled($rawPurposeDesc) && $rawPurposeDesc !== 'Pelayanan yang tulus, mudah diakses, dan didukung tenaga kesehatan profesional.') ? $rawPurposeDesc : $defaultPurposeDesc;
+
+    $customVideoPath = $settings?->get('hero_video_path');
+    $customVideoUrl = $settings?->get('hero_video_url');
+@endphp
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>Klinik Pratama UNUSA — Pelayanan Medis Sivitas &amp; Masyarakat</title>
     
     <!-- Google Fonts: Plus Jakarta Sans, Inter, Instrument Serif -->
@@ -13,12 +68,540 @@
     
     @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/doctor-3d.js'])
 
+    <script>
+        (function() {
+            try {
+                const savedTheme = localStorage.getItem('klik-theme');
+                if (savedTheme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                } else {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (_) {}
+        })();
+
+        function toggleTheme() {
+            try {
+                const isDark = document.documentElement.classList.toggle('dark');
+                localStorage.setItem('klik-theme', isDark ? 'dark' : 'light');
+                updateThemeIcons();
+            } catch (_) {}
+        }
+
+        function updateThemeIcons() {
+            try {
+                const isDark = document.documentElement.classList.contains('dark');
+                document.querySelectorAll('.theme-icon-sun').forEach(el => el.classList.toggle('hidden', !isDark));
+                document.querySelectorAll('.theme-icon-moon').forEach(el => el.classList.toggle('hidden', isDark));
+            } catch (_) {}
+        }
+        document.addEventListener('DOMContentLoaded', updateThemeIcons);
+    </script>
+
+    @if(app()->getLocale() === 'en')
+    <script>
+        // High-Performance Landing Page Bilingual Translator for English Locale
+        document.addEventListener('DOMContentLoaded', () => {
+            const dict = {
+                "Program Unggulan Faskes Tingkat Pertama": "Featured Primary Healthcare Facility Program",
+                "Resmi Sivitas UNUSA": "Official UNUSA Community",
+                "Kesehatan Paripurna": "Comprehensive Healthcare",
+                "Sivitas & Masyarakat": "Campus Community & Public",
+                "INSTAN 5 MENIT": "INSTANT 5 MINS",
+                "Skrining GDA & Asam Urat": "Blood Glucose & Uric Acid Screening",
+                "Poli Rawat Jalan": "Outpatient Clinic",
+                "GRATIS BPJS": "FREE BPJS",
+                "Perawatan Luka & Jahitan": "Wound Care & Stitches",
+                "STERIL & HIGIENIS": "STERILE & HYGIENIC",
+                "Surat Keterangan Sehat": "Medical Health Certificate",
+                "SYARAT KERJA & KULIAH": "WORK & STUDY",
+                "Telekonsultasi Dokter": "Doctor Teleconsultation",
+                "Siaga Online": "Online On-Call",
+                "Landasan Nilai & Komitmen Pelayanan": "Value Foundation & Service Commitment",
+                "Visi, Misi & Komitmen Faskes": "Vision, Mission & Facility Commitment",
+                "Visi Faskes Primer": "Primary Facility Vision",
+                "Pusat Pelayanan Kesehatan Paripurna": "Comprehensive Healthcare Service Center",
+                "4 Pilar Misi Faskes": "4 Mission Pillars",
+                "Memberikan pelayanan kesehatan terbaik dan dapat dipertanggungjawabkan klinis profesional.": "Providing the best healthcare with professional clinical accountability.",
+                "Kepatuhan penuh terhadap standar mutu, regulasi, dan akreditasi faskes nasional.": "Full compliance with national healthcare quality standards, regulations, and accreditation.",
+                "Pencegahan penyakit dan perlindungan kesehatan lingkungan kampus sivitas.": "Disease prevention and environmental health protection for the campus community.",
+                "Pengembangan sarana prasarana modern & kepuasan pasien berkelanjutan.": "Modern infrastructure development & sustainable patient satisfaction.",
+                "DEDIKASI PELAYANAN MEDIS KAMPUS": "CAMPUS MEDICAL SERVICE DEDICATION",
+                "Melayani Sivitas Akademika & Warga Surabaya Sejak Hari Pertama": "Serving Academia & Surabaya Citizens From Day One",
+                "Kunjungi Faskes Kami": "Visit Our Facility",
+                "Video Profil": "Profile Video",
+                "Dokumentasi & Visualisasi Pelayanan": "Service Documentation & Visualization",
+                "Profil & Fasilitas Klinik Pratama UNUSA": "Profile & Facilities of UNUSA Primary Clinic",
+                "Pelayanan Kesehatan & Pengabdian Medis": "Healthcare Services & Medical Devotion",
+                "Profil Sivitas & Lingkungan Kampus UNUSA": "Campus Community & UNUSA Environment",
+                "Kiprah & Inovasi Kesehatan UNUSA": "Healthcare Milestones & Innovations",
+                "Struktur Organisasi &": "Organizational Structure &",
+                "Tata Kelola Klinik": "Clinic Governance",
+                "Layanan Klinik Terpadu": "Integrated Clinic Services",
+                "Pengobatan Umum": "General Practice",
+                "KB Injeksi": "Contraceptive Injections",
+                "Rawat Luka": "Wound Dressing",
+                "Laboratorium Sederhana": "Basic Laboratory",
+                "Operasi Kecil (Bedah Minor)": "Minor Surgery",
+                "Pengeluaran Benda Asing": "Foreign Body Extraction",
+                "Dan Lain Sebagainya": "And More Services",
+                "Sarana & Fasilitas Medis": "Medical Facilities & Amenities",
+                "Ruang Pendaftaran": "Registration Desk",
+                "Ruang Tunggu": "Waiting Lounge",
+                "Ruang Konsultasi Dokter": "Doctor Consultation Room",
+                "Ruang Tindakan & Bedah Minor": "Treatment & Minor Surgery Room",
+                "Ruang Laktasi": "Lactation Room",
+                "Kalkulator Kesehatan": "Health Calculators",
+                "Kalkulator Indeks Massa Tubuh (BMI)": "Body Mass Index (BMI) Calculator",
+                "Kalkulator Kebutuhan Kalori Harian (BMR)": "Daily Calorie Needs Calculator (BMR)",
+                "Jam Operasional & Pelayanan": "Operational & Service Hours",
+                "Senin - Jumat": "Monday - Friday",
+                "Sabtu": "Saturday",
+                "Minggu & Hari Libur Nasional": "Sunday & National Holidays",
+                "Tutup": "Closed",
+                "Buka": "Open",
+                "Darurat 24 Jam": "24/7 Emergency",
+                "Tentang Kami": "About Us",
+                "Hubungi Kami": "Contact Us",
+                "Navigasi": "Navigation",
+                "Hak Cipta Dilindungi": "All Rights Reserved",
+                "Klinik Pratama Universitas Nahdlatul Ulama Surabaya": "Nahdlatul Ulama Surabaya University Primary Clinic",
+                "Daftar Pasien & Terbitkan Nomor RM": "Register Patient & Issue Medical Record No.",
+                "Masuk ke Akun Anda": "Sign In to Your Account",
+                "Pilih Jenis Kelamin": "Select Gender",
+                "Laki-laki": "Male",
+                "Perempuan": "Female",
+                "Sudah memiliki akun?": "Already have an account?",
+                "Belum memiliki akun rekam medis?": "Don't have a medical record account?",
+                "Alamat Email": "Email Address",
+                "Kata Sandi": "Password",
+                "Nama Lengkap": "Full Name",
+                "Nomor WhatsApp": "WhatsApp Number"
+            };
+
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+            let node;
+            while(node = walker.nextNode()) {
+                const trimmed = node.nodeValue.trim();
+                if (dict[trimmed]) {
+                    node.nodeValue = node.nodeValue.replace(trimmed, dict[trimmed]);
+                } else {
+                    for (const [key, val] of Object.entries(dict)) {
+                        if (key.length > 7 && node.nodeValue.includes(key)) {
+                            node.nodeValue = node.nodeValue.replace(new RegExp(key, 'g'), val);
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+    @endif
+
     <style>
         body {
             background-color: #122314;
             color: #f2f5eb;
             font-family: 'Inter', sans-serif;
             overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           LIGHT THEME POLARITY INVERSION (MEMBALIK PALET ASLI:
+           FOREST #122314 ↔ BONE #f2f5eb, CARD GELAP ↔ CARD PUTIH)
+           ═══════════════════════════════════════════════════════════ */
+        html:not(.dark) body {
+            background-color: #f2f5eb !important;
+            color: #122314 !important;
+        }
+
+        /* 1. Topbar & Mobile Menu (Bone #f2f5eb + Garis Hijau + Forest text) */
+        html:not(.dark) header nav {
+            background-color: rgba(242, 245, 235, 0.94) !important;
+            border: 1.5px solid rgba(38, 162, 0, 0.45) !important;
+            box-shadow: 0 8px 30px rgba(38, 162, 0, 0.12) !important;
+        }
+        html:not(.dark) header nav,
+        html:not(.dark) header nav a,
+        html:not(.dark) header nav button {
+            color: #273f2b !important;
+        }
+        html:not(.dark) header nav a:hover,
+        html:not(.dark) header nav button:hover {
+            color: #122314 !important;
+        }
+        html:not(.dark) header nav .text-white {
+            color: #122314 !important;
+        }
+        html:not(.dark) header nav .text-fern {
+            color: #505643 !important;
+        }
+        html:not(.dark) header nav .theme-toggle-btn,
+        html:not(.dark) header nav a[href*="lang"] {
+            background-color: rgba(18, 35, 20, 0.06) !important;
+            border-color: rgba(18, 35, 20, 0.16) !important;
+            color: #122314 !important;
+        }
+        html:not(.dark) header nav a[href*="login"],
+        html:not(.dark) header nav a[href*="masuk"] {
+            border-color: rgba(18, 35, 20, 0.25) !important;
+            color: #122314 !important;
+        }
+        html:not(.dark) header nav a[href*="daftar"],
+        html:not(.dark) header nav a[href*="register"] {
+            background-color: #122314 !important;
+            color: #68ef3f !important;
+            box-shadow: 0 4px 18px rgba(18, 35, 20, 0.22) !important;
+        }
+        html:not(.dark) header nav .bg-\[\#1a2d1d\]\/95 {
+            background-color: rgba(255, 255, 255, 0.96) !important;
+            border-color: rgba(18, 35, 20, 0.14) !important;
+        }
+        html:not(.dark) .mobile-panel {
+            background-color: rgba(242, 245, 235, 0.98) !important;
+            border-color: rgba(18, 35, 20, 0.15) !important;
+            color: #122314 !important;
+        }
+        html:not(.dark) .mobile-panel a,
+        html:not(.dark) .mobile-panel button {
+            color: #122314 !important;
+        }
+        html:not(.dark) .mobile-panel a[href*="daftar"],
+        html:not(.dark) .mobile-panel a[href*="register"] {
+            background-color: #122314 !important;
+            color: #68ef3f !important;
+        }
+
+        /* 2. Seksi #promo (Dark Forest → Light Bone #f2f5eb) */
+        html:not(.dark) #promo {
+            background-color: #f2f5eb !important;
+        }
+        html:not(.dark) #promo .bg-gradient-to-b {
+            background: linear-gradient(to bottom, rgba(242, 245, 235, 0.72) 0%, rgba(242, 245, 235, 0.86) 55%, #f2f5eb 100%) !important;
+        }
+        html:not(.dark) #promo h1 {
+            color: #122314 !important;
+        }
+        html:not(.dark) #promo .text-sprout {
+            color: #0f8a7e !important;
+        }
+        html:not(.dark) #promo .bg-forest\/80 {
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            color: #122314 !important;
+            border-color: rgba(18, 35, 20, 0.16) !important;
+        }
+        html:not(.dark) #promo .text-bone\/90 {
+            color: #122314 !important;
+        }
+
+        /* 3. Seksi #profil (Light Bone → Dark Forest #122314) */
+        html:not(.dark) #profil {
+            background-color: #122314 !important;
+            color: #f2f5eb !important;
+        }
+        html:not(.dark) #profil h2,
+        html:not(.dark) #profil h3,
+        html:not(.dark) #profil .text-onyx {
+            color: #f2f5eb !important;
+        }
+        html:not(.dark) #profil .text-onyx\/85 {
+            color: #d9deca !important;
+        }
+        html:not(.dark) #profil .text-sage {
+            color: #d9deca !important;
+        }
+        html:not(.dark) #profil .text-verdant {
+            color: #68ef3f !important;
+        }
+        html:not(.dark) #profil .border-onyx\/10 {
+            border-color: rgba(183, 189, 165, 0.2) !important;
+        }
+        html:not(.dark) #profil .bg-white {
+            background-color: #1a2d1d !important;
+            border-color: rgba(183, 189, 165, 0.22) !important;
+        }
+        html:not(.dark) #profil .bg-bone {
+            background-color: #142617 !important;
+        }
+        html:not(.dark) #profil .bg-sproutWash {
+            background-color: rgba(104, 239, 63, 0.15) !important;
+            color: #68ef3f !important;
+        }
+
+        /* 4. Seksi #video (Dark Forest → Light Bone #f2f5eb) */
+        html:not(.dark) #video {
+            background-color: #f2f5eb !important;
+            color: #122314 !important;
+        }
+        html:not(.dark) #video h2,
+        html:not(.dark) #video .text-white {
+            color: #122314 !important;
+        }
+        html:not(.dark) #video .text-fern,
+        html:not(.dark) #video p.text-fern {
+            color: #505643 !important;
+        }
+        html:not(.dark) #video .text-sprout {
+            color: #0f8a7e !important;
+        }
+        html:not(.dark) #video .bg-moss\/70 {
+            background-color: #ffffff !important;
+            border-color: rgba(38, 162, 0, 0.35) !important;
+            color: #0f8a7e !important;
+        }
+        html:not(.dark) #video .deck-selector-pill {
+            background-color: #ffffff !important;
+            border: 1.5px solid rgba(38, 162, 0, 0.32) !important;
+            box-shadow: 0 4px 16px rgba(18, 35, 20, 0.04) !important;
+        }
+        html:not(.dark) #video .deck-selector-pill.active {
+            background-color: #f3fcef !important;
+            border: 2px solid #0f8a7e !important;
+            box-shadow: 0 8px 25px rgba(38, 162, 0, 0.14) !important;
+        }
+        html:not(.dark) #video .deck-selector-pill h4,
+        html:not(.dark) #video .deck-selector-pill .text-white,
+        html:not(.dark) #video .deck-selector-pill .text-white\/90 {
+            color: #122314 !important;
+        }
+        html:not(.dark) #video .deck-selector-pill:hover h4 {
+            color: #0f8a7e !important;
+        }
+        html:not(.dark) #video .deck-selector-pill .deck-pill-num {
+            background-color: #e7f9dd !important;
+            color: #122314 !important;
+        }
+        html:not(.dark) #video .deck-selector-pill.active .deck-pill-num {
+            background-color: #0f8a7e !important;
+            color: #ffffff !important;
+        }
+        html:not(.dark) #video .border-fern\/20 {
+            border-color: rgba(18, 35, 20, 0.14) !important;
+        }
+        html:not(.dark) #video .fan-card h3,
+        html:not(.dark) #video .fan-card .text-white {
+            color: #ffffff !important;
+        }
+
+        /* 5. Seksi #struktur (Light White/Mint → Dark Forest #122314) */
+        html:not(.dark) #struktur {
+            background: linear-gradient(to bottom, #122314 0%, #172e1b 50%, #122314 100%) !important;
+            color: #f2f5eb !important;
+        }
+        html:not(.dark) #struktur h2,
+        html:not(.dark) #struktur h3,
+        html:not(.dark) #struktur h4,
+        html:not(.dark) #struktur .text-onyx {
+            color: #f2f5eb !important;
+        }
+        html:not(.dark) #struktur .text-sage,
+        html:not(.dark) #struktur .text-onyx\/75 {
+            color: #d9deca !important;
+        }
+        html:not(.dark) #struktur .border-onyx\/10 {
+            border-color: rgba(183, 189, 165, 0.2) !important;
+        }
+        html:not(.dark) #struktur .bg-white,
+        html:not(.dark) #struktur .bg-white\/90,
+        html:not(.dark) #struktur .bg-white\/95 {
+            background-color: rgba(26, 45, 29, 0.92) !important;
+            border-color: rgba(183, 189, 165, 0.24) !important;
+            color: #f2f5eb !important;
+        }
+
+        /* 6. Seksi #layanan (Dark Forest → Light Bone #f2f5eb) */
+        html:not(.dark) #layanan {
+            background-color: #f2f5eb !important;
+            color: #122314 !important;
+        }
+        html:not(.dark) #layanan .bg-\[\#1a2d1d\]\/85 {
+            background-color: rgba(255, 255, 255, 0.85) !important;
+            border-color: #d9deca !important;
+            box-shadow: 0 25px 60px rgba(18, 35, 20, 0.08) !important;
+        }
+        html:not(.dark) #layanan .bg-\[\#1a2d1d\],
+        html:not(.dark) #layanan .bg-\[\#1a2d1d\]\/90,
+        html:not(.dark) #layanan .bg-\[\#142617\],
+        html:not(.dark) #layanan .bg-moss\/40,
+        html:not(.dark) #layanan .bg-moss\/50,
+        html:not(.dark) #layanan .bg-forest {
+            background-color: #ffffff !important;
+            border-color: #d9deca !important;
+            box-shadow: 0 10px 28px rgba(18, 35, 20, 0.07) !important;
+        }
+        html:not(.dark) #layanan .bg-moss {
+            background-color: #e7f9dd !important;
+            color: #0f8a7e !important;
+            border-color: rgba(38, 162, 0, 0.28) !important;
+        }
+        html:not(.dark) #layanan h2,
+        html:not(.dark) #layanan h3,
+        html:not(.dark) #layanan h4,
+        html:not(.dark) #layanan .text-white {
+            color: #122314 !important;
+        }
+        html:not(.dark) #layanan .text-fern,
+        html:not(.dark) #layanan p {
+            color: #505643 !important;
+        }
+        html:not(.dark) #layanan .text-sprout,
+        html:not(.dark) #layanan .text-sprout\/60 {
+            color: #0f8a7e !important;
+        }
+
+        /* 7. Seksi #fasilitas (Light Bone → Dark Forest #122314) */
+        html:not(.dark) #fasilitas {
+            background-color: #122314 !important;
+            color: #f2f5eb !important;
+        }
+        html:not(.dark) #fasilitas h2,
+        html:not(.dark) #fasilitas .text-onyx {
+            color: #f2f5eb !important;
+        }
+        html:not(.dark) #fasilitas .text-sage {
+            color: #d9deca !important;
+        }
+        html:not(.dark) #fasilitas .text-verdant {
+            color: #68ef3f !important;
+        }
+        html:not(.dark) #fasilitas .bg-emerald-50 {
+            background-color: #1a2d1d !important;
+            border-color: rgba(104, 239, 63, 0.3) !important;
+            color: #68ef3f !important;
+        }
+        html:not(.dark) #fasilitas .border-onyx\/10 {
+            border-color: rgba(183, 189, 165, 0.2) !important;
+        }
+
+        /* 8. Seksi #kalkulator (Dark Obsidian #142617 → Light Bone #f2f5eb + Aksen Hijau) */
+        html:not(.dark) #kalkulator {
+            background-color: #f2f5eb !important;
+            color: #122314 !important;
+        }
+        html:not(.dark) #kalkulator .bg-\[\#0f1411\] {
+            background-color: #ffffff !important;
+            border: 1.5px solid rgba(38, 162, 0, 0.28) !important;
+            box-shadow: 0 25px 60px rgba(38, 162, 0, 0.08) !important;
+        }
+        html:not(.dark) #kalkulator .border-white\/10 {
+            border-color: rgba(38, 162, 0, 0.2) !important;
+        }
+        html:not(.dark) #kalkulator .bg-\[\#080c09\] {
+            background-color: #f0f7ec !important;
+            border-color: rgba(38, 162, 0, 0.25) !important;
+        }
+        html:not(.dark) #kalkulator .bg-\[\#121713\],
+        html:not(.dark) #kalkulator .bg-\[\#141a15\],
+        html:not(.dark) #kalkulator .bg-gradient-to-b {
+            background: #f9fcf7 !important;
+            border-color: rgba(38, 162, 0, 0.22) !important;
+            color: #122314 !important;
+            box-shadow: 0 8px 24px rgba(18, 35, 20, 0.05) !important;
+        }
+        html:not(.dark) #kalkulator .bg-\[\#0a0f0c\],
+        html:not(.dark) #kalkulator .bg-white\/5 {
+            background-color: #ffffff !important;
+            border-color: rgba(38, 162, 0, 0.22) !important;
+            color: #122314 !important;
+        }
+        html:not(.dark) #kalkulator #bmiHeightVal,
+        html:not(.dark) #kalkulator #bmiWeightVal,
+        html:not(.dark) #kalkulator #tensiSysVal,
+        html:not(.dark) #kalkulator #tensiDiaVal,
+        html:not(.dark) #kalkulator [id$="Val"] {
+            background-color: #e7f9dd !important;
+            border-color: rgba(38, 162, 0, 0.3) !important;
+            color: #122314 !important;
+        }
+        html:not(.dark) #kalkulator h2,
+        html:not(.dark) #kalkulator h3,
+        html:not(.dark) #kalkulator .text-white {
+            color: #122314 !important;
+        }
+        html:not(.dark) #kalkulator label,
+        html:not(.dark) #kalkulator p,
+        html:not(.dark) #kalkulator .text-fern,
+        html:not(.dark) #kalkulator .text-sage {
+            color: #505643 !important;
+        }
+        html:not(.dark) #kalkulator .text-sprout {
+            color: #0f8a7e !important;
+        }
+        html:not(.dark) #kalkulator .calc-tab-btn.active {
+            background-color: #122314 !important;
+            color: #68ef3f !important;
+        }
+        html:not(.dark) #kalkulator input,
+        html:not(.dark) #kalkulator select {
+            background-color: #f2f5eb !important;
+            border-color: rgba(38, 162, 0, 0.25) !important;
+            color: #122314 !important;
+        }
+
+        /* 9. Seksi #jam-layanan (Light Bone + Mint Tint + Aksen Hijau Kartu) */
+        html:not(.dark) #jam-layanan {
+            background-color: #f2f5eb !important;
+            color: #122314 !important;
+        }
+        html:not(.dark) #jam-layanan .bg-gradient-to-b {
+            background: linear-gradient(to bottom, #f2f5eb 0%, rgba(231, 249, 221, 0.72) 45%, #f2f5eb 100%) !important;
+        }
+        html:not(.dark) #jam-layanan h2,
+        html:not(.dark) #jam-layanan h3,
+        html:not(.dark) #jam-layanan .text-white {
+            color: #122314 !important;
+        }
+        html:not(.dark) #jam-layanan p,
+        html:not(.dark) #jam-layanan .text-fern,
+        html:not(.dark) #jam-layanan .text-bone {
+            color: #30322a !important;
+        }
+        html:not(.dark) #jam-layanan .bg-forest\/80,
+        html:not(.dark) #jam-layanan .bg-\[\#142617\]\/90 {
+            background-color: rgba(255, 255, 255, 0.94) !important;
+            border-color: rgba(38, 162, 0, 0.3) !important;
+            color: #0f8a7e !important;
+        }
+        html:not(.dark) #jam-layanan .bg-\[\#f7f8f3\]\/95 {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            border: 1px solid rgba(38, 162, 0, 0.22) !important;
+            border-top: 4px solid #0f8a7e !important;
+        }
+
+        /* Pembatas Gradasi Hijau Antar Konten Bawah (Khusus Tema Terang) */
+        html:not(.dark) .light-only-gradient-green {
+            display: block !important;
+            background: linear-gradient(to bottom, #f2f5eb 0%, #cce6c4 50%, #f2f5eb 100%);
+        }
+        html:not(.dark) .light-only-gradient-to-footer {
+            display: block !important;
+            background: linear-gradient(to bottom, #f2f5eb 0%, #c5d4b5 25%, #7a9e6e 55%, #273f2b 80%, #122314 100%);
+        }
+
+        /* 10. Footer Opsi A (Tetap Hijau Gelap Penutup yang Kokoh di Tema Terang) */
+        html:not(.dark) footer {
+            background: linear-gradient(to bottom, #1a2d1d 0%, #122314 100%) !important;
+            color: #f2f5eb !important;
+            border-top: 1px solid rgba(104, 239, 63, 0.22) !important;
+        }
+        html:not(.dark) footer h3,
+        html:not(.dark) footer h4,
+        html:not(.dark) footer .text-white {
+            color: #ffffff !important;
+        }
+        html:not(.dark) footer p,
+        html:not(.dark) footer a:not([href*="wa.me"]),
+        html:not(.dark) footer span:not(.bg-moss) {
+            color: #d9deca !important;
+        }
+        html:not(.dark) footer .bg-moss {
+            background-color: #273f2b !important;
+            color: #68ef3f !important;
+            border-color: rgba(104, 239, 63, 0.35) !important;
+        }
+        html:not(.dark) footer a[href*="wa.me"] {
+            background-color: #68ef3f !important;
+            color: #122314 !important;
         }
 
         .display-tight {
@@ -162,8 +745,8 @@
             transform: translateX(0) rotateY(0) scale(1.08);
             filter: brightness(1);
             z-index: 5;
-            border-color: rgba(104,239,63,0.7);
-            box-shadow: 0 25px 60px rgba(0,0,0,0.85), 0 0 35px rgba(104,239,63,0.3);
+            border-color: rgba(104,239,63,0.55);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.85);
         }
         .promo-3d-card[data-pos="1"] {
             transform: translateX(210px) rotateY(-20deg) scale(0.85);
@@ -279,12 +862,12 @@
             
             <!-- Logo Brand + Pill Code -->
             <a href="#promo" class="flex items-center gap-3 group">
-                <div class="size-8 rounded-full bg-sprout text-forest flex items-center justify-center font-black text-sm group-hover:scale-105 transition-transform">
+                <div class="size-8 rounded-full bg-sprout text-forest flex items-center justify-center font-bold text-sm transition-colors">
                     +
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="font-display font-black text-white text-base tracking-tight">KLINIK UNUSA</span>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sprout text-forest font-bold">
+                    <span class="font-display font-bold text-white text-base tracking-tight">KLINIK UNUSA</span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sprout text-forest font-semibold">
                         BPJS 0217B166
                     </span>
                 </div>
@@ -292,60 +875,77 @@
 
             <!-- Desktop Nav Links -->
             <div class="hidden lg:flex items-center gap-5 text-xs font-medium text-sage">
-                <a href="#promo" class="hover:text-white transition-colors">Promo</a>
+                <a href="#promo" class="hover:text-white transition-colors">{{ __('Promo') }}</a>
                 
                 <!-- Dropdown: Tentang Kami -->
                 <div class="nav-dropdown-trigger relative">
                     <button type="button" class="flex items-center gap-1 hover:text-white transition-colors cursor-pointer">
-                        <span>Tentang Kami</span>
+                        <span>{{ __('Tentang Kami') }}</span>
                         <svg class="nav-chevron size-3 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                     </button>
                     <div class="nav-dropdown absolute top-full left-1/2 -translate-x-1/2 pt-3 w-48">
                         <div class="rounded-2xl bg-[#1a2d1d] border border-fern/30 shadow-[0_12px_32px_rgba(0,0,0,0.5)] backdrop-blur-2xl overflow-hidden py-1.5">
                             <a href="#profil" class="flex items-center gap-2.5 px-4 py-2.5 text-xs text-sage hover:text-white hover:bg-white/5 transition-colors">
                                 <span class="size-1.5 rounded-full bg-sprout/50"></span>
-                                Visi & Misi
+                                {{ __('Visi & Misi') }}
                             </a>
                             <a href="#video" class="flex items-center gap-2.5 px-4 py-2.5 text-xs text-sage hover:text-white hover:bg-white/5 transition-colors">
                                 <span class="size-1.5 rounded-full bg-sprout/50"></span>
-                                Video Profil
+                                {{ __('Video Profil') }}
                             </a>
                             <a href="#struktur" class="flex items-center gap-2.5 px-4 py-2.5 text-xs text-sage hover:text-white hover:bg-white/5 transition-colors">
                                 <span class="size-1.5 rounded-full bg-sprout/50"></span>
-                                Organisasi
+                                {{ __('Organisasi') }}
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <a href="#layanan" class="hover:text-white transition-colors">Layanan</a>
-                <a href="#fasilitas" class="hover:text-white transition-colors">Fasilitas</a>
-                <a href="#kalkulator" class="hover:text-white transition-colors">Kalkulator</a>
-                <a href="#jam-layanan" class="hover:text-white transition-colors">Jam Layanan</a>
+                <a href="#layanan" class="hover:text-white transition-colors">{{ __('Layanan') }}</a>
+                <a href="#fasilitas" class="hover:text-white transition-colors">{{ __('Fasilitas') }}</a>
+                <a href="#kalkulator" class="hover:text-white transition-colors">{{ __('Kalkulator') }}</a>
+                <a href="#jam-layanan" class="hover:text-white transition-colors">{{ __('Jam Pelayanan') }}</a>
             </div>
 
-            <!-- Action Buttons + Hamburger -->
+            <!-- Action Buttons + Theme & Language Toggles + Hamburger -->
             <div class="flex items-center gap-2">
+                {{-- Language Toggle --}}
+                <a href="{{ route('lang.switch', app()->getLocale() === 'id' ? 'en' : 'id') }}" 
+                   class="h-9 px-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 hover:border-white/40 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-white transition-colors shadow-xs cursor-pointer select-none" 
+                   title="{{ app()->getLocale() === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia' }}">
+                    <span>{{ app()->getLocale() === 'id' ? 'ID' : 'EN' }}</span>
+                </a>
+
+                {{-- Theme Toggle (Dark / Light) --}}
+                <button type="button" 
+                   onclick="toggleTheme()" 
+                   class="theme-toggle-btn h-9 w-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 hover:border-white/40 flex items-center justify-center text-white transition-colors cursor-pointer shadow-xs select-none" 
+                   aria-label="Toggle Theme" 
+                   title="{{ __('Ubah Tema') }}">
+                    <svg class="theme-icon-sun size-4.5 hidden text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <svg class="theme-icon-moon size-4.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+
                 @auth
                     @if(auth()->user()->role === 'admin' || auth()->user()->role === 'super_admin')
-                        <a href="{{ route('admin.dashboard') }}" class="text-xs font-bold bg-moss hover:bg-sprout hover:text-forest text-bone px-4 py-2 rounded-[28px] transition-all border border-fern/30">
+                        <a href="{{ route('admin.dashboard') }}" class="h-9 px-4 rounded-full text-xs font-semibold bg-moss hover:bg-sprout hover:text-forest text-bone inline-flex items-center justify-center transition-colors border border-fern/30 shadow-xs">
                             Dashboard Admin &rarr;
                         </a>
-                    @elseif(auth()->user()->role === 'doctor')
-                        <a href="{{ route('doctor.dashboard') }}" class="text-xs font-bold bg-moss hover:bg-sprout hover:text-forest text-bone px-4 py-2 rounded-[28px] transition-all border border-fern/30">
+                    @elseif(auth()->user()->role === 'dokter')
+                        <a href="{{ route('doctor.dashboard') }}" class="h-9 px-4 rounded-full text-xs font-semibold bg-moss hover:bg-sprout hover:text-forest text-bone inline-flex items-center justify-center transition-colors border border-fern/30 shadow-xs">
                             Dashboard Dokter &rarr;
                         </a>
                     @else
-                        <a href="{{ route('member.dashboard') }}" class="text-xs font-bold bg-moss hover:bg-sprout hover:text-forest text-bone px-4 py-2 rounded-[28px] transition-all border border-fern/30">
+                        <a href="{{ route('member.dashboard') }}" class="h-9 px-4 rounded-full text-xs font-semibold bg-moss hover:bg-sprout hover:text-forest text-bone inline-flex items-center justify-center transition-colors border border-fern/30 shadow-xs">
                             Dashboard Pasien &rarr;
                         </a>
                     @endif
                 @else
-                    <a href="{{ route('login') }}" class="hidden sm:inline-flex text-xs font-semibold text-white/90 hover:text-white px-3.5 py-1.5 rounded-full border border-white/30 hover:border-white transition-colors">
-                        Masuk
+                    <a href="{{ route('login') }}" class="hidden sm:inline-flex h-9 px-4 rounded-full border border-white/30 hover:border-white text-xs font-semibold text-white/90 hover:text-white items-center justify-center transition-colors">
+                        {{ __('Masuk') }}
                     </a>
-                    <a href="{{ route('register') }}" class="hidden sm:inline-flex text-xs font-bold bg-sprout hover:bg-sprout/90 text-forest px-4 sm:px-5 py-2 rounded-[28px] transition-transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(104,239,63,0.35)]">
-                        Daftar Pasien
+                    <a href="{{ route('register') }}" class="hidden sm:inline-flex h-9 px-5 rounded-full bg-sprout hover:bg-[#5ae630] text-forest text-xs font-bold items-center justify-center transition-colors active:scale-95 shadow-sm">
+                        {{ __('Daftar Pasien') }}
                     </a>
                 @endauth
 
@@ -360,34 +960,47 @@
         <!-- Mobile Menu Panel -->
         <div id="mobileMenuPanel" class="mobile-panel lg:hidden mt-2 rounded-[20px] bg-[#1a2d1d]/95 border border-fern/25 backdrop-blur-2xl shadow-[0_12px_40px_rgba(0,0,0,0.5)] px-5 py-0">
             <div class="py-4 space-y-1 border-b border-fern/20">
-                <a href="#promo" class="block px-3 py-2.5 text-sm font-semibold text-sage hover:text-white rounded-xl hover:bg-white/5 transition-colors" onclick="closeMobileMenu()">Promo</a>
+                <a href="#promo" class="block px-3 py-2.5 text-sm font-semibold text-sage hover:text-white rounded-xl hover:bg-white/5 transition-colors" onclick="closeMobileMenu()">{{ __('Promo') }}</a>
                 
                 <!-- Mobile Dropdown: Tentang Kami -->
                 <div>
                     <button type="button" onclick="toggleMobileSub(this)" class="w-full flex items-center justify-between px-3 py-2.5 text-sm font-semibold text-sage hover:text-white rounded-xl hover:bg-white/5 transition-colors cursor-pointer">
-                        <span>Tentang Kami</span>
+                        <span>{{ __('Tentang Kami') }}</span>
                         <svg class="nav-chevron size-3.5 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                     </button>
                     <div class="mobile-sub pl-4">
-                        <a href="#profil" class="block px-3 py-2 text-xs font-medium text-fern hover:text-sprout transition-colors" onclick="closeMobileMenu()">Visi & Misi</a>
-                        <a href="#video" class="block px-3 py-2 text-xs font-medium text-fern hover:text-sprout transition-colors" onclick="closeMobileMenu()">Video Profil</a>
-                        <a href="#struktur" class="block px-3 py-2 text-xs font-medium text-fern hover:text-sprout transition-colors" onclick="closeMobileMenu()">Organisasi</a>
+                        <a href="#profil" class="block px-3 py-2 text-xs font-medium text-fern hover:text-sprout transition-colors" onclick="closeMobileMenu()">{{ __('Visi & Misi') }}</a>
+                        <a href="#video" class="block px-3 py-2 text-xs font-medium text-fern hover:text-sprout transition-colors" onclick="closeMobileMenu()">{{ __('Video Profil') }}</a>
+                        <a href="#struktur" class="block px-3 py-2 text-xs font-medium text-fern hover:text-sprout transition-colors" onclick="closeMobileMenu()">{{ __('Organisasi') }}</a>
                     </div>
                 </div>
 
-                <a href="#layanan" class="block px-3 py-2.5 text-sm font-semibold text-sage hover:text-white rounded-xl hover:bg-white/5 transition-colors" onclick="closeMobileMenu()">Layanan</a>
-                <a href="#fasilitas" class="block px-3 py-2.5 text-sm font-semibold text-sage hover:text-white rounded-xl hover:bg-white/5 transition-colors" onclick="closeMobileMenu()">Fasilitas</a>
-                <a href="#kalkulator" class="block px-3 py-2.5 text-sm font-semibold text-sage hover:text-white rounded-xl hover:bg-white/5 transition-colors" onclick="closeMobileMenu()">Kalkulator</a>
-                <a href="#jam-layanan" class="block px-3 py-2.5 text-sm font-semibold text-sage hover:text-white rounded-xl hover:bg-white/5 transition-colors" onclick="closeMobileMenu()">Jam Layanan</a>
+                <a href="#layanan" class="block px-3 py-2.5 text-sm font-semibold text-sage hover:text-white rounded-xl hover:bg-white/5 transition-colors" onclick="closeMobileMenu()">{{ __('Layanan') }}</a>
+                <a href="#fasilitas" class="block px-3 py-2.5 text-sm font-semibold text-sage hover:text-white rounded-xl hover:bg-white/5 transition-colors" onclick="closeMobileMenu()">{{ __('Fasilitas') }}</a>
+                <a href="#kalkulator" class="block px-3 py-2.5 text-sm font-semibold text-sage hover:text-white rounded-xl hover:bg-white/5 transition-colors" onclick="closeMobileMenu()">{{ __('Kalkulator') }}</a>
+                <a href="#jam-layanan" class="block px-3 py-2.5 text-sm font-semibold text-sage hover:text-white rounded-xl hover:bg-white/5 transition-colors" onclick="closeMobileMenu()">{{ __('Jam Pelayanan') }}</a>
             </div>
             @guest
-            <div class="py-4 flex items-center gap-2">
-                <a href="{{ route('login') }}" class="flex-1 text-center text-xs font-semibold text-white/90 hover:text-white px-3.5 py-2.5 rounded-full border border-white/30 hover:border-white transition-colors">
-                    Masuk
-                </a>
-                <a href="{{ route('register') }}" class="flex-1 text-center text-xs font-bold bg-sprout hover:bg-sprout/90 text-forest px-4 py-2.5 rounded-[28px] transition-transform hover:scale-105 shadow-[0_0_20px_rgba(104,239,63,0.35)]">
-                    Daftar Pasien
-                </a>
+            <div class="py-4 flex flex-col gap-3">
+                <div class="flex items-center gap-2">
+                    {{-- Mobile Language Toggle --}}
+                    <a href="{{ route('lang.switch', app()->getLocale() === 'id' ? 'en' : 'id') }}" class="flex-1 h-10 rounded-xl bg-white/10 text-center text-xs font-bold text-white border border-fern/30 flex items-center justify-center gap-1.5">
+                        <span>{{ app()->getLocale() === 'id' ? '🇮🇩 Bahasa Indonesia' : '🇬🇧 English' }}</span>
+                    </a>
+                    {{-- Mobile Theme Toggle --}}
+                    <button type="button" onclick="toggleTheme()" class="h-10 px-4 rounded-xl bg-white/10 text-xs font-bold text-white border border-fern/30 flex items-center justify-center gap-2 cursor-pointer">
+                        <svg class="theme-icon-sun size-4.5 hidden text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                        <svg class="theme-icon-moon size-4.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="{{ route('login') }}" class="flex-1 h-10 flex items-center justify-center text-center text-xs font-bold text-white/90 hover:text-white px-3.5 rounded-full border border-white/30 hover:border-white transition-colors">
+                        {{ __('Masuk') }}
+                    </a>
+                    <a href="{{ route('register') }}" class="flex-1 h-10 flex items-center justify-center text-center text-xs font-bold bg-sprout hover:bg-sprout/90 text-forest px-4 rounded-full transition-colors shadow-sm">
+                        {{ __('Daftar Pasien') }}
+                    </a>
+                </div>
             </div>
             @endguest
         </div>
@@ -428,88 +1041,67 @@
         <section id="promo" class="relative w-full overflow-hidden pt-28 sm:pt-36 pb-24">
             
             <!-- Background Foto Gedung Klinik Pratama UNUSA dengan Slow Zoom & Overlay Gelap -->
-            <div class="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-1000 scale-105 animate-slow-zoom pointer-events-none" style="background-image: url('{{ asset('images/background-konten-utama.jpeg') }}');"></div>
-            <div class="absolute inset-0 z-0 bg-gradient-to-b from-[#0a1f15]/70 via-[#0a1f15]/85 to-[#122314] pointer-events-none"></div>
+            <div class="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-1000 scale-105 animate-slow-zoom pointer-events-none" style="background-image: url('{{ $heroBgUrl }}');"></div>
+            <div class="absolute inset-0 z-0 bg-gradient-to-b from-[#142617]/70 via-[#142617]/85 to-[#122314] pointer-events-none"></div>
 
             <div class="relative z-10 max-w-[1240px] mx-auto px-4">
                 
                 <div class="text-center max-w-3xl mx-auto mb-10">
                     <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-fern/30 bg-forest/80 text-xs text-bone/90 mb-5 backdrop-blur-md shadow-lg">
-                        <span class="size-2 rounded-full bg-sprout animate-pulse"></span>
-                        <span>Program Unggulan Faskes Tingkat Pertama</span>
-                        <span class="text-sprout font-serif italic text-sm">Resmi Sivitas UNUSA</span>
+                        <span class="size-2 rounded-full bg-sprout"></span>
+                        <span>{{ $displayHeroDesc }}</span>
+                        <span class="text-sprout font-semibold text-xs">Resmi Sivitas UNUSA</span>
                     </div>
                     
                     <h1 class="text-4xl sm:text-6xl lg:text-7xl font-display font-black text-white display-tight tracking-tight drop-shadow-md">
-                        Kesehatan Paripurna <br>
-                        <span class="text-sprout">Sivitas &amp; Masyarakat</span>
+                        {{ $displayHeroTitle }}
                     </h1>
                 </div>
 
                 <!-- 3D CAROUSEL PREVIEW (REFERENCE LAYOUT & ANIMATION) -->
                 <div class="promo-3d-wrapper">
                     <div class="promo-cards-track" id="promoCardsTrack">
-                        
-                        <!-- Promo Card 0: Skrining Lab (Center data-pos="0") -->
-                        <div class="promo-3d-card" data-pos="0" data-link="https://wa.me/6282141190600?text=Halo%20Admin,%20saya%20ingin%20ambil%20Paket%20Skrining%20Lab">
-                            <div class="promo-card-img-wrap">
-                                <img src="{{ asset('images/promos/promo-screening.jpg') }}" alt="Skrining GDA &amp; Asam Urat" loading="lazy">
-                                <div class="promo-card-info">
-                                    <span class="promo-card-tag">INSTAN 5 MENIT</span>
-                                    <h3 class="promo-card-name">Skrining GDA &amp; Asam Urat</h3>
-                                    <span class="promo-card-price">Rp 25.000</span>
+                        @php
+                            $promoList = isset($promos) && $promos->isNotEmpty() ? $promos->values() : collect();
+                            $promoTotal = $promoList->count();
+                        @endphp
+                        @forelse ($promoList as $idx => $promoItem)
+                            @php
+                                $pos = $idx;
+                                if ($promoTotal >= 3 && $idx > floor($promoTotal / 2)) {
+                                    $pos = $idx - $promoTotal;
+                                }
+                                $promoTitle = $isEn && filled($promoItem->title_en) ? $promoItem->title_en : $promoItem->title;
+                                $promoDesc = $isEn && filled($promoItem->description_en) ? $promoItem->description_en : $promoItem->description;
+                                $promoParts = explode('—', (string) $promoDesc, 2);
+                                $promoMeta = count($promoParts) === 2 ? trim($promoParts[0]) : 'PROMO KLINIK';
+                                $promoSubParts = explode('•', $promoMeta, 2);
+                                $promoTag = trim($promoSubParts[0] ?? 'PROMO KLINIK');
+                                $promoPrice = isset($promoSubParts[1]) ? trim($promoSubParts[1]) : 'Info Klinik';
+                                $promoImg = $storageUrl($promoItem->banner_path, 'images/promos/promo-screening.jpg');
+                            @endphp
+                            <div class="promo-3d-card" data-pos="{{ $pos }}" data-link="https://wa.me/{{ $waNumber }}?text={{ urlencode('Halo Admin, saya ingin info promo: ' . $promoTitle) }}">
+                                <div class="promo-card-img-wrap">
+                                    <img src="{{ $promoImg }}" alt="{{ $promoTitle }}" loading="lazy">
+                                    <div class="promo-card-info">
+                                        <span class="promo-card-tag">{{ $promoTag }}</span>
+                                        <h3 class="promo-card-name">{{ $promoTitle }}</h3>
+                                        <span class="promo-card-price">{{ $promoPrice }}</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-
-                        <!-- Promo Card 1: Poli Rawat Jalan (Right data-pos="1") -->
-                        <div class="promo-3d-card" data-pos="1" data-link="https://wa.me/6282141190600?text=Halo%20Admin,%20saya%20ingin%20pindah%20Faskes%20BPJS%20ke%20UNUSA">
-                            <div class="promo-card-img-wrap">
-                                <img src="{{ asset('images/promos/promo-outpatient.jpg') }}" alt="Pelayanan Poli Rawat Jalan" loading="lazy">
-                                <div class="promo-card-info">
-                                    <span class="promo-card-tag">GRATIS BPJS</span>
-                                    <h3 class="promo-card-name">Poli Rawat Jalan</h3>
-                                    <span class="promo-card-price">100% Gratis</span>
+                        @empty
+                            <div class="promo-3d-card" data-pos="0" data-link="https://wa.me/{{ $waNumber }}?text=Halo%20Admin,%20saya%20ingin%20info%20promo%20klinik">
+                                <div class="promo-card-img-wrap">
+                                    <img src="{{ asset('images/promos/promo-screening.jpg') }}" alt="Skrining GDA &amp; Asam Urat" loading="lazy">
+                                    <div class="promo-card-info">
+                                        <span class="promo-card-tag">INSTAN 5 MENIT</span>
+                                        <h3 class="promo-card-name">Skrining GDA &amp; Asam Urat</h3>
+                                        <span class="promo-card-price">Rp 25.000</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-
-                        <!-- Promo Card 2: Perawatan Luka (Far Right data-pos="2") -->
-                        <div class="promo-3d-card" data-pos="2" data-link="https://wa.me/6282141190600?text=Halo%20Admin,%20saya%20butuh%20tindakan%20rawat%20luka">
-                            <div class="promo-card-img-wrap">
-                                <img src="{{ asset('images/promos/promo-woundcare.jpg') }}" alt="Perawatan Luka &amp; Bedah Minor" loading="lazy">
-                                <div class="promo-card-info">
-                                    <span class="promo-card-tag">STERIL &amp; HIGIENIS</span>
-                                    <h3 class="promo-card-name">Perawatan Luka &amp; Jahitan</h3>
-                                    <span class="promo-card-price">Autoclave Steril</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Promo Card 3: Surat Keterangan Sehat (Far Left data-pos="-2") -->
-                        <div class="promo-3d-card" data-pos="-2" data-link="https://wa.me/6282141190600?text=Halo%20Admin,%20saya%20mau%20buat%20Surat%20Sehat">
-                            <div class="promo-card-img-wrap">
-                                <img src="{{ asset('images/promos/promo-checkup.jpg') }}" alt="Surat Keterangan Sehat" loading="lazy">
-                                <div class="promo-card-info">
-                                    <span class="promo-card-tag">RESMI &amp; CEPAT</span>
-                                    <h3 class="promo-card-name">Surat Keterangan Sehat</h3>
-                                    <span class="promo-card-price">&lt; 15 Menit</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Promo Card 4: Telekonsultasi Online (Left data-pos="-1") -->
-                        <div class="promo-3d-card" data-pos="-1" data-link="https://wa.me/6282141190600?text=Halo%20Admin,%20saya%20ingin%20Telekonsultasi">
-                            <div class="promo-card-img-wrap">
-                                <img src="{{ asset('images/promos/promo-telemed.jpg') }}" alt="Telekonsultasi Dokter Siaga" loading="lazy">
-                                <div class="promo-card-info">
-                                    <span class="promo-card-tag">LAYANAN DIGITAL</span>
-                                    <h3 class="promo-card-name">Telekonsultasi Dokter</h3>
-                                    <span class="promo-card-price">Siaga Online</span>
-                                </div>
-                            </div>
-                        </div>
-
+                        @endforelse
                     </div>
                     
                     <!-- Navigasi Panah Bulat & Titik Kapsul Indikator -->
@@ -538,7 +1130,7 @@
                 
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 pb-6 border-b border-onyx/10">
                     <div>
-                        <span class="text-xs font-mono font-bold text-verdant uppercase tracking-wider block mb-1">
+                        <span class="text-xs font-mono font-semibold text-verdant block mb-1">
                             Landasan Nilai &amp; Komitmen Pelayanan
                         </span>
                         <h2 class="text-3xl sm:text-5xl font-display font-black tracking-tight text-onyx display-tight-sm">
@@ -546,7 +1138,7 @@
                         </h2>
                     </div>
                     <span class="font-serif italic text-xl text-sage">
-                        "Profesional, Cepat, Tanggap &amp; Integritas"
+                        "{{ $displayMotto }}"
                     </span>
                 </div>
 
@@ -563,7 +1155,7 @@
                                 Pusat Pelayanan Kesehatan Paripurna
                             </h3>
                             <p class="text-sm sm:text-base text-onyx/85 leading-relaxed italic border-l-2 border-verdant pl-4 mt-4">
-                                &ldquo;Klinik Pratama dengan pelayanan kesehatan berkualitas yang mengedepankan profesionalisme, dan integritas untuk kepuasan pelanggan.&rdquo;
+                                &ldquo;{{ $displayVision }}&rdquo;
                             </p>
                         </div>
                         <div class="mt-8 pt-4 border-t border-onyx/10 text-xs text-sage font-mono">
@@ -578,22 +1170,12 @@
                                 <span>4 Pilar Misi Faskes</span>
                             </div>
                             <ul class="space-y-3.5 text-sm text-onyx/85">
-                                <li class="flex items-start gap-3">
-                                    <span class="size-6 rounded-full bg-bone text-verdant font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">01</span>
-                                    <span>Memberikan pelayanan kesehatan terbaik dan dapat dipertanggungjawabkan klinis profesional.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="size-6 rounded-full bg-bone text-verdant font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">02</span>
-                                    <span>Kepatuhan penuh terhadap standar mutu, regulasi, dan akreditasi faskes nasional.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="size-6 rounded-full bg-bone text-verdant font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">03</span>
-                                    <span>Pencegahan penyakit dan perlindungan kesehatan lingkungan kampus sivitas.</span>
-                                </li>
-                                <li class="flex items-start gap-3">
-                                    <span class="size-6 rounded-full bg-bone text-verdant font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">04</span>
-                                    <span>Pengembangan sarana prasarana modern &amp; kepuasan pasien berkelanjutan.</span>
-                                </li>
+                                @foreach ($missionItems as $idx => $missionLine)
+                                    <li class="flex items-start gap-3">
+                                        <span class="size-6 rounded-full bg-bone text-verdant font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                                        <span>{{ $missionLine }}</span>
+                                    </li>
+                                @endforeach
                             </ul>
                         </div>
                         <div class="mt-8 pt-4 border-t border-onyx/10 text-xs text-sage font-mono">
@@ -606,7 +1188,7 @@
                 <!-- Kartu Editorial dengan Foto Nyata -->
                 <div class="relative overflow-hidden rounded-[28px] bg-forest text-white border border-fern/30 shadow-[0_20px_50px_rgba(18,35,20,0.18)]">
                     <div class="absolute inset-0 z-0">
-                        <img src="/images/background-login-unusa.jpeg" alt="Gedung & Pelayanan Klinik UNUSA" class="w-full h-full object-cover object-center filter brightness-[0.45] contrast-105 scale-105 hover:scale-100 transition-transform duration-1000">
+                        <img src="{{ $profileBgUrl }}" alt="Gedung & Pelayanan Klinik UNUSA" class="w-full h-full object-cover object-center filter brightness-[0.45] contrast-105 scale-105 hover:scale-100 transition-transform duration-1000">
                         <div class="absolute inset-0 bg-gradient-to-r from-forest via-forest/80 to-transparent"></div>
                     </div>
 
@@ -620,11 +1202,11 @@
                         </h3>
                         
                         <p class="text-xs sm:text-sm text-fern leading-relaxed mb-6">
-                            Terletak strategis di Gedung Tower Kampus A Wonokromo, Klinik Pratama UNUSA hadir memberikan kepastian asuhan medis primer yang ramah, higienis, dan terintegrasi rekam medis digital.
+                            {{ $displayPurposeDesc }}
                         </p>
 
                         <div class="flex flex-wrap items-center gap-4">
-                            <a href="https://wa.me/6282141190600?text=Halo%20Admin,%20saya%20ingin%20berkunjung%20ke%20Klinik%20UNUSA" target="_blank" class="px-5 py-2.5 rounded-[28px] bg-sprout hover:bg-sprout/90 text-forest font-bold text-xs transition-transform hover:scale-105 shadow-[0_0_25px_rgba(104,239,63,0.35)]">
+                            <a href="https://wa.me/{{ $waNumber }}?text=Halo%20Admin,%20saya%20ingin%20berkunjung%20ke%20Klinik%20UNUSA" target="_blank" class="px-5 py-2.5 rounded-[28px] bg-sprout hover:bg-sprout/90 text-forest font-bold text-xs transition-transform hover:scale-105 shadow-[0_0_25px_rgba(104,239,63,0.35)]">
                                 Kunjungi Faskes Kami &rarr;
                             </a>
                             <span class="text-xs text-bone/80 font-mono">
@@ -731,26 +1313,37 @@
                     <!-- KOLOM KANAN: 3D Asymmetric Fan-Out Card Deck Stage -->
                     <div class="lg:col-span-7 relative h-[420px] sm:h-[480px] lg:h-[520px] flex items-center justify-center" id="fanDeckContainer" style="perspective: 1400px;">
                         
-                        <!-- Card 0: Fasilitas -->
+                        <!-- Card 0: Fasilitas / Video Profil Utama (terhubung Admin CMS) -->
                         <div class="fan-card absolute w-[88%] sm:w-[84%] lg:w-[82%] h-[340px] sm:h-[400px] lg:h-[430px] rounded-[32px] overflow-hidden border border-fern/40 shadow-[0_25px_60px_rgba(0,0,0,0.7)] cursor-pointer transition-all duration-700 ease-out group select-none" data-card="0" onclick="selectDeckVideo(0)" style="left: 6%; top: 30px;">
-                            <img src="https://img.youtube.com/vi/6i0NBWCYFjI/hqdefault.jpg" alt="Profil Fasilitas" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                            <div class="absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/40 to-black/25"></div>
-                            
-                            <div class="absolute top-5 left-5 z-10 flex items-center gap-2">
-                                <span class="px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-forest/80 backdrop-blur-md text-sprout border border-sprout/40 shadow-sm">
-                                    01 &bull; Fasilitas Medis
-                                </span>
-                            </div>
+                            @if (filled($customVideoPath))
+                                <video src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($customVideoPath) }}" controls class="absolute inset-0 w-full h-full object-cover" onclick="event.stopPropagation()"></video>
+                            @else
+                                @php
+                                    $ytHref = filled($customVideoUrl) ? $customVideoUrl : 'https://www.youtube.com/watch?v=6i0NBWCYFjI';
+                                    $ytThumb = 'https://img.youtube.com/vi/6i0NBWCYFjI/hqdefault.jpg';
+                                    if (preg_match('~(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([A-Za-z0-9_-]{11})~', (string) $ytHref, $ytMatch)) {
+                                        $ytThumb = 'https://img.youtube.com/vi/' . $ytMatch[1] . '/hqdefault.jpg';
+                                    }
+                                @endphp
+                                <img src="{{ $ytThumb }}" alt="Profil Fasilitas" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/40 to-black/25"></div>
+                                
+                                <div class="absolute top-5 left-5 z-10 flex items-center gap-2">
+                                    <span class="px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-forest/80 backdrop-blur-md text-sprout border border-sprout/40 shadow-sm">
+                                        01 &bull; Fasilitas Medis
+                                    </span>
+                                </div>
 
-                            <div class="absolute inset-0 flex items-center justify-center z-20">
-                                <a href="https://www.youtube.com/watch?v=6i0NBWCYFjI" target="_blank" class="size-18 sm:size-20 rounded-full bg-sprout text-forest flex items-center justify-center shadow-[0_0_50px_rgba(104,239,63,0.5)] group-hover:scale-115 transition-all duration-300 font-bold text-lg" onclick="event.stopPropagation()">
-                                    ▶
-                                </a>
-                            </div>
+                                <div class="absolute inset-0 flex items-center justify-center z-20">
+                                    <a href="{{ $ytHref }}" target="_blank" class="size-18 sm:size-20 rounded-full bg-sprout text-forest flex items-center justify-center shadow-[0_0_50px_rgba(104,239,63,0.5)] group-hover:scale-115 transition-all duration-300 font-bold text-lg" onclick="event.stopPropagation()">
+                                        ▶
+                                    </a>
+                                </div>
 
-                            <div class="absolute bottom-6 inset-x-6 z-10">
-                                <h3 class="text-xl sm:text-2xl font-black text-white group-hover:text-sprout transition-colors leading-tight">Profil &amp; Fasilitas Klinik Pratama UNUSA</h3>
-                            </div>
+                                <div class="absolute bottom-6 inset-x-6 z-10">
+                                    <h3 class="text-xl sm:text-2xl font-black text-white group-hover:text-sprout transition-colors leading-tight">Profil &amp; Fasilitas Klinik Pratama UNUSA</h3>
+                                </div>
+                            @endif
                         </div>
 
                         <!-- Card 1: Pelayanan -->
@@ -925,7 +1518,7 @@
              SEKSI 4: STRUKTUR ORGANISASI — 3D HIERARCHY INTERACTIVE
              Background: Gradient Hijau Pucat Mewah + 3D Plexus + 3D Tilt Cards
              ======================================================== -->
-        <section id="struktur" class="py-24 bg-gradient-to-b from-[#f2f7f1] via-[#e5f0e6] to-[#f0f6f1] text-onyx relative overflow-hidden" style="perspective: 1200px;">
+        <section id="struktur" class="py-24 bg-gradient-to-b from-[#f2f5eb] via-[#e5f0e6] to-[#f2f5eb] text-onyx relative overflow-hidden" style="perspective: 1200px;">
             
             <!-- Ambient 3D Glow Orbs -->
             <div class="pointer-events-none absolute left-1/2 top-1/4 -translate-x-1/2 -translate-y-1/2 size-[700px] rounded-full bg-emerald-300/25 blur-[150px] -z-0"></div>
@@ -1401,6 +1994,9 @@
                     });
 
                     // Garis koneksi plexus dengan gradasi kedalaman
+                    const isLightMode = !document.documentElement.classList.contains('dark');
+                    const orgRGB = isLightMode ? '104, 239, 63' : '38, 162, 0';
+
                     for (let i = 0; i < particles.length; i++) {
                         for (let j = i + 1; j < particles.length; j++) {
                             const p1 = particles[i];
@@ -1412,7 +2008,7 @@
                             if (dist < CONNECTION_DIST) {
                                 const lineAlpha = (1 - dist / CONNECTION_DIST) * 0.22 * Math.min(p1.alpha, p2.alpha);
                                 ctx.beginPath();
-                                ctx.strokeStyle = `rgba(38, 162, 0, ${lineAlpha})`;
+                                ctx.strokeStyle = `rgba(${orgRGB}, ${lineAlpha})`;
                                 ctx.lineWidth = (1 - dist / CONNECTION_DIST) * 1.1;
                                 ctx.moveTo(p1.projX, p1.projY);
                                 ctx.lineTo(p2.projX, p2.projY);
@@ -1425,7 +2021,7 @@
                     particles.forEach(p => {
                         ctx.beginPath();
                         ctx.arc(p.projX, p.projY, p.projR, 0, Math.PI * 2);
-                        ctx.fillStyle = `rgba(38, 162, 0, ${p.alpha * 0.4})`;
+                        ctx.fillStyle = `rgba(${orgRGB}, ${p.alpha * 0.4})`;
                         ctx.fill();
 
                         // Inti titik partikel terang
@@ -1511,7 +2107,7 @@
 
             <div class="w-full max-w-[1680px] mx-auto px-2 sm:px-3">
                 
-                <div class="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-[#162a19]/85 backdrop-blur-2xl border border-fern/30 p-8 sm:p-14 lg:p-16 shadow-[0_25px_60px_rgba(0,0,0,0.5)]">
+                <div class="relative w-full overflow-hidden rounded-[3rem] sm:rounded-[4rem] bg-[#1a2d1d]/85 backdrop-blur-2xl border border-fern/30 p-8 sm:p-14 lg:p-16 shadow-[0_25px_60px_rgba(0,0,0,0.5)]">
                     
                     <!-- Header Layanan Bersih & Berwibawa -->
                     <div class="mb-4 max-w-3xl">
@@ -1547,176 +2143,93 @@
                             </div>
                         </div>
 
-                        <!-- 8 LAYANAN MELINGKAR PENUH 360 DERAJAT (DARK GLASSMORPHISM & SPROUT ACCENTS) -->
+                        <!-- 8 LAYANAN MELINGKAR PENUH 360 DERAJAT (TERHUBUNG KE DATABASE) -->
+                        @php
+                            $orbitServices = isset($services) && $services->isNotEmpty() ? $services->take(8)->values() : collect();
+                            $orbitSlots = [
+                                ['type' => 'pill', 'style' => 'top: 15px; left: 50%; transform: translateX(-50%); width: 440px;', 'badge' => 'Pemeriksaan Primer'],
+                                ['type' => 'card', 'style' => 'top: 110px; right: 2%; width: 280px;', 'radius' => 'rounded-[32px] rounded-tl-lg', 'badge' => 'Keluarga Berencana'],
+                                ['type' => 'card', 'style' => 'top: 50%; right: 0%; transform: translateY(-50%); width: 285px;', 'radius' => 'rounded-[28px] rounded-bl-[36px]', 'badge' => 'Tindakan Steril'],
+                                ['type' => 'card', 'style' => 'bottom: 120px; right: 2%; width: 280px;', 'radius' => 'rounded-[34px] rounded-tr-[38px]', 'badge' => 'Hasil 5 Menit'],
+                                ['type' => 'pill', 'style' => 'bottom: 15px; left: 50%; transform: translateX(-50%); width: 440px;', 'badge' => 'Bedah Minor'],
+                                ['type' => 'card', 'style' => 'bottom: 120px; left: 2%; width: 280px;', 'radius' => 'rounded-[34px] rounded-tl-[38px]', 'badge' => 'Corpus Alienum'],
+                                ['type' => 'card', 'style' => 'top: 50%; left: 0%; transform: translateY(-50%); width: 285px;', 'radius' => 'rounded-[28px] rounded-br-[36px]', 'badge' => 'Inhalasi O2'],
+                                ['type' => 'card', 'style' => 'top: 110px; left: 2%; width: 280px;', 'radius' => 'rounded-[32px] rounded-tr-lg', 'badge' => 'Faskes Primer'],
+                            ];
+                        @endphp
 
-                        <!-- 1. JAM 12 (ATAS MURNI) -->
-                        <div class="absolute z-30 group" style="top: 15px; left: 50%; transform: translateX(-50%); width: 440px;">
-                            <div class="rounded-full bg-[#1a2d1d]/90 backdrop-blur-2xl px-6 py-4 border border-fern/30 shadow-[0_12px_32px_rgba(0,0,0,0.4)] hover:shadow-[0_0_35px_rgba(104,239,63,0.3)] hover:-translate-y-1 hover:border-sprout transition-all duration-300 flex items-center justify-between gap-4">
-                                <div class="flex items-center gap-3">
-                                    <span class="font-mono text-xs font-black text-forest bg-sprout px-2.5 py-1 rounded-full">01</span>
-                                    <div>
-                                        <h3 class="text-sm font-black text-white group-hover:text-sprout transition-colors leading-tight">Pengobatan Umum</h3>
-                                        <p class="text-[11px] text-fern line-clamp-1">Demam, infeksi saluran napas, hipertensi &amp; flu.</p>
+                        @foreach ($orbitServices as $idx => $svc)
+                            @php
+                                $slot = $orbitSlots[$idx];
+                                $svcTitle = $isEn && filled($svc->title_en) ? $svc->title_en : $svc->title;
+                                $svcDesc = $isEn && filled($svc->description_en) ? $svc->description_en : $svc->description;
+                                $svcNum = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
+                            @endphp
+                            @if ($slot['type'] === 'pill')
+                                <div class="absolute z-30 group" style="{{ $slot['style'] }}">
+                                    <div class="rounded-full bg-[#1a2d1d]/90 backdrop-blur-2xl px-6 py-4 border border-fern/30 shadow-[0_12px_32px_rgba(0,0,0,0.4)] hover:shadow-[0_0_35px_rgba(104,239,63,0.3)] hover:-translate-y-1 hover:border-sprout transition-all duration-300 flex items-center justify-between gap-4">
+                                        <div class="flex items-center gap-3">
+                                            @if (filled($svc->image_path))
+                                                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($svc->image_path) }}" alt="{{ $svcTitle }}" class="size-9 rounded-full object-cover border border-sprout/50 shrink-0">
+                                            @else
+                                                <span class="font-mono text-xs font-black text-forest bg-sprout px-2.5 py-1 rounded-full">{{ $svcNum }}</span>
+                                            @endif
+                                            <div>
+                                                <h3 class="text-sm font-black text-white group-hover:text-sprout transition-colors leading-tight">{{ $svcTitle }}</h3>
+                                                <p class="text-[11px] text-fern line-clamp-1">{{ $svcDesc }}</p>
+                                            </div>
+                                        </div>
+                                        <a href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Halo Dokter, saya ingin ' . $svcTitle) }}" target="_blank" class="shrink-0 size-8 rounded-full bg-moss group-hover:bg-sprout text-sprout group-hover:text-forest flex items-center justify-center transition-all shadow-xs font-bold">
+                                            &rarr;
+                                        </a>
                                     </div>
                                 </div>
-                                <a href="https://wa.me/6282141190600?text=Halo%20Dokter,%20saya%20ingin%20Pengobatan%20Umum" target="_blank" class="shrink-0 size-8 rounded-full bg-moss group-hover:bg-sprout text-sprout group-hover:text-forest flex items-center justify-center transition-all shadow-xs font-bold">
-                                    &rarr;
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- 2. JAM 1:30 (KANAN ATAS) -->
-                        <div class="absolute z-30 group" style="top: 110px; right: 2%; width: 280px;">
-                            <div class="rounded-[32px] rounded-tl-lg bg-[#1a2d1d]/90 backdrop-blur-2xl p-5 border border-fern/30 shadow-[0_12px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_0_35px_rgba(104,239,63,0.3)] hover:-translate-y-1 hover:border-sprout transition-all duration-300">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="font-mono text-xs font-black text-sprout/60">02</span>
-                                    <span class="text-[10px] font-bold uppercase text-sprout bg-moss px-2.5 py-0.5 rounded-full border border-sprout/30">Keluarga Berencana</span>
-                                </div>
-                                <h3 class="text-sm font-black text-white group-hover:text-sprout transition-colors mb-1">KB Injeksi</h3>
-                                <p class="text-[11px] text-fern leading-relaxed mb-2.5">KB suntik 1 &amp; 3 bulan aman dengan bidan profesional.</p>
-                                <a href="https://wa.me/6282141190600?text=Halo,%20konsultasi%20KB%20Injeksi" target="_blank" class="inline-flex items-center gap-1 text-[11px] font-bold text-sprout group-hover:gap-2 transition-all">
-                                    <span>Konsultasi</span> &rarr;
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- 3. JAM 3 (KANAN MURNI) -->
-                        <div class="absolute z-30 group" style="top: 50%; right: 0%; transform: translateY(-50%); width: 285px;">
-                            <div class="rounded-[28px] rounded-bl-[36px] bg-[#1a2d1d]/90 backdrop-blur-2xl p-5 border border-fern/30 shadow-[0_12px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_0_35px_rgba(104,239,63,0.3)] hover:-translate-y-1 hover:border-sprout transition-all duration-300">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="font-mono text-xs font-black text-sprout/60">03</span>
-                                    <span class="text-[10px] font-bold uppercase text-sprout bg-moss px-2.5 py-0.5 rounded-full border border-sprout/30">Tindakan Steril</span>
-                                </div>
-                                <h3 class="text-sm font-black text-white group-hover:text-sprout transition-colors mb-1">Rawat Luka</h3>
-                                <p class="text-[11px] text-fern leading-relaxed mb-2.5">Perawatan luka diabetes, luka bakar &amp; perban autoklaf.</p>
-                                <a href="https://wa.me/6282141190600?text=Halo,%20butuh%20Rawat%20Luka" target="_blank" class="inline-flex items-center gap-1 text-[11px] font-bold text-sprout group-hover:gap-2 transition-all">
-                                    <span>Konsultasi</span> &rarr;
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- 4. JAM 4:30 (KANAN BAWAH) -->
-                        <div class="absolute z-30 group" style="bottom: 120px; right: 2%; width: 280px;">
-                            <div class="rounded-[34px] rounded-tr-[38px] bg-[#1a2d1d]/90 backdrop-blur-2xl p-5 border border-fern/30 shadow-[0_12px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_0_35px_rgba(104,239,63,0.3)] hover:-translate-y-1 hover:border-sprout transition-all duration-300">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="font-mono text-xs font-black text-sprout/60">04</span>
-                                    <span class="text-[10px] font-bold uppercase text-sprout bg-moss px-2.5 py-0.5 rounded-full border border-sprout/30">Hasil 5 Menit</span>
-                                </div>
-                                <h3 class="text-sm font-black text-white group-hover:text-sprout transition-colors mb-1">Laboratorium Sederhana</h3>
-                                <p class="text-[11px] text-fern leading-relaxed mb-2.5">Cek cepat GDA, Asam Urat, dan Kolesterol instan.</p>
-                                <a href="https://wa.me/6282141190600?text=Halo,%20cek%20Laboratorium" target="_blank" class="inline-flex items-center gap-1 text-[11px] font-bold text-sprout group-hover:gap-2 transition-all">
-                                    <span>Konsultasi</span> &rarr;
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- 5. JAM 6 (BAWAH MURNI) -->
-                        <div class="absolute z-30 group" style="bottom: 15px; left: 50%; transform: translateX(-50%); width: 440px;">
-                            <div class="rounded-full bg-[#1a2d1d]/90 backdrop-blur-2xl px-6 py-4 border border-fern/30 shadow-[0_12px_32px_rgba(0,0,0,0.4)] hover:shadow-[0_0_35px_rgba(104,239,63,0.3)] hover:-translate-y-1 hover:border-sprout transition-all duration-300 flex items-center justify-between gap-4">
-                                <div class="flex items-center gap-3">
-                                    <span class="font-mono text-xs font-black text-forest bg-sprout px-2.5 py-1 rounded-full">05</span>
-                                    <div>
-                                        <h3 class="text-sm font-black text-white group-hover:text-sprout transition-colors leading-tight">Operasi Kecil (Bedah Minor)</h3>
-                                        <p class="text-[11px] text-fern line-clamp-1">Pembedahan mata ikan, ekstraksi kuku &amp; rawat luka bedah.</p>
+                            @else
+                                <div class="absolute z-30 group" style="{{ $slot['style'] }}">
+                                    <div class="{{ $slot['radius'] }} bg-[#1a2d1d]/90 backdrop-blur-2xl p-5 border border-fern/30 shadow-[0_12px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_0_35px_rgba(104,239,63,0.3)] hover:-translate-y-1 hover:border-sprout transition-all duration-300">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="font-mono text-xs font-black text-sprout/60">{{ $svcNum }}</span>
+                                            @if (filled($svc->image_path))
+                                                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($svc->image_path) }}" alt="{{ $svcTitle }}" class="size-7 rounded-full object-cover border border-sprout/40">
+                                            @else
+                                                <span class="text-[10px] font-bold uppercase text-sprout bg-moss px-2.5 py-0.5 rounded-full border border-sprout/30">{{ $slot['badge'] }}</span>
+                                            @endif
+                                        </div>
+                                        <h3 class="text-sm font-black text-white group-hover:text-sprout transition-colors mb-1">{{ $svcTitle }}</h3>
+                                        <p class="text-[11px] text-fern leading-relaxed mb-2.5 line-clamp-2">{{ $svcDesc }}</p>
+                                        <a href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Halo, konsultasi ' . $svcTitle) }}" target="_blank" class="inline-flex items-center gap-1 text-[11px] font-bold text-sprout group-hover:gap-2 transition-all">
+                                            <span>Konsultasi</span> &rarr;
+                                        </a>
                                     </div>
                                 </div>
-                                <a href="https://wa.me/6282141190600?text=Halo%20Dokter,%20saya%20ingin%20Operasi%20Kecil" target="_blank" class="shrink-0 size-8 rounded-full bg-moss group-hover:bg-sprout text-sprout group-hover:text-forest flex items-center justify-center transition-all shadow-xs font-bold">
-                                    &rarr;
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- 6. JAM 7:30 (KIRI BAWAH) -->
-                        <div class="absolute z-30 group" style="bottom: 120px; left: 2%; width: 280px;">
-                            <div class="rounded-[34px] rounded-tl-[38px] bg-[#1a2d1d]/90 backdrop-blur-2xl p-5 border border-fern/30 shadow-[0_12px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_0_35px_rgba(104,239,63,0.3)] hover:-translate-y-1 hover:border-sprout transition-all duration-300">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="font-mono text-xs font-black text-sprout/60">06</span>
-                                    <span class="text-[10px] font-bold uppercase text-sprout bg-moss px-2.5 py-0.5 rounded-full border border-sprout/30">Corpus Alienum</span>
-                                </div>
-                                <h3 class="text-sm font-black text-white group-hover:text-sprout transition-colors mb-1">Pengeluaran Benda Asing</h3>
-                                <p class="text-[11px] text-fern leading-relaxed mb-2.5">Ekstraksi higienis benda asing di telinga atau hidung.</p>
-                                <a href="https://wa.me/6282141190600?text=Halo,%20bantuan%20Pengeluaran%20Benda%20Asing" target="_blank" class="inline-flex items-center gap-1 text-[11px] font-bold text-sprout group-hover:gap-2 transition-all">
-                                    <span>Konsultasi</span> &rarr;
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- 7. JAM 9 (KIRI MURNI) -->
-                        <div class="absolute z-30 group" style="top: 50%; left: 0%; transform: translateY(-50%); width: 285px;">
-                            <div class="rounded-[28px] rounded-br-[36px] bg-[#1a2d1d]/90 backdrop-blur-2xl p-5 border border-fern/30 shadow-[0_12px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_0_35px_rgba(104,239,63,0.3)] hover:-translate-y-1 hover:border-sprout transition-all duration-300">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="font-mono text-xs font-black text-sprout/60">07</span>
-                                    <span class="text-[10px] font-bold uppercase text-sprout bg-moss px-2.5 py-0.5 rounded-full border border-sprout/30">Inhalasi O2</span>
-                                </div>
-                                <h3 class="text-sm font-black text-white group-hover:text-sprout transition-colors mb-1">Nebulizer</h3>
-                                <p class="text-[11px] text-fern leading-relaxed mb-2.5">Terapi bronkodilator untuk asma akut &amp; batuk sesak.</p>
-                                <a href="https://wa.me/6282141190600?text=Halo,%20penanganan%20Nebulizer" target="_blank" class="inline-flex items-center gap-1 text-[11px] font-bold text-sprout group-hover:gap-2 transition-all">
-                                    <span>Konsultasi</span> &rarr;
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- 8. JAM 10:30 (KIRI ATAS) -->
-                        <div class="absolute z-30 group" style="top: 110px; left: 2%; width: 280px;">
-                            <div class="rounded-[32px] rounded-tr-lg bg-[#1a2d1d]/90 backdrop-blur-2xl p-5 border border-fern/30 shadow-[0_12px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_0_35px_rgba(104,239,63,0.3)] hover:-translate-y-1 hover:border-sprout transition-all duration-300">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="font-mono text-xs font-black text-sprout/60">08</span>
-                                    <span class="text-[10px] font-bold uppercase text-sprout bg-moss px-2.5 py-0.5 rounded-full border border-sprout/30">Faskes Primer</span>
-                                </div>
-                                <h3 class="text-sm font-black text-white group-hover:text-sprout transition-colors mb-1">Dan Lain Sebagainya</h3>
-                                <p class="text-[11px] text-fern leading-relaxed mb-2.5">Surat sehat, edukasi gizi &amp; rujukan BPJS terpadu.</p>
-                                <a href="https://wa.me/6282141190600?text=Halo,%20layanan%20klinik%20lainnya" target="_blank" class="inline-flex items-center gap-1 text-[11px] font-bold text-sprout group-hover:gap-2 transition-all">
-                                    <span>Konsultasi</span> &rarr;
-                                </a>
-                            </div>
-                        </div>
+                            @endif
+                        @endforeach
 
                     </div>
 
 
 
-                    <!-- TAMPILAN MOBILE: KARTU GRID RESPONSIVE DARK THEME -->
-                    <div class="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-6">
-                        <div class="rounded-2xl bg-[#1a2d1d] p-4 border border-fern/30 shadow-xs">
-                            <span class="text-[10px] font-bold uppercase text-sprout bg-moss px-2.5 py-0.5 rounded-full border border-sprout/30">01 &bull; Pemeriksaan Primer</span>
-                            <h4 class="text-sm font-black text-white mt-2 mb-1">Pengobatan Umum</h4>
-                            <p class="text-[11px] text-fern">Demam akut, infeksi saluran napas, hipertensi &amp; flu harian.</p>
+                    <!-- TAMPILAN MOBILE: JANTUNG 3D BERDETAK + KARTU GRID RESPONSIVE -->
+                    <div class="lg:hidden flex flex-col items-center justify-center my-4 relative">
+                        <div class="relative pointer-events-none flex items-center justify-center">
+                            <div class="absolute inset-0 size-52 rounded-full bg-sprout/20 blur-3xl pointer-events-none m-auto"></div>
+                            <canvas id="heartCanvasMobile" width="540" height="600" class="heart-beating object-contain filter drop-shadow-[0_0_40px_rgba(104,239,63,0.55)] drop-shadow-[0_15px_25px_rgba(0,0,0,0.35)] scale-x-[1.2] w-60 h-68"></canvas>
                         </div>
-                        <div class="rounded-2xl bg-[#1a2d1d] p-4 border border-fern/30 shadow-xs">
-                            <span class="text-[10px] font-bold uppercase text-sprout bg-moss px-2.5 py-0.5 rounded-full border border-sprout/30">02 &bull; Keluarga Berencana</span>
-                            <h4 class="text-sm font-black text-white mt-2 mb-1">KB Injeksi</h4>
-                            <p class="text-[11px] text-fern">Suntik KB 1 &amp; 3 bulan aman dengan bidan profesional.</p>
-                        </div>
-                        <div class="rounded-2xl bg-[#1a2d1d] p-4 border border-fern/30 shadow-xs">
-                            <span class="text-[10px] font-bold uppercase text-sprout bg-moss px-2.5 py-0.5 rounded-full border border-sprout/30">03 &bull; Tindakan Steril</span>
-                            <h4 class="text-sm font-black text-white mt-2 mb-1">Rawat Luka</h4>
-                            <p class="text-[11px] text-fern">Perawatan luka diabetes, luka bakar &amp; balut autoklaf.</p>
-                        </div>
-                        <div class="rounded-2xl bg-[#1a2d1d] p-4 border border-fern/30 shadow-xs">
-                            <span class="text-[10px] font-bold uppercase text-sprout bg-moss px-2.5 py-0.5 rounded-full border border-sprout/30">04 &bull; Hasil 5 Menit</span>
-                            <h4 class="text-sm font-black text-white mt-2 mb-1">Laboratorium Sederhana</h4>
-                            <p class="text-[11px] text-fern">Skrining cepat GDA, Asam Urat, dan Kolesterol instan.</p>
-                        </div>
-                        <div class="rounded-2xl bg-[#1a2d1d] p-4 border border-fern/30 shadow-xs">
-                            <span class="text-[10px] font-bold uppercase text-sprout bg-moss px-2.5 py-0.5 rounded-full border border-sprout/30">05 &bull; Bedah Minor</span>
-                            <h4 class="text-sm font-black text-white mt-2 mb-1">Operasi Kecil</h4>
-                            <p class="text-[11px] text-fern">Pembedahan mata ikan, ekstraksi kuku &amp; hecting luka.</p>
-                        </div>
-                        <div class="rounded-2xl bg-[#1a2d1d] p-4 border border-fern/30 shadow-xs">
-                            <span class="text-[10px] font-bold uppercase text-sprout bg-moss px-2.5 py-0.5 rounded-full border border-sprout/30">06 &bull; Corpus Alienum</span>
-                            <h4 class="text-sm font-black text-white mt-2 mb-1">Pengeluaran Benda Asing</h4>
-                            <p class="text-[11px] text-fern">Ekstraksi aman benda asing di telinga dan hidung.</p>
-                        </div>
-                        <div class="rounded-2xl bg-[#1a2d1d] p-4 border border-fern/30 shadow-xs">
-                            <span class="text-[10px] font-bold uppercase text-sprout bg-moss px-2.5 py-0.5 rounded-full border border-sprout/30">07 &bull; Inhalasi O2</span>
-                            <h4 class="text-sm font-black text-white mt-2 mb-1">Nebulizer</h4>
-                            <p class="text-[11px] text-fern">Terapi bronkodilator untuk asma akut &amp; batuk sesak.</p>
-                        </div>
-                        <div class="rounded-2xl bg-[#1a2d1d] p-4 border border-fern/30 shadow-xs">
-                            <span class="text-[10px] font-bold uppercase text-sprout bg-moss px-2.5 py-0.5 rounded-full border border-sprout/30">08 &bull; Faskes Primer</span>
-                            <h4 class="text-sm font-black text-white mt-2 mb-1">Dan Lain Sebagainya</h4>
-                            <p class="text-[11px] text-fern">Surat sehat resmi, edukasi gizi &amp; rujukan BPJS.</p>
-                        </div>
+                    </div>
+
+                    <div class="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-4">
+                        @foreach ($services ?? [] as $idx => $svc)
+                            @php
+                                $svcTitle = $isEn && filled($svc->title_en) ? $svc->title_en : $svc->title;
+                                $svcDesc = $isEn && filled($svc->description_en) ? $svc->description_en : $svc->description;
+                                $svcNum = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
+                            @endphp
+                            <div class="rounded-2xl bg-[#1a2d1d] p-4 border border-fern/30 shadow-xs">
+                                <span class="text-[10px] font-bold uppercase text-sprout bg-moss px-2.5 py-0.5 rounded-full border border-sprout/30">{{ $svcNum }} &bull; Layanan Klinis</span>
+                                <h4 class="text-sm font-black text-white mt-2 mb-1">{{ $svcTitle }}</h4>
+                                <p class="text-[11px] text-fern">{{ $svcDesc }}</p>
+                            </div>
+                        @endforeach
                     </div>
 
                 </div>
@@ -1751,222 +2264,62 @@
 
                         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-mono font-bold text-[#0A4D2E]">
                             <span class="size-2 rounded-full bg-verdant animate-pulse"></span>
-                            <span>8 Ruang &amp; Layanan Medis Terstandar</span>
+                            <span>{{ ($facilities ?? collect())->count() ?: 8 }} Ruang &amp; Layanan Medis Terstandar</span>
                         </div>
                     </div>
 
-                    <!-- 3D SOLAR ARC VIEWPORT CAROUSEL (FULL WIDTH WITH EDGE FEATHERING MASK) -->
+                    <!-- 3D SOLAR ARC VIEWPORT CAROUSEL (TERHUBUNG KE DATABASE) -->
                     <div id="solarArcContainer" class="hidden md:block relative overflow-hidden py-6 select-none w-full" style="height: 760px; -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 7%, black 14%, black 86%, rgba(0,0,0,0.85) 93%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 7%, black 14%, black 86%, rgba(0,0,0,0.85) 93%, transparent 100%);">
-                        
-                        <!-- Soft Edge Vignette Gradient Overlays: Dissolves abrupt cuts -->
-                        <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-24 sm:w-36 bg-gradient-to-r from-bone via-bone/60 to-transparent z-40"></div>
-                        <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-24 sm:w-36 bg-gradient-to-l from-bone via-bone/60 to-transparent z-40"></div>
-                        
-                        <!-- Card 1 -->
-                        <div class="solar-arc-card absolute block text-white group cursor-pointer solar-card-transition" data-index="0" style="width: 390px; height: 560px; left: 50%; top: 15px; margin-left: -195px;">
-                            <div class="relative w-full h-full rounded-[44px] overflow-hidden p-8 border border-white/30 shadow-[0_25px_50px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-[1.02]">
-                                <img src="/images/facilities/gambar1.jpeg" alt="Ruang Pendaftaran" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#0A4D2E]/95 via-[#0F7B45]/45 to-transparent pointer-events-none"></div>
-                                <div class="relative z-10 flex items-start justify-between gap-2">
-                                    <span class="inline-block rounded-full bg-black/40 backdrop-blur-md px-4 py-1.5 text-[11px] font-black uppercase tracking-wider text-sprout border border-white/25 shadow-md">
-                                        Loket Administrasi
-                                    </span>
-                                    <span class="grid size-10 place-items-center rounded-full bg-white/95 text-forest shadow-xl group-hover:scale-110 group-hover:bg-sprout transition-all font-bold">
-                                        &nearr;
-                                    </span>
-                                </div>
-                                <div class="absolute bottom-8 left-7 right-7 z-10">
-                                    <h3 class="text-2xl font-black leading-snug tracking-tight text-white mb-2">Ruang Pendaftaran</h3>
-                                    <p class="text-xs leading-relaxed text-white/90 font-medium line-clamp-3 border-t border-white/25 pt-2.5">
-                                        Penerimaan pasien baru, pendaftaran Mobile JKN BPJS, dan validasi berkas civitas UNUSA dengan ramah, rapi, dan cepat.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 2 -->
-                        <div class="solar-arc-card absolute block text-white group cursor-pointer solar-card-transition" data-index="1" style="width: 390px; height: 560px; left: 50%; top: 15px; margin-left: -195px;">
-                            <div class="relative w-full h-full rounded-[44px] overflow-hidden p-8 border border-white/30 shadow-[0_25px_50px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-[1.02]">
-                                <img src="/images/facilities/gambar2.jpeg" alt="Ruang Tunggu" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#0A4D2E]/95 via-[#0F7B45]/45 to-transparent pointer-events-none"></div>
-                                <div class="relative z-10 flex items-start justify-between gap-2">
-                                    <span class="inline-block rounded-full bg-black/40 backdrop-blur-md px-4 py-1.5 text-[11px] font-black uppercase tracking-wider text-sprout border border-white/25 shadow-md">
-                                        Kenyamanan Pasien
-                                    </span>
-                                    <span class="grid size-10 place-items-center rounded-full bg-white/95 text-forest shadow-xl group-hover:scale-110 group-hover:bg-sprout transition-all font-bold">
-                                        &nearr;
-                                    </span>
-                                </div>
-                                <div class="absolute bottom-8 left-7 right-7 z-10">
-                                    <h3 class="text-2xl font-black leading-snug tracking-tight text-white mb-2">Ruang Tunggu</h3>
-                                    <p class="text-xs leading-relaxed text-white/90 font-medium line-clamp-3 border-t border-white/25 pt-2.5">
-                                        Area tunggu ber-AC dengan sofa empuk ergonomis, pencahayaan ramah pasien, dan suasana tenang minim kebisingan.
-                                    </p>
+                        @foreach ($facilities ?? [] as $idx => $facility)
+                            @php
+                                $facName = $isEn && filled($facility->name_en) ? $facility->name_en : $facility->name;
+                                $facImg = $storageUrl($facility->image_path, 'images/facilities/gambar' . (($idx % 8) + 1) . '.jpeg');
+                            @endphp
+                            <div class="solar-arc-card absolute block text-white group cursor-pointer solar-card-transition" data-index="{{ $idx }}" style="width: 390px; height: 560px; left: 50%; top: 15px; margin-left: -195px;">
+                                <div class="relative w-full h-full rounded-[44px] overflow-hidden p-8 border border-white/30 shadow-[0_25px_50px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-[1.02]">
+                                    <img src="{{ $facImg }}" alt="{{ $facName }}" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-[#0A4D2E]/95 via-[#0F7B45]/45 to-transparent pointer-events-none"></div>
+                                    <div class="relative z-10 flex items-start justify-between gap-2">
+                                        <span class="inline-block rounded-full bg-black/40 backdrop-blur-md px-4 py-1.5 text-[11px] font-black uppercase tracking-wider text-sprout border border-white/25 shadow-md">
+                                            Fasilitas {{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}
+                                        </span>
+                                        <span class="grid size-10 place-items-center rounded-full bg-white/95 text-forest shadow-xl group-hover:scale-110 group-hover:bg-sprout transition-all font-bold">
+                                            &nearr;
+                                        </span>
+                                    </div>
+                                    <div class="absolute bottom-8 left-7 right-7 z-10">
+                                        <h3 class="text-2xl font-black leading-snug tracking-tight text-white mb-2">{{ $facName }}</h3>
+                                        <p class="text-xs leading-relaxed text-white/90 font-medium line-clamp-3 border-t border-white/25 pt-2.5">
+                                            Sarana medis terstandar Klinik Pratama UNUSA untuk kenyamanan &amp; keselamatan pasien.
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-
-                        <!-- Card 3 -->
-                        <div class="solar-arc-card absolute block text-white group cursor-pointer solar-card-transition" data-index="2" style="width: 390px; height: 560px; left: 50%; top: 15px; margin-left: -195px;">
-                            <div class="relative w-full h-full rounded-[44px] overflow-hidden p-8 border border-white/30 shadow-[0_25px_50px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-[1.02]">
-                                <img src="/images/facilities/gambar3.jpeg" alt="Ruang Konsultasi Dokter" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#0A4D2E]/95 via-[#0F7B45]/45 to-transparent pointer-events-none"></div>
-                                <div class="relative z-10 flex items-start justify-between gap-2">
-                                    <span class="inline-block rounded-full bg-black/40 backdrop-blur-md px-4 py-1.5 text-[11px] font-black uppercase tracking-wider text-sprout border border-white/25 shadow-md">
-                                        Privasi Terjaga
-                                    </span>
-                                    <span class="grid size-10 place-items-center rounded-full bg-white/95 text-forest shadow-xl group-hover:scale-110 group-hover:bg-sprout transition-all font-bold">
-                                        &nearr;
-                                    </span>
-                                </div>
-                                <div class="absolute bottom-8 left-7 right-7 z-10">
-                                    <h3 class="text-2xl font-black leading-snug tracking-tight text-white mb-2">Ruang Konsultasi Dokter</h3>
-                                    <p class="text-xs leading-relaxed text-white/90 font-medium line-clamp-3 border-t border-white/25 pt-2.5">
-                                        Ruang konsultasi privat dengan meja dokter pemeriksa, lemari instrumen higienis, serta alat diagnostik primer terstandar.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 4 -->
-                        <div class="solar-arc-card absolute block text-white group cursor-pointer solar-card-transition" data-index="3" style="width: 390px; height: 560px; left: 50%; top: 15px; margin-left: -195px;">
-                            <div class="relative w-full h-full rounded-[44px] overflow-hidden p-8 border border-white/30 shadow-[0_25px_50px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-[1.02]">
-                                <img src="/images/facilities/gambar4.jpeg" alt="Ruang Tindakan" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#0A4D2E]/95 via-[#0F7B45]/45 to-transparent pointer-events-none"></div>
-                                <div class="relative z-10 flex items-start justify-between gap-2">
-                                    <span class="inline-block rounded-full bg-black/40 backdrop-blur-md px-4 py-1.5 text-[11px] font-black uppercase tracking-wider text-sprout border border-white/25 shadow-md">
-                                        Sterilisasi Autoklaf
-                                    </span>
-                                    <span class="grid size-10 place-items-center rounded-full bg-white/95 text-forest shadow-xl group-hover:scale-110 group-hover:bg-sprout transition-all font-bold">
-                                        &nearr;
-                                    </span>
-                                </div>
-                                <div class="absolute bottom-8 left-7 right-7 z-10">
-                                    <h3 class="text-2xl font-black leading-snug tracking-tight text-white mb-2">Ruang Tindakan &amp; Bedah Minor</h3>
-                                    <p class="text-xs leading-relaxed text-white/90 font-medium line-clamp-3 border-t border-white/25 pt-2.5">
-                                        Bed periksa tirai privasi, wastafel higienis, lampu sorot tindakan, dan instrumen steril autoklaf siap pakai.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 5 -->
-                        <div class="solar-arc-card absolute block text-white group cursor-pointer solar-card-transition" data-index="4" style="width: 390px; height: 560px; left: 50%; top: 15px; margin-left: -195px;">
-                            <div class="relative w-full h-full rounded-[44px] overflow-hidden p-8 border border-white/30 shadow-[0_25px_50px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-[1.02]">
-                                <img src="/images/facilities/gambar5.jpeg" alt="Ruang Laktasi" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#0A4D2E]/95 via-[#0F7B45]/45 to-transparent pointer-events-none"></div>
-                                <div class="relative z-10 flex items-start justify-between gap-2">
-                                    <span class="inline-block rounded-full bg-black/40 backdrop-blur-md px-4 py-1.5 text-[11px] font-black uppercase tracking-wider text-sprout border border-white/25 shadow-md">
-                                        Ibu &amp; Balita
-                                    </span>
-                                    <span class="grid size-10 place-items-center rounded-full bg-white/95 text-forest shadow-xl group-hover:scale-110 group-hover:bg-sprout transition-all font-bold">
-                                        &nearr;
-                                    </span>
-                                </div>
-                                <div class="absolute bottom-8 left-7 right-7 z-10">
-                                    <h3 class="text-2xl font-black leading-snug tracking-tight text-white mb-2">Ruang Laktasi</h3>
-                                    <p class="text-xs leading-relaxed text-white/90 font-medium line-clamp-3 border-t border-white/25 pt-2.5">
-                                        Fasilitas khusus ibu menyusui dilengkapi sofa laktasi ergonomis empuk, wastafel bersih, dan meja ganti popok bayi.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 6 -->
-                        <div class="solar-arc-card absolute block text-white group cursor-pointer solar-card-transition" data-index="5" style="width: 390px; height: 560px; left: 50%; top: 15px; margin-left: -195px;">
-                            <div class="relative w-full h-full rounded-[44px] overflow-hidden p-8 border border-white/30 shadow-[0_25px_50px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-[1.02]">
-                                <img src="/images/facilities/gambar6.jpeg" alt="Instalasi Farmasi" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#0A4D2E]/95 via-[#0F7B45]/45 to-transparent pointer-events-none"></div>
-                                <div class="relative z-10 flex items-start justify-between gap-2">
-                                    <span class="inline-block rounded-full bg-black/40 backdrop-blur-md px-4 py-1.5 text-[11px] font-black uppercase tracking-wider text-sprout border border-white/25 shadow-md">
-                                        Dispensing Obat
-                                    </span>
-                                    <span class="grid size-10 place-items-center rounded-full bg-white/95 text-forest shadow-xl group-hover:scale-110 group-hover:bg-sprout transition-all font-bold">
-                                        &nearr;
-                                    </span>
-                                </div>
-                                <div class="absolute bottom-8 left-7 right-7 z-10">
-                                    <h3 class="text-2xl font-black leading-snug tracking-tight text-white mb-2">Instalasi Farmasi</h3>
-                                    <p class="text-xs leading-relaxed text-white/90 font-medium line-clamp-3 border-t border-white/25 pt-2.5">
-                                        Pelayanan resep obat rasional formularium nasional, peracikan steril, serta edukasi kepatuhan terapi apoteker.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 7 -->
-                        <div class="solar-arc-card absolute block text-white group cursor-pointer solar-card-transition" data-index="6" style="width: 390px; height: 560px; left: 50%; top: 15px; margin-left: -195px;">
-                            <div class="relative w-full h-full rounded-[44px] overflow-hidden p-8 border border-white/30 shadow-[0_25px_50px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-[1.02]">
-                                <img src="/images/facilities/gambar7.jpeg" alt="Laboratorium" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#0A4D2E]/95 via-[#0F7B45]/45 to-transparent pointer-events-none"></div>
-                                <div class="relative z-10 flex items-start justify-between gap-2">
-                                    <span class="inline-block rounded-full bg-black/40 backdrop-blur-md px-4 py-1.5 text-[11px] font-black uppercase tracking-wider text-sprout border border-white/25 shadow-md">
-                                        Hasil 5 Menit
-                                    </span>
-                                    <span class="grid size-10 place-items-center rounded-full bg-white/95 text-forest shadow-xl group-hover:scale-110 group-hover:bg-sprout transition-all font-bold">
-                                        &nearr;
-                                    </span>
-                                </div>
-                                <div class="absolute bottom-8 left-7 right-7 z-10">
-                                    <h3 class="text-2xl font-black leading-snug tracking-tight text-white mb-2">Laboratorium Sederhana</h3>
-                                    <p class="text-xs leading-relaxed text-white/90 font-medium line-clamp-3 border-t border-white/25 pt-2.5">
-                                        Pemeriksaan instan darah kapiler berakurasi tinggi untuk skrining Glukosa (GDA), Asam Urat, dan Kolesterol.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 8 -->
-                        <div class="solar-arc-card absolute block text-white group cursor-pointer solar-card-transition" data-index="7" style="width: 390px; height: 560px; left: 50%; top: 15px; margin-left: -195px;">
-                            <div class="relative w-full h-full rounded-[44px] overflow-hidden p-8 border border-white/30 shadow-[0_25px_50px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:scale-[1.02]">
-                                <img src="/images/facilities/gambar8.jpeg" alt="Parkir & Akses" class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#0A4D2E]/95 via-[#0F7B45]/45 to-transparent pointer-events-none"></div>
-                                <div class="relative z-10 flex items-start justify-between gap-2">
-                                    <span class="inline-block rounded-full bg-black/40 backdrop-blur-md px-4 py-1.5 text-[11px] font-black uppercase tracking-wider text-sprout border border-white/25 shadow-md">
-                                        Aksesibilitas Kampus
-                                    </span>
-                                    <span class="grid size-10 place-items-center rounded-full bg-white/95 text-forest shadow-xl group-hover:scale-110 group-hover:bg-sprout transition-all font-bold">
-                                        &nearr;
-                                    </span>
-                                </div>
-                                <div class="absolute bottom-8 left-7 right-7 z-10">
-                                    <h3 class="text-2xl font-black leading-snug tracking-tight text-white mb-2">Parkir &amp; Akses Disabilitas</h3>
-                                    <p class="text-xs leading-relaxed text-white/90 font-medium line-clamp-3 border-t border-white/25 pt-2.5">
-                                        Area parkir luas Kampus A UNUSA dilengkapi jalur ramah kursi roda untuk kenyamanan pasien lansia &amp; difabel.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
+                        @endforeach
                     </div>
 
-                    <!-- PAGINATION DOTS (8 FASILITAS) -->
+                    <!-- PAGINATION DOTS -->
                     <div id="solarArcDots" class="hidden md:flex mt-4 items-center justify-center gap-2">
                         <!-- Populated via JS -->
                     </div>
 
-
-
                     <!-- Tampilan Mobile Fallback -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:hidden mt-4">
-                        <div class="relative rounded-3xl p-6 text-white shadow-xl overflow-hidden min-h-[260px] flex flex-col justify-end">
-                            <img src="/images/facilities/gambar1.jpeg" alt="Pendaftaran" class="absolute inset-0 h-full w-full object-cover">
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#06301d] via-[#0A4D2E]/80 to-transparent"></div>
-                            <div class="relative z-10">
-                                <span class="inline-block rounded-full bg-moss border border-sprout/40 px-3 py-1 text-[10px] font-bold text-sprout mb-2">Loket Administrasi</span>
-                                <h3 class="text-lg font-bold mb-1">Ruang Pendaftaran</h3>
-                                <p class="text-xs text-fern">Penerimaan pasien dan validasi berkas BPJS.</p>
+                        @foreach ($facilities ?? [] as $idx => $facility)
+                            @php
+                                $facName = $isEn && filled($facility->name_en) ? $facility->name_en : $facility->name;
+                                $facImg = $storageUrl($facility->image_path, 'images/facilities/gambar' . (($idx % 8) + 1) . '.jpeg');
+                            @endphp
+                            <div class="relative rounded-3xl p-6 text-white shadow-xl overflow-hidden min-h-[260px] flex flex-col justify-end">
+                                <img src="{{ $facImg }}" alt="{{ $facName }}" class="absolute inset-0 h-full w-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#06301d] via-[#0A4D2E]/80 to-transparent"></div>
+                                <div class="relative z-10">
+                                    <span class="inline-block rounded-full bg-moss border border-sprout/40 px-3 py-1 text-[10px] font-bold text-sprout mb-2">Fasilitas {{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                                    <h3 class="text-lg font-bold mb-1">{{ $facName }}</h3>
+                                    <p class="text-xs text-fern">Sarana medis terstandar Klinik Pratama UNUSA.</p>
+                                </div>
                             </div>
-                        </div>
-                        <div class="relative rounded-3xl p-6 text-white shadow-xl overflow-hidden min-h-[260px] flex flex-col justify-end">
-                            <img src="/images/facilities/gambar2.jpeg" alt="Ruang Tunggu" class="absolute inset-0 h-full w-full object-cover">
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#06301d] via-[#0A4D2E]/80 to-transparent"></div>
-                            <div class="relative z-10">
-                                <span class="inline-block rounded-full bg-moss border border-sprout/40 px-3 py-1 text-[10px] font-bold text-sprout mb-2">Kenyamanan Pasien</span>
-                                <h3 class="text-lg font-bold mb-1">Ruang Tunggu Nyaman</h3>
-                                <p class="text-xs text-fern">Area tunggu sofa ber-AC dan tenang.</p>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
 
                 </div>
@@ -1979,10 +2332,10 @@
 
         <!-- ========================================================
              SEKSI 7 [DARK OBSIDIAN]: KALKULATOR KESEHATAN DIGITAL
-             Latar: Deep Obsidian (#090d0a) + Glassmorphism Mewah & Modern
+             Latar: Deep Obsidian (#142617) + Glassmorphism Mewah & Modern
              Lebar Kanan-Kiri Diperbesar & Tampilan Serasi dengan Video Profil
              ======================================================== -->
-        <section id="kalkulator" class="py-24 bg-[#090d0a] text-bone relative overflow-hidden">
+        <section id="kalkulator" class="py-24 bg-[#142617] text-bone relative overflow-hidden">
             
             <div class="w-full max-w-[1680px] mx-auto px-2 sm:px-3">
                 
@@ -2216,15 +2569,18 @@
             </div>
         </section>
 
+        <!-- Pembatas Gradasi Hijau Antar Konten (Khusus Tema Terang) -->
+        <div class="section-gradient light-only-gradient-green hidden"></div>
+
         <!-- ========================================================
              SEKSI 8: JAM LAYANAN OPERASIONAL FASKES (DOKTER DI LORONG RS)
-             Transisi Lembut: Atas dari Kalkulator (#090d0a) → Bawah ke Footer Hijau (#122314)
+             Transisi Lembut: Atas dari Kalkulator (#142617) → Bawah ke Footer Hijau (#122314)
              ======================================================== -->
         <section id="jam-layanan" class="relative py-28 overflow-hidden bg-forest">
             <!-- Background Dokter Berjalan di Lorong RS Jelas & Sinematik -->
-            <div class="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-1000 scale-105 animate-slow-zoom pointer-events-none opacity-85" style="background-image: url('{{ asset('images/doctor-corridor-bg.jpg') }}');"></div>
+            <div class="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-1000 scale-105 animate-slow-zoom pointer-events-none opacity-85" style="background-image: url('{{ $hoursBgUrl }}');"></div>
             <!-- Vignette Halus & Transisi Gradasi: Hitam di atas, Melebur ke Hijau Forest di bawah -->
-            <div class="absolute inset-0 z-0 bg-gradient-to-b from-[#090d0a] via-black/40 to-forest pointer-events-none"></div>
+            <div class="absolute inset-0 z-0 bg-gradient-to-b from-[#142617] via-black/40 to-forest pointer-events-none"></div>
 
             <div class="relative z-10 max-w-[1240px] mx-auto px-4">
                 
@@ -2240,6 +2596,18 @@
                     </div>
                 </div>
 
+                @php
+                    $hoursByDay = isset($openingHours) ? $openingHours->keyBy('day_of_week') : collect();
+                    $fmtHours = function ($row, string $fallback) {
+                        if (! $row) return $fallback;
+                        if ($row->is_closed) return 'Tutup';
+                        return substr((string) $row->opens_at, 0, 5) . ' – ' . substr((string) $row->closes_at, 0, 5);
+                    };
+                    $monThu = $hoursByDay->get(1);
+                    $fri = $hoursByDay->get(5);
+                    $sat = $hoursByDay->get(6);
+                    $sun = $hoursByDay->get(0);
+                @endphp
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     
                     <!-- Hari Senin - Kamis -->
@@ -2250,12 +2618,12 @@
                             
                             <div class="space-y-3 text-sm">
                                 <div class="flex items-center justify-between pb-2 border-b border-onyx/10">
-                                    <span class="text-onyx/80">Sesi Pagi</span>
-                                    <span class="font-bold text-onyx">07:00 &ndash; 12:00</span>
+                                    <span class="text-onyx/80">Jam Operasional</span>
+                                    <span class="font-bold text-onyx">{{ $fmtHours($monThu, '08:00 – 20:00') }}</span>
                                 </div>
                                 <div class="flex items-center justify-between pb-2 border-b border-onyx/10">
-                                    <span class="text-onyx/80">Sesi Sore</span>
-                                    <span class="font-bold text-onyx">13:00 &ndash; 16:00</span>
+                                    <span class="text-onyx/80">Status</span>
+                                    <span class="font-bold text-verdant">{{ $monThu && $monThu->is_closed ? 'Tutup' : 'Buka' }}</span>
                                 </div>
                             </div>
                         </div>
@@ -2272,12 +2640,12 @@
                             
                             <div class="space-y-3 text-sm">
                                 <div class="flex items-center justify-between pb-2 border-b border-onyx/10">
-                                    <span class="text-onyx/80">Sesi Pagi</span>
-                                    <span class="font-bold text-onyx">07:00 &ndash; 11:00</span>
+                                    <span class="text-onyx/80">Jam Operasional</span>
+                                    <span class="font-bold text-onyx">{{ $fmtHours($fri, '08:00 – 20:00') }}</span>
                                 </div>
                                 <div class="flex items-center justify-between pb-2 border-b border-onyx/10">
-                                    <span class="text-onyx/80">Sesi Sore</span>
-                                    <span class="font-bold text-onyx">13:00 &ndash; 16:00</span>
+                                    <span class="text-onyx/80">Status</span>
+                                    <span class="font-bold text-verdant">{{ $fri && $fri->is_closed ? 'Tutup' : 'Buka' }}</span>
                                 </div>
                             </div>
                         </div>
@@ -2290,16 +2658,16 @@
                     <div class="p-8 rounded-[28px] bg-[#f7f8f3]/95 backdrop-blur-xl border border-white/40 shadow-xl flex flex-col justify-between hover:shadow-2xl transition-all">
                         <div>
                             <span class="text-xs font-bold text-verdant uppercase tracking-wider block mb-2">Akhir Pekan</span>
-                            <h3 class="text-2xl font-display font-black text-onyx mb-6">Sabtu</h3>
+                            <h3 class="text-2xl font-display font-black text-onyx mb-6">Sabtu &amp; Minggu</h3>
                             
                             <div class="space-y-3 text-sm">
                                 <div class="flex items-center justify-between pb-2 border-b border-onyx/10">
-                                    <span class="text-onyx/80">Sesi Setengah Hari</span>
-                                    <span class="font-bold text-onyx">08:00 &ndash; 12:00</span>
+                                    <span class="text-onyx/80">Sabtu</span>
+                                    <span class="font-bold text-onyx">{{ $fmtHours($sat, '08:00 – 14:00') }}</span>
                                 </div>
                                 <div class="flex items-center justify-between pb-2 border-b border-onyx/10 text-sage">
                                     <span>Minggu / Libur</span>
-                                    <span class="text-red-500 font-bold">Tutup</span>
+                                    <span class="{{ (!$sun || $sun->is_closed) ? 'text-red-500' : 'text-onyx' }} font-bold">{{ $fmtHours($sun, 'Tutup') }}</span>
                                 </div>
                             </div>
                         </div>
@@ -2312,6 +2680,9 @@
 
             </div>
         </section>
+
+        <!-- Pembatas Gradasi Hijau Menuju Footer Opsi A (Khusus Tema Terang) -->
+        <div class="section-gradient light-only-gradient-to-footer hidden"></div>
 
         <!-- ========================================================
              SEKSI 9 [DARK GREEN FOREST]: KONTAK, FOOTER & LOKASI FASKES
@@ -2328,10 +2699,22 @@
                             </div>
                             <span class="font-display font-black text-white text-xl tracking-tight">KLINIK PRATAMA UNUSA</span>
                         </div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <span class="text-xs font-bold text-sprout px-3 py-1 rounded-full bg-moss border border-fern/30">
                                 Faskes BPJS 0217B166
                             </span>
+                            @foreach ([
+                                'social_instagram' => 'Instagram',
+                                'social_youtube' => 'YouTube',
+                                'social_facebook' => 'Facebook',
+                                'social_tiktok' => 'TikTok',
+                            ] as $socKey => $socLabel)
+                                @if (filled($settings?->get($socKey)))
+                                    <a href="{{ $settings->get($socKey) }}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-bone/90 hover:text-sprout px-3 py-1 rounded-full bg-moss/70 border border-fern/25 transition-colors">
+                                        {{ $socLabel }}
+                                    </a>
+                                @endif
+                            @endforeach
                         </div>
                     </div>
 
@@ -2342,7 +2725,7 @@
                         <address class="not-italic text-xs text-fern space-y-1.5 leading-relaxed">
                             <p class="font-bold text-white">Gedung Tower Kampus A UNUSA</p>
                             <p>Jl. SMEA No. 57, Wonokromo, Surabaya</p>
-                            <p class="text-sage pt-1">Call Center: (031) 8291920</p>
+                            <p class="text-sage pt-1">Call Center: {{ $clinicPhone }}</p>
                         </address>
                     </div>
 
@@ -2352,7 +2735,7 @@
                                 Layanan Pasien
                             </h4>
                         </div>
-                        <a href="https://wa.me/6282141190600?text=Halo%20Admin%20Klinik%20Pratama%20UNUSA,%20saya%20ingin%20bertanya%20informasi%20layanan" target="_blank" class="w-full py-3 px-5 rounded-2xl bg-sprout hover:bg-sproutWash text-forest font-bold text-xs flex items-center justify-center gap-2 transition-transform hover:scale-[1.02] shadow-md">
+                        <a href="https://wa.me/{{ $waNumber }}?text=Halo%20Admin%20Klinik%20Pratama%20UNUSA,%20saya%20ingin%20bertanya%20informasi%20layanan" target="_blank" class="w-full py-3 px-5 rounded-2xl bg-sprout hover:bg-sproutWash text-forest font-bold text-xs flex items-center justify-center gap-2 transition-transform hover:scale-[1.02] shadow-md">
                             <span>Hubungi via WhatsApp</span>
                             <span>&rarr;</span>
                         </a>
@@ -2380,26 +2763,45 @@
         onclick="window.toggleDoctorChat(true)"
         title="Klik dr. Nusa untuk Tanya Jawab AI"
     >
-        <!-- Floating Speech Bubble (Opsi 4 - Bergerak Mengikuti Dokter) -->
+        <!-- Floating Pixel Speech Bubble (Tema Minecraft / 8-Bit Pixel Art Sesuai Gambar Referensi) -->
         <div 
             id="doctorSpeechBubble"
-            class="group/bubble absolute -top-10 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 hover:scale-105 active:scale-95"
+            class="group/bubble absolute -top-16 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 hover:scale-105 active:scale-95 filter drop-shadow-[0_8px_16px_rgba(0,0,0,0.25)]"
         >
-            <div class="relative flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#031d12]/95 via-[#073622]/95 to-[#0A4D2E]/95 border border-sprout/70 px-3.5 py-1.5 text-white shadow-[0_8px_30px_rgba(0,0,0,0.6),0_0_20px_rgba(104,239,63,0.35)] backdrop-blur-xl whitespace-nowrap">
-                <span class="size-2 rounded-full bg-sprout animate-ping shrink-0"></span>
-                <span class="text-[11px] font-black tracking-tight text-white group-hover/bubble:text-sprout transition-colors drop-shadow">
-                    Ada yang bisa dibantu hari ini? Chat di sini 💬
-                </span>
-                <!-- Close bubble button -->
-                <button 
-                    type="button" 
-                    onclick="event.stopPropagation(); document.getElementById('doctorSpeechBubble').classList.add('hidden')" 
-                    class="ml-1 text-white/60 hover:text-white text-xs leading-none p-0.5 rounded-full hover:bg-white/10 cursor-pointer"
-                    aria-label="Tutup pesan"
-                >&times;</button>
+            <div class="relative w-[196px] h-[64px] flex items-center justify-center">
+                <!-- SVG Pixel Art Bubble Sesuai Gambar Referensi Pixel -->
+                <svg 
+                    class="absolute inset-0 w-full h-full pointer-events-none overflow-visible" 
+                    viewBox="0 0 196 64" 
+                    fill="none" 
+                    xmlns="http://www.w3.org/2000/svg"
+                    style="shape-rendering: crispEdges;"
+                >
+                    <!-- Badan Balon Putih Pixel Art Bertangga dengan Border Hijau Gelap -->
+                    <path 
+                        d="M 8 0 H 188 V 4 H 192 V 8 H 196 V 40 H 192 V 44 H 188 V 48 H 72 V 52 H 64 V 56 H 56 V 60 H 48 V 64 H 36 V 52 H 44 V 48 H 8 V 44 H 4 V 40 H 0 V 8 H 4 V 4 H 8 Z" 
+                        fill="#ffffff" 
+                        stroke="#122314" 
+                        stroke-width="3" 
+                        stroke-linejoin="miter"
+                    />
+                    <!-- Aksen Bayangan Pixel Bawah Sesuai Gambar Referensi -->
+                    <path 
+                        d="M 4 38 H 44 V 48 H 72 V 44 H 192 V 40 H 4 Z" 
+                        fill="#e7f9dd" 
+                    />
+                </svg>
 
-                <!-- Speech Bubble Tail / Triangle Pointer towards doctor's head -->
-                <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 size-3 rotate-45 bg-[#073622] border-r border-b border-sprout/70"></div>
+                <!-- Konten Teks 2 Baris (Dinaikkan agar Pas di Tengah Balon, Menggunakan Font Resmi Plus Jakarta Sans) -->
+                <div class="relative z-10 flex flex-col items-center justify-center text-center w-full px-4 pt-0 pb-4.5 -translate-y-1 font-heading">
+                    <p class="text-[12px] font-black text-[#122314] tracking-tight leading-none">
+                        Ada yang bisa dibantu?
+                    </p>
+                    <p class="text-[10.5px] font-extrabold text-[#122314] flex items-center justify-center gap-1 mt-1 leading-none">
+                        <span>Chat di sini</span>
+                        <span class="text-xs">💬</span>
+                    </p>
+                </div>
             </div>
         </div>
 
@@ -2425,25 +2827,25 @@
     </div>
 
     <!-- ========================================================
-         MINIMALIST RIGHT-SIDE CHAT DRAWER / POP-UP
+         MINIMALIST RIGHT-SIDE CHAT DRAWER / POP-UP (PALETTE GRADIENT & HIGIENIS)
          ======================================================== -->
     <div 
         id="doctorChatDrawer"
-        class="fixed bottom-24 right-4 sm:right-8 z-50 w-[380px] max-w-[calc(100vw-32px)] h-[580px] max-h-[82vh] flex flex-col rounded-3xl bg-gradient-to-b from-[#062417]/98 via-[#041a10]/98 to-[#020e09]/98 backdrop-blur-3xl border border-sprout/40 shadow-[0_25px_60px_rgba(0,0,0,0.7),0_0_40px_rgba(104,239,63,0.18)] overflow-hidden transition-all duration-300 ease-out opacity-0 pointer-events-none translate-y-8 scale-95"
+        class="fixed bottom-24 right-4 sm:right-8 z-50 w-[380px] max-w-[calc(100vw-32px)] h-[580px] max-h-[82vh] flex flex-col rounded-3xl bg-white border border-[#30322a]/15 shadow-[0_25px_60px_rgba(18,35,20,0.22)] overflow-hidden transition-all duration-300 ease-out opacity-0 pointer-events-none translate-y-8 scale-95 text-[#222222]"
     >
-        <!-- Header -->
-        <div class="flex items-center justify-between p-4 border-b border-sprout/20 bg-gradient-to-r from-[#0c3825]/90 via-[#072d1f]/90 to-[#031910]/90">
+        <!-- Header Gradasi Palet Hijau Botani Khas Landing Page -->
+        <div class="flex items-center justify-between p-4 bg-gradient-to-r from-[#122314] via-[#1b3d22] to-[#0f8a7e] text-white shadow-sm">
             <div class="flex items-center gap-3">
-                <div class="relative size-10 rounded-full overflow-hidden border border-sprout/60 shadow-md">
+                <div class="relative size-10 rounded-full overflow-hidden border border-white/30 shadow-sm bg-white/10 backdrop-blur-xs">
                     <img src="/images/doctor-avatar.png" alt="dr. Nusa" class="size-full object-cover object-top scale-105">
-                    <span class="absolute bottom-0 right-0 size-2.5 rounded-full bg-sprout border-2 border-[#072d1f]"></span>
+                    <span class="absolute bottom-0 right-0 size-2.5 rounded-full bg-[#68ef3f] border-2 border-[#122314]"></span>
                 </div>
                 <div>
-                    <h3 class="text-sm font-black text-white flex items-center gap-1.5">
+                    <h3 class="text-sm font-heading font-black text-white flex items-center gap-1.5">
                         dr. Nusa AI
-                        <span class="rounded-full bg-sprout/20 text-sprout border border-sprout/40 px-1.5 py-0.2 text-[9px] font-black uppercase">Resmi</span>
+                        <span class="rounded-full bg-[#68ef3f]/20 text-[#68ef3f] border border-[#68ef3f]/40 px-2 py-0.2 text-[9px] font-black uppercase">Resmi</span>
                     </h3>
-                    <p class="text-[10px] text-fern/90 font-medium">Asisten Medis Klinik Pratama UNUSA</p>
+                    <p class="text-[10px] text-[#d9deca] font-medium">Asisten Medis Klinik Pratama UNUSA</p>
                 </div>
             </div>
             
@@ -2451,7 +2853,7 @@
                 <button 
                     type="button"
                     onclick="window.toggleDoctorChat(false)"
-                    class="size-8 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+                    class="size-8 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
                     aria-label="Tutup Chat"
                 >
                     <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -2460,65 +2862,62 @@
         </div>
 
         <!-- Quick Question Chips -->
-        <div class="px-4 py-2.5 bg-black/30 border-b border-white/5 flex gap-1.5 overflow-x-auto no-scrollbar text-[11px]">
-            <button type="button" onclick="window.sendDoctorMessage('Jadwal dokter dan jam pelayanan klinik')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-950/80 hover:bg-sprout hover:text-forest text-sprout border border-sprout/30 transition-all font-semibold cursor-pointer">
-                🩺 Jadwal Dokter
+        <div class="px-3.5 py-2.5 bg-[#f4f7ee] border-b border-[#30322a]/10 flex gap-1.5 overflow-x-auto no-scrollbar text-[11px]">
+            <button type="button" onclick="window.sendDoctorMessage('Jadwal dokter dan jam pelayanan klinik')" class="shrink-0 px-3 py-1 rounded-full bg-white hover:bg-[#122314] hover:text-white text-[#122314] border border-[#0f8a7e]/30 transition-colors font-semibold cursor-pointer shadow-2xs">
+                Jadwal Dokter
             </button>
-            <button type="button" onclick="window.sendDoctorMessage('Bagaimana alur dan syarat pasien BPJS Kesehatan?')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-950/80 hover:bg-sprout hover:text-forest text-sprout border border-sprout/30 transition-all font-semibold cursor-pointer">
-                💳 Alur BPJS
+            <button type="button" onclick="window.sendDoctorMessage('Bagaimana alur dan syarat pasien BPJS Kesehatan?')" class="shrink-0 px-3 py-1 rounded-full bg-white hover:bg-[#122314] hover:text-white text-[#122314] border border-[#0f8a7e]/30 transition-colors font-semibold cursor-pointer shadow-2xs">
+                Alur BPJS
             </button>
-            <button type="button" onclick="window.sendDoctorMessage('Apa saja layanan poli yang tersedia?')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-950/80 hover:bg-sprout hover:text-forest text-sprout border border-sprout/30 transition-all font-semibold cursor-pointer">
-                🏥 Layanan Poli
+            <button type="button" onclick="window.sendDoctorMessage('Apa saja layanan poli yang tersedia?')" class="shrink-0 px-3 py-1 rounded-full bg-white hover:bg-[#122314] hover:text-white text-[#122314] border border-[#0f8a7e]/30 transition-colors font-semibold cursor-pointer shadow-2xs">
+                Layanan Poli
             </button>
         </div>
 
         <!-- Messages Body -->
-        <div id="doctorChatList" class="flex-1 overflow-y-auto p-4 space-y-3 scroll-smooth text-xs">
+        <div id="doctorChatList" class="flex-1 overflow-y-auto p-4 space-y-3 scroll-smooth text-xs bg-[#f6f8f2]">
             <!-- Initial Welcome Message -->
             <div class="flex gap-2.5 items-end justify-start">
-                <img src="/images/doctor-avatar.png" alt="dr. Nusa" class="size-7 rounded-full object-cover border border-sprout/60 shadow-sm shrink-0 mb-1">
-                <div class="max-w-[85%] rounded-2xl rounded-bl-xs bg-emerald-950/90 border border-sprout/25 p-3.5 text-xs text-white/95 leading-relaxed shadow-lg">
-                    <p class="font-bold text-sprout mb-1">Halo Civitas &amp; Pasien UNUSA! 👋</p>
+                <img src="/images/doctor-avatar.png" alt="dr. Nusa" class="size-7 rounded-full object-cover border border-[#0f8a7e]/30 shadow-xs shrink-0 mb-1 bg-white">
+                <div class="max-w-[85%] rounded-2xl rounded-bl-xs bg-white border border-[#30322a]/10 p-3.5 text-xs text-[#222222] leading-relaxed shadow-sm">
+                    <p class="font-bold text-[#1e7e34] mb-1 font-heading">Halo Civitas &amp; Pasien UNUSA</p>
                     <p>Saya <strong>dr. Nusa</strong>, asisten AI resmi Klinik Pratama UNUSA. Ada yang bisa saya bantu hari ini mengenai informasi layanan medis, jadwal dokter, pendaftaran BPJS, atau pemeriksaan kesehatan?</p>
                 </div>
             </div>
 
             <!-- Typing indicator (hidden by default) -->
             <div id="doctorTypingIndicator" class="hidden flex gap-2.5 items-center justify-start">
-                <img src="/images/doctor-avatar.png" alt="dr. Nusa" class="size-7 rounded-full object-cover border border-sprout/60 shadow-sm shrink-0">
-                <div class="rounded-2xl rounded-bl-xs bg-emerald-950/60 border border-sprout/20 px-3.5 py-2 text-[11px] text-fern flex items-center gap-1.5 shadow-sm">
+                <img src="/images/doctor-avatar.png" alt="dr. Nusa" class="size-7 rounded-full object-cover border border-[#0f8a7e]/30 shadow-xs shrink-0 bg-white">
+                <div class="rounded-2xl rounded-bl-xs bg-white border border-[#30322a]/10 px-3.5 py-2 text-[11px] text-[#7e8371] flex items-center gap-1.5 shadow-xs">
                     <span>dr. Nusa sedang mengetik</span>
                     <span class="flex gap-0.5">
-                        <span class="size-1 rounded-full bg-sprout animate-bounce"></span>
-                        <span class="size-1 rounded-full bg-sprout animate-bounce [animation-delay:0.15s]"></span>
-                        <span class="size-1 rounded-full bg-sprout animate-bounce [animation-delay:0.3s]"></span>
+                        <span class="size-1 rounded-full bg-[#0f8a7e] animate-bounce"></span>
+                        <span class="size-1 rounded-full bg-[#0f8a7e] animate-bounce [animation-delay:0.15s]"></span>
+                        <span class="size-1 rounded-full bg-[#0f8a7e] animate-bounce [animation-delay:0.3s]"></span>
                     </span>
                 </div>
             </div>
         </div>
 
-        <!-- Input Bar -->
-        <div class="p-3 border-t border-sprout/20 bg-gradient-to-t from-black/80 to-[#072418]/90">
+        <!-- Input Bar (Bersih Tanpa Teks Kecil di Bawah) -->
+        <div class="p-3 border-t border-[#30322a]/10 bg-white">
             <form onsubmit="event.preventDefault(); window.sendDoctorMessage();" class="flex items-center gap-2">
                 <input 
                     type="text" 
                     id="doctorChatInput"
                     placeholder="Tulis pertanyaan Anda di sini..." 
                     autocomplete="off"
-                    class="flex-1 rounded-full bg-white/10 hover:bg-white/15 focus:bg-white/20 border border-sprout/30 focus:border-sprout px-4 py-2.5 text-xs text-white placeholder-white/40 focus:outline-none transition-all"
+                    class="flex-1 rounded-full bg-[#f4f7ee] border border-slate-300 focus:border-[#0f8a7e] focus:bg-white px-4 py-2.5 text-xs text-[#222222] placeholder-slate-400 focus:outline-none transition-colors"
                 >
                 <button 
                     type="submit" 
                     id="doctorChatSendBtn"
-                    class="size-10 rounded-full bg-gradient-to-r from-sprout to-sproutWash hover:opacity-90 active:scale-95 text-forest flex items-center justify-center shadow-lg transition-transform shrink-0 font-bold cursor-pointer"
+                    class="size-10 rounded-full bg-[#122314] hover:bg-[#273f2b] active:scale-95 text-white flex items-center justify-center shadow-sm transition-colors shrink-0 font-semibold cursor-pointer"
                     aria-label="Kirim Pesan"
                 >
                     <svg class="size-4 ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </button>
             </form>
-            <p class="text-[9px] text-white/40 text-center mt-2">
-                Asisten AI informasi faskes &bull; Bukan pengganti diagnosis medis langsung
-            </p>
         </div>
     </div>
 
@@ -2669,6 +3068,13 @@
                         }
 
                         ctx.putImageData(frame, 0, 0);
+
+                        const mobileCanvas = document.getElementById('heartCanvasMobile');
+                        if (mobileCanvas && mobileCanvas.offsetParent !== null) {
+                            const mCtx = mobileCanvas.getContext('2d');
+                            mCtx.clearRect(0, 0, w, h);
+                            mCtx.drawImage(heartCanvas, 0, 0);
+                        }
                     } catch (e) {
                         // fallback
                     }
@@ -2691,9 +3097,9 @@
         function filterStaff(category, btn) {
             // Update Tab Styling
             document.querySelectorAll('.staff-tab-btn').forEach(b => {
-                b.className = 'staff-tab-btn px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 bg-white/70 text-slate-600 hover:bg-slate-100 hover:text-[#0A4D2E] border border-slate-200 cursor-pointer';
+                b.className = 'staff-tab-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-colors duration-200 bg-white/70 text-slate-600 hover:bg-slate-100 hover:text-[#0A4D2E] border border-slate-200 cursor-pointer';
             });
-            btn.className = 'staff-tab-btn active px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 bg-[#0A4D2E] text-white shadow-md scale-105 cursor-pointer';
+            btn.className = 'staff-tab-btn active px-4 py-1.5 rounded-full text-xs font-bold transition-colors duration-200 bg-[#0A4D2E] text-white shadow-sm cursor-pointer';
 
             // Filter Cards
             const cards = document.querySelectorAll('.staff-card');
@@ -2820,9 +3226,9 @@
         function setCalcTab(tab, btn) {
             currentCalcTab = tab;
             document.querySelectorAll('.calc-tab-btn').forEach(b => {
-                b.className = 'calc-tab-btn inline-flex items-center gap-2 rounded-xl px-3.5 sm:px-4 py-2 text-xs font-bold transition-all duration-300 text-sage hover:text-white hover:bg-moss/40 cursor-pointer';
+                b.className = 'calc-tab-btn inline-flex items-center gap-2 rounded-xl px-3.5 sm:px-4 py-2 text-xs font-semibold transition-colors duration-200 text-sage hover:text-white hover:bg-moss/40 cursor-pointer';
             });
-            btn.className = 'calc-tab-btn active inline-flex items-center gap-2 rounded-xl px-3.5 sm:px-4 py-2 text-xs font-black transition-all duration-300 bg-sprout text-forest shadow-md scale-[1.02] cursor-pointer';
+            btn.className = 'calc-tab-btn active inline-flex items-center gap-2 rounded-xl px-3.5 sm:px-4 py-2 text-xs font-bold transition-colors duration-200 bg-sprout text-forest shadow-sm cursor-pointer';
 
             // Show relevant form
             document.querySelectorAll('.calc-form-panel').forEach(f => f.classList.add('hidden'));
@@ -2857,11 +3263,11 @@
             const btnP = document.getElementById('gdaBtnPuasa');
             const btnS = document.getElementById('gdaBtnSewaktu');
             if (cond === 'puasa') {
-                btnP.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-sprout text-forest border-sprout shadow-sm';
-                btnS.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-forest text-sage border-fern/30 hover:border-fern/60';
+                btnP.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs font-bold border transition-colors cursor-pointer bg-sprout text-forest border-sprout shadow-sm';
+                btnS.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold border transition-colors cursor-pointer bg-forest text-sage border-fern/30 hover:border-fern/60';
             } else {
-                btnS.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-sprout text-forest border-sprout shadow-sm';
-                btnP.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-forest text-sage border-fern/30 hover:border-fern/60';
+                btnS.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs font-bold border transition-colors cursor-pointer bg-sprout text-forest border-sprout shadow-sm';
+                btnP.className = 'flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold border transition-colors cursor-pointer bg-forest text-sage border-fern/30 hover:border-fern/60';
             }
             updateCalculators();
         }
@@ -2872,10 +3278,10 @@
             const bW = document.getElementById('genderWanita');
             if (g === 'pria') {
                 bP.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-sprout text-forest cursor-pointer';
-                bW.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-[#162a19] text-sage border border-fern/30 cursor-pointer';
+                bW.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-[#1a2d1d] text-sage border border-fern/30 cursor-pointer';
             } else {
                 bW.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-sprout text-forest cursor-pointer';
-                bP.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-[#162a19] text-sage border border-fern/30 cursor-pointer';
+                bP.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold bg-[#1a2d1d] text-sage border border-fern/30 cursor-pointer';
             }
             updateCalculators();
         }
@@ -3058,7 +3464,7 @@
             document.getElementById('calcValDisplay').innerText = valDisplay;
             document.getElementById('calcUnit').innerText = unit;
             document.getElementById('calcStatusBadge').innerText = statusText;
-            document.getElementById('calcStatusBadge').className = `inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${statusBadgeClass}`;
+            document.getElementById('calcStatusBadge').className = `inline-block px-3.5 py-1 rounded-full text-xs font-semibold ${statusBadgeClass}`;
             document.getElementById('calcRiskLevel').innerText = riskLevel;
             const adviceEl = document.getElementById('calcAdvice');
             if (adviceEl) adviceEl.innerText = advice;
@@ -3103,11 +3509,11 @@
             const insLabel = document.getElementById('calcInsightLabel');
             const insVal = document.getElementById('calcInsightValue');
 
-            const inactiveChip = 'calc-cat-chip px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all duration-300 bg-white/5 text-sage border-white/10';
-            const activeSky = 'calc-cat-chip px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all duration-300 bg-sky-500/20 text-sky-300 border-sky-400/50 shadow-sm';
-            const activeSprout = 'calc-cat-chip px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all duration-300 bg-sprout/20 text-sprout border-sprout/50 shadow-sm';
-            const activeAmber = 'calc-cat-chip px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all duration-300 bg-amber-500/20 text-amber-300 border-amber-400/50 shadow-sm';
-            const activeRose = 'calc-cat-chip px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all duration-300 bg-rose-500/20 text-rose-300 border-rose-400/50 shadow-sm';
+            const inactiveChip = 'calc-cat-chip px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors duration-200 bg-white/5 text-sage border-white/10';
+            const activeSky = 'calc-cat-chip px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors duration-200 bg-sky-500/20 text-sky-300 border-sky-400/50 shadow-sm';
+            const activeSprout = 'calc-cat-chip px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors duration-200 bg-sprout/20 text-sprout border-sprout/50 shadow-sm';
+            const activeAmber = 'calc-cat-chip px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors duration-200 bg-amber-500/20 text-amber-300 border-amber-400/50 shadow-sm';
+            const activeRose = 'calc-cat-chip px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors duration-200 bg-rose-500/20 text-rose-300 border-rose-400/50 shadow-sm';
 
             if (c1 && c2 && c3 && c4 && insLabel && insVal) {
                 if (currentCalcTab === 'bmi') {

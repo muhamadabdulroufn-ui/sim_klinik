@@ -30,7 +30,7 @@ class AccountController extends Controller
 
     public function store(AccountRequest $request): RedirectResponse
     {
-        $data = $request->safe()->only(['name', 'email', 'role', 'nik', 'bpjs', 'birth_place', 'birth_date', 'address', 'gender']);
+        $data = $request->safe()->only(['name', 'email', 'phone', 'role', 'specialization', 'nik', 'bpjs', 'birth_place', 'birth_date', 'address', 'gender']);
         $data['password'] = Hash::make($request->validated('password'));
         $data['active'] = $request->boolean('active', true);
         User::create($data);
@@ -49,7 +49,7 @@ class AccountController extends Controller
     {
         abort_if($user->role === 'super_admin', 404);
         abort_if($user->is(auth()->user()) && ! $request->boolean('active'), 422, 'Anda tidak dapat menonaktifkan akun sendiri.');
-        $data = $request->safe()->only(['name', 'email', 'role', 'nik', 'bpjs', 'birth_place', 'birth_date', 'address', 'gender']);
+        $data = $request->safe()->only(['name', 'email', 'phone', 'role', 'specialization', 'nik', 'bpjs', 'birth_place', 'birth_date', 'address', 'gender']);
         $data['active'] = $request->boolean('active');
         if ($request->filled('password')) {
             $data['password'] = Hash::make($request->validated('password'));
