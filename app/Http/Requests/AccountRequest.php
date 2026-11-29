@@ -25,6 +25,8 @@ class AccountRequest extends FormRequest
                 Rule::unique('users', 'email')->ignore($account),
             ],
             'role' => ['required', Rule::in(['admin', 'dokter', 'member'])],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'specialization' => ['nullable', 'string', 'max:120'],
             'active' => ['sometimes', 'boolean'],
             'password' => [$account ? 'nullable' : 'required', 'string', 'min:6', 'confirmed'],
             'nik' => [

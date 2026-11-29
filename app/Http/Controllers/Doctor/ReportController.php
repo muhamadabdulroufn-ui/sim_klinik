@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Doctor;
 
 use App\Http\Controllers\Controller;
 use App\Models\MedicalRecord;
-use App\Models\Queue;
 use App\Models\Screening;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -18,26 +17,21 @@ class ReportController extends Controller
         $dateTo = $request->input('to');
 
         $screeningQuery = Screening::with('patient')->latest();
-        $queueQuery = Queue::with('patient', 'doctor')->latest('date');
         $recordQuery = MedicalRecord::with('patient', 'doctor')->latest();
 
         if ($dateFrom) {
             $screeningQuery->whereDate('created_at', '>=', $dateFrom);
-            $queueQuery->whereDate('date', '>=', $dateFrom);
             $recordQuery->whereDate('created_at', '>=', $dateFrom);
         }
 
         if ($dateTo) {
             $screeningQuery->whereDate('created_at', '<=', $dateTo);
-            $queueQuery->whereDate('date', '<=', $dateTo);
             $recordQuery->whereDate('created_at', '<=', $dateTo);
         }
 
         return view('doctor.reports.index', [
             'screenings' => $screeningQuery->take(50)->get(),
             'screeningCount' => $screeningQuery->count(),
-            'queues' => $queueQuery->take(50)->get(),
-            'queueCount' => $queueQuery->count(),
             'records' => $recordQuery->take(50)->get(),
             'recordCount' => $recordQuery->count(),
         ]);
@@ -69,24 +63,6 @@ class ReportController extends Controller
                         $item->patient?->nik ?? '-',
                         $item->is_emergency ? 'Darurat (IGD)' : 'Normal',
                         $item->recommendation ?? '-',
-                    ]);
-                }
-            } elseif ($type === 'queues') {
-                fputcsv($handle, ['ID', 'Tanggal', 'Nomor Antrean', 'Nama Pasien', 'Dokter', 'Pembayaran', 'Status', 'Keluhan']);
-                $query = Queue::with('patient', 'doctor')->latest('date');
-                if ($from) $query->whereDate('date', '>=', $from);
-                if ($to) $query->whereDate('date', '<=', $to);
-
-                foreach ($query->lazy() as $item) {
-                    fputcsv($handle, [
-                        $item->id,
-                        $item->date->format('Y-m-d'),
-                        $item->number,
-                        $item->patient?->name ?? 'Pasien dihapus',
-                        $item->doctor?->name ?? 'Belum ditentukan',
-                        strtoupper($item->payer),
-                        ucfirst($item->status),
-                        $item->complaint,
                     ]);
                 }
             } else {

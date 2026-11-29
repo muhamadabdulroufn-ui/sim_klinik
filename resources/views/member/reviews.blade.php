@@ -3,11 +3,11 @@
 @section('title', 'Ulasan Pelayanan — KLIK UNUSA')
 
 @section('content')
-<header class="border-b border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900"><div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8"><a href="{{ route('home') }}" class="flex items-center gap-3"><span class="grid size-10 place-items-center rounded-xl bg-[#0f8a7e] text-white"><x-icon name="heart-pulse" /></span><span><strong class="block font-extrabold text-[#073f3d] dark:text-white">KLIK UNUSA</strong><small class="text-xs text-slate-500">Ulasan Pelayanan</small></span></a><div class="flex items-center gap-3"><span class="hidden text-sm font-bold sm:block">{{ auth()->user()->name }}</span><a href="{{ route('member.dashboard') }}" class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold dark:border-slate-700">Kembali</a></div></div></header>
+<header class="border-b border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900"><div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8"><a href="{{ route('home') }}" class="flex items-center gap-3"><span class="grid size-10 place-items-center rounded-xl bg-[#0f8a7e] text-white"><x-icon name="heart-pulse" /></span><span><strong class="block font-extrabold text-[#122314] dark:text-white">KLIK UNUSA</strong><small class="text-xs text-slate-500">Ulasan Pelayanan</small></span></a><div class="flex items-center gap-3"><span class="hidden text-sm font-bold sm:block">{{ auth()->user()->name }}</span><a href="{{ route('member.dashboard') }}" class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold dark:border-slate-700">Kembali</a></div></div></header>
 
 <main class="mx-auto max-w-4xl px-4 py-9 sm:px-8" x-data="{ rating: 0, hoverRating: 0 }">
     {{-- Hero --}}
-    <div class="rounded-[1.75rem] bg-gradient-to-r from-[#0f8a7e] to-[#073f3d] p-7 text-white sm:p-9">
+    <div class="rounded-[1.75rem] bg-gradient-to-r from-[#0f8a7e] to-[#122314] p-7 text-white sm:p-9">
         <div class="flex items-center gap-3"><span class="grid size-12 place-items-center rounded-2xl bg-white/10"><x-icon name="heart-pulse" class="size-6 text-teal-200" /></span><div><p class="text-sm font-bold text-teal-100">Umpan balik</p><h1 class="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">Ulasan Pelayanan Klinik</h1></div></div>
         <p class="mt-4 max-w-xl text-sm leading-7 text-white/75">Bantu kami meningkatkan kualitas layanan dengan memberikan penilaian dan masukan Anda.</p>
     </div>

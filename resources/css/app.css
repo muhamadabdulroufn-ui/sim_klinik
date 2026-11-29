@@ -323,6 +323,31 @@ body {
     animation: spinSlow 30s linear infinite;
 }
 
+/* Waving Doctor Hand Animation (Opsi 2: Super Smooth & Responsive) */
+@keyframes doctorWave {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    20% {
+        transform: rotate(-10deg);
+    }
+    40% {
+        transform: rotate(12deg);
+    }
+    60% {
+        transform: rotate(-8deg);
+    }
+    80% {
+        transform: rotate(8deg);
+    }
+}
+
+.animate-doctor-wave {
+    animation: doctorWave 2.4s ease-in-out infinite;
+    transform-origin: 70% 73%;
+    will-change: transform;
+}
+
 .glass-card {
     background: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(16px);
@@ -418,4 +443,91 @@ body {
         #122314 100%
     );
 }
+
+/* ═══ Light Theme Polarity Inversion for Section Gradients ═══ */
+html:not(.dark) .gradient-forest-to-bone {
+    background: linear-gradient(
+        to bottom,
+        #f2f5eb 0%,
+        #e5eadb 15%,
+        #c5d4b5 30%,
+        #7a9e6e 50%,
+        #3d6b3a 65%,
+        #1a3a1e 80%,
+        #122314 100%
+    );
+}
+
+html:not(.dark) .gradient-bone-to-forest {
+    background: linear-gradient(
+        to bottom,
+        #122314 0%,
+        #1a3a1e 20%,
+        #3d6b3a 35%,
+        #7a9e6e 50%,
+        #c5d4b5 70%,
+        #e5eadb 85%,
+        #f2f5eb 100%
+    );
+}
+
+html:not(.dark) .gradient-bone-to-dark {
+    background: linear-gradient(
+        to bottom,
+        #122314 0%,
+        #1a3a1e 20%,
+        #3d6b3a 40%,
+        #7a9e6e 60%,
+        #c5d4b5 80%,
+        #f2f5eb 100%
+    );
+}
+
+html:not(.dark) .gradient-forest-to-white {
+    background: linear-gradient(
+        to bottom,
+        #f2f5eb 0%,
+        #dce5d8 20%,
+        #b8ccad 35%,
+        #7a9e6e 50%,
+        #3d6b3a 65%,
+        #1a3a1e 80%,
+        #122314 100%
+    );
+}
+
+html:not(.dark) .gradient-white-to-forest {
+    background: linear-gradient(
+        to bottom,
+        #122314 0%,
+        #1a3a1e 20%,
+        #3d6b3a 35%,
+        #7a9e6e 50%,
+        #b8ccad 65%,
+        #dce5d8 80%,
+        #f2f5eb 100%
+    );
+}
+
+/* ═══ Lenis Smooth Scrolling Support ═══ */
+html.lenis, html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+    pointer-events: none;
+}
+
 

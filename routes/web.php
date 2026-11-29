@@ -12,16 +12,24 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\Doctor\DashboardController as DoctorDashboardController;
 use App\Http\Controllers\Doctor\MedicalRecordController;
-use App\Http\Controllers\Doctor\QueueController as DoctorQueueController;
 use App\Http\Controllers\Doctor\ReportController;
 use App\Http\Controllers\Doctor\ScheduleController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
+
+Route::get('/media/{path}', function (string $path) {
+    $disk = Storage::disk('public');
+    abort_unless($disk->exists($path), 404);
+
+    return $disk->response($path);
+})->where('path', '.*')->name('media.serve');
 
 Route::get('/', PublicController::class)->name('home');
 Route::post('/locale', [LocaleController::class, 'update'])->name('locale.update');
+Route::get('/lang/{locale}', [LocaleController::class, 'switch'])->name('lang.switch');
 Route::post('/chat', ChatController::class)->middleware('throttle:12,1')->name('chat');
 
 Route::middleware('guest')->group(function (): void {
@@ -31,13 +39,19 @@ Route::middleware('guest')->group(function (): void {
     Route::post('/daftar', [AuthController::class, 'register'])->middleware('throttle:5,1')->name('register.store');
 });
 Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+Route::post('/preferensi-tema', function (\Illuminate\Http\Request $request) {
+    $validated = $request->validate(['theme' => ['required', 'in:light,dark']]);
+    $request->user()->update(['preferred_theme' => $validated['theme']]);
+
+    return response()->noContent();
+})->middleware('auth')->name('theme.preference');
 
 Route::middleware(['auth', 'role:member'])->prefix('akun')->name('member.')->group(function (): void {
     Route::get('/', [MemberController::class, 'index'])->name('dashboard');
-    Route::post('/antrean', [MemberController::class, 'storeQueue'])->middleware('throttle:5,1')->name('queues.store');
     Route::get('/skrining', [MemberController::class, 'screening'])->name('screening');
     Route::post('/skrining', [MemberController::class, 'storeScreening'])->middleware('throttle:10,1')->name('screening.store');
     Route::get('/konsultasi', [MemberController::class, 'consultation'])->name('consultation');
+    Route::post('/konsultasi', [MemberController::class, 'storeConsultation'])->middleware('throttle:10,1')->name('consultation.store');
     Route::get('/ulasan', [MemberController::class, 'reviews'])->name('reviews');
     Route::post('/ulasan', [MemberController::class, 'storeReview'])->middleware('throttle:5,1')->name('reviews.store');
 });
@@ -61,10 +75,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin,super_ad
 
 Route::prefix('dokter')->name('doctor.')->middleware(['auth', 'role:dokter'])->group(function (): void {
     Route::get('/', DoctorDashboardController::class)->name('dashboard');
-    Route::get('/antrean', [DoctorQueueController::class, 'index'])->name('queues.index');
-    Route::post('/antrean/{queue}/panggil', [DoctorQueueController::class, 'call'])->name('queues.call');
-    Route::get('/antrean/{queue}/periksa', [DoctorQueueController::class, 'exam'])->name('queues.exam');
-    Route::post('/antrean/{queue}/rekam-medis', [MedicalRecordController::class, 'store'])->name('records.store');
     Route::get('/rekam-medis', [MedicalRecordController::class, 'index'])->name('records.index');
     Route::get('/jadwal', [ScheduleController::class, 'index'])->name('schedules.index');
     Route::get('/laporan', [ReportController::class, 'index'])->name('reports.index');

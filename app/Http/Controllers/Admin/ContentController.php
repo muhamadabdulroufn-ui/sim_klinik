@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\OrganizationChart;
 use App\Http\Requests\ContentRequest;
 use App\Models\Setting;
 use Illuminate\Contracts\View\View;
@@ -14,7 +15,10 @@ class ContentController extends Controller
 {
     public function edit(): View
     {
-        return view('admin.content', ['settings' => Setting::query()->pluck('value', 'key')]);
+        return view('admin.content', [
+            'settings' => Setting::query()->pluck('value', 'key'),
+            'organizationStructureDefault' => OrganizationChart::defaultText(),
+        ]);
     }
 
     public function update(ContentRequest $request): RedirectResponse
@@ -37,8 +41,10 @@ class ContentController extends Controller
             'purpose_description',
             'hero_title_en', 'hero_description_en', 'vision_en', 'mission_en', 'motto_en',
             'purpose_description_en',
+            'organization_structure', 'organization_structure_en',
+            'social_instagram', 'social_youtube', 'social_facebook', 'social_tiktok',
         ] as $key) {
-            Setting::put($key, $data[$key]);
+            Setting::put($key, $data[$key] ?? null);
         }
 
         if ($request->hasFile('profile_video')) {
@@ -57,6 +63,26 @@ class ContentController extends Controller
 
             Setting::put('hero_video_path', null);
             Setting::put('hero_video_url', $data['video_url']);
+        }
+
+        foreach ([
+            'hero_bg' => 'hero_bg_path',
+            'profile_bg' => 'profile_bg_path',
+            'hours_bg' => 'hours_bg_path',
+        ] as $input => $settingKey) {
+            if ($request->hasFile($input)) {
+                $old = Setting::get($settingKey);
+                if ($old && Storage::disk('public')->exists($old)) {
+                    Storage::disk('public')->delete($old);
+                }
+                Setting::put($settingKey, $request->file($input)->store('clinic/banners', 'public'));
+            } elseif ($request->boolean('remove_' . $input)) {
+                $old = Setting::get($settingKey);
+                if ($old && Storage::disk('public')->exists($old)) {
+                    Storage::disk('public')->delete($old);
+                }
+                Setting::put($settingKey, null);
+            }
         }
 
         return back()->with('toast', 'Konten klinik berhasil diperbarui.');

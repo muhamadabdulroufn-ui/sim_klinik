@@ -1,14 +1,27 @@
 import Alpine from 'alpinejs';
+import { initLandingAnimations } from './landing-animations.js';
 
 window.Alpine = Alpine;
+
+// Initialize GSAP, Lenis, and Motion animations on the landing page
+initLandingAnimations();
 
 Alpine.store('theme', {
     dark: document.documentElement.classList.contains('dark'),
 
     toggle() {
         this.dark = !this.dark;
+        const theme = this.dark ? 'dark' : 'light';
         document.documentElement.classList.toggle('dark', this.dark);
-        localStorage.setItem('klik-theme', this.dark ? 'dark' : 'light');
+        localStorage.setItem('klik-theme', theme);
+        const csrf = document.querySelector('meta[name="csrf-token"]')?.content;
+        if (csrf && document.body?.dataset?.authenticated === '1') {
+            fetch('/preferensi-tema', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf },
+                body: JSON.stringify({ theme }),
+            }).catch(() => {});
+        }
     },
 });
 

@@ -23,6 +23,40 @@
             <label class="block sm:col-span-2"><span class="form-label">Mission (English)</span><textarea name="mission_en" rows="4" class="form-input">{{ old('mission_en', $settings->get('mission_en')) }}</textarea></label>
             <label class="block sm:col-span-2"><span class="form-label">Motto (English)</span><input name="motto_en" value="{{ old('motto_en', $settings->get('motto_en')) }}" class="form-input"></label>
             <label class="block sm:col-span-2"><span class="form-label">Purpose description (English)</span><textarea name="purpose_description_en" rows="3" class="form-input">{{ old('purpose_description_en', $settings->get('purpose_description_en')) }}</textarea>@error('purpose_description_en')<small class="form-error">{{ $message }}</small>@enderror</label>
+            <div class="border-t border-slate-100 pt-5 sm:col-span-2 dark:border-slate-800">
+                <h3 class="font-extrabold">Tautan Media Sosial Klinik</h3>
+                <p class="mt-1 text-sm text-slate-500">Opsional. Tautan yang diisi akan tampil pada footer website.</p>
+            </div>
+            @foreach ([
+                'social_instagram' => 'Instagram URL',
+                'social_youtube' => 'YouTube URL',
+                'social_facebook' => 'Facebook URL',
+                'social_tiktok' => 'TikTok URL',
+            ] as $socialKey => $socialLabel)
+                <label class="block">
+                    <span class="form-label">{{ $socialLabel }}</span>
+                    <input type="url" name="{{ $socialKey }}" value="{{ old($socialKey, $settings->get($socialKey)) }}" placeholder="https://..." class="form-input">
+                    @error($socialKey)<small class="form-error">{{ $message }}</small>@enderror
+                </label>
+            @endforeach
+        </div>
+    </section>
+    <section class="soft-card p-5 sm:p-8">
+        <div class="mb-6">
+            <h2 class="text-lg font-extrabold">Susunan organisasi klinik</h2>
+            <p class="mt-1 text-sm text-slate-500">Gunakan format Jabatan | Nama. Untuk posisi bawahan, tambahkan dua spasi di awal baris untuk setiap tingkat. Susunan ini akan ditampilkan sebagai bagan organisasi.</p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+            <label class="block sm:col-span-2">
+                <span class="form-label">Susunan organisasi (Bahasa Indonesia)</span>
+                <textarea name="organization_structure" rows="24" maxlength="5000" placeholder="Rektor | Nama&#10;  Kepala Klinik | Nama&#10;    Unit | Nama&#10;      Jabatan | Nama" class="form-input font-mono text-sm">{{ old('organization_structure', $settings->get('organization_structure', $organizationStructureDefault)) }}</textarea>
+                @error('organization_structure')<small class="form-error">{{ $message }}</small>@enderror
+            </label>
+            <label class="block sm:col-span-2">
+                <span class="form-label">Organizational structure (English, optional)</span>
+                <textarea name="organization_structure_en" rows="24" maxlength="5000" placeholder="Leave empty to use the Indonesian structure." class="form-input font-mono text-sm">{{ old('organization_structure_en', $settings->get('organization_structure_en')) }}</textarea>
+                @error('organization_structure_en')<small class="form-error">{{ $message }}</small>@enderror
+            </label>
         </div>
     </section>
     <section class="soft-card p-5 sm:p-8">
@@ -33,6 +67,32 @@
             <div class="mt-5 rounded-2xl bg-teal-50 p-4 text-sm dark:bg-teal-950/40">Video aktif: <a class="break-all font-bold text-[#0f8a7e] underline" href="{{ $settings->get('hero_video_url') }}" target="_blank" rel="noopener noreferrer">{{ $settings->get('hero_video_url') }}</a></div>
         @endif
         <div class="mt-6 grid gap-5 sm:grid-cols-2"><label class="block"><span class="form-label">Unggah video</span><input type="file" name="profile_video" accept="video/mp4,video/webm" class="form-input file:mr-3 file:rounded-lg file:border-0 file:bg-teal-50 file:px-3 file:py-2 file:text-sm file:font-bold file:text-[#0f8a7e]">@error('profile_video')<small class="form-error">{{ $message }}</small>@enderror</label><label class="block"><span class="form-label">Atau tautan YouTube / MP4 / WebM</span><input type="url" name="video_url" value="{{ old('video_url') }}" placeholder="https://youtu.be/..." class="form-input">@error('video_url')<small class="form-error">{{ $message }}</small>@enderror</label></div>
+    </section>
+    <section class="soft-card p-5 sm:p-8">
+        <div class="mb-6">
+            <h2 class="text-lg font-extrabold">Foto &amp; Latar Landing Page</h2>
+            <p class="mt-1 text-sm text-slate-500">Kelola foto latar belakang Hero, Gedung Profil, dan Jam Layanan (JPG/PNG/WebP maks 4 MB).</p>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-3">
+            @foreach ([
+                ['input' => 'hero_bg', 'key' => 'hero_bg_path', 'label' => 'Foto Latar Hero / Promo'],
+                ['input' => 'profile_bg', 'key' => 'profile_bg_path', 'label' => 'Foto Gedung / Profil Klinik'],
+                ['input' => 'hours_bg', 'key' => 'hours_bg_path', 'label' => 'Foto Latar Jam Layanan'],
+            ] as $bg)
+                <div class="space-y-3 rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
+                    <span class="form-label">{{ $bg['label'] }}</span>
+                    @if ($settings->get($bg['key']))
+                        <img src="{{ Storage::disk('public')->url($settings->get($bg['key'])) }}" alt="{{ $bg['label'] }}" class="aspect-video w-full rounded-xl object-cover">
+                        <label class="flex items-center gap-2 text-xs font-bold text-red-600">
+                            <input type="checkbox" name="remove_{{ $bg['input'] }}" value="1" class="size-4 rounded border-slate-300 text-red-600">
+                            Hapus foto saat disimpan
+                        </label>
+                    @endif
+                    <input type="file" name="{{ $bg['input'] }}" accept="image/*" class="form-input text-xs file:mr-2 file:rounded-lg file:border-0 file:bg-teal-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-[#0f8a7e]">
+                    @error($bg['input'])<small class="form-error">{{ $message }}</small>@enderror
+                </div>
+            @endforeach
+        </div>
     </section>
     <div class="flex flex-wrap items-center gap-3"><button class="rounded-xl bg-[#0f8a7e] px-6 py-3 font-extrabold text-white shadow-lg shadow-[#0f8a7e]/15 hover:bg-[#0c756b]">Simpan perubahan</button></div>
 </form>

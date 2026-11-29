@@ -1,9 +1,9 @@
 # PRD — Frontend Website & Sistem Informasi Klinik Pratama UNUSA
 
-> **Versi:** 1.0  
-> **Tanggal:** 8 November 2026  
+> **Versi:** 2.0  
+> **Tanggal:** 27 November 2026  
 > **Klien:** Dr. David Sajid Muhammad — Klinik Pratama UNUSA  
-> **Tech Stack Frontend:** Vite + React + Tailwind CSS v4 + Lucide Icons  
+> **Tech Stack Frontend:** Laravel Blade + Tailwind CSS v4 + Alpine.js + Vite + Motion + GSAP + Lenis + Three.js  
 
 ---
 
@@ -35,7 +35,7 @@ Berdasarkan dokumen *Business Case*, *SKPL*, dan *DPPL*:
 
 ### Modul 1: Landing Page (Fase 1 - Prioritas Utama)
 
-Desain landing page mengikuti estetika medis modern (mengadaptasi referensi visual klinik dengan palet studio abu-abu bersih, tipografi tegas, dan aksen hijau lime `#c6f83b`):
+Desain landing page mengikuti estetika medis modern **Tomorro Neo-Botanical** & **KLIK UNUSA** (palet `#122314` forest, `#273f2b` moss, `#68ef3f` sprout, `#26a200` verdant, `#f2f5eb` bone, `#0f8a7e` klik teal, tipografi `Plus Jakarta Sans`, `Inter`, `Instrument Serif`, dan `JetBrains Mono`, serta animasi `motion` + GSAP ScrollTrigger + Lenis):
 
 1. **Header & Hero Section:**
    - Nama penanggung jawab klinis: **dr. David Sajid Muhammad**
@@ -84,7 +84,7 @@ Spesifikasi teknis lengkap, pemetaan peran (5 Aktor, 14 Use Cases sesuai `DPPL_S
   - **Dark / Light Mode:** Terintegrasi di seluruh dashboard dengan penyimpanan preferensi di `localStorage`.
   - **Bilingual (ID/EN):** Opsi bahasa Indonesia (default) dan English untuk fleksibilitas penggunaan civitas.
   - **Sidebar Layout:** Desain navigasi samping konsisten untuk semua 4 peran (menu peran, profil, quick toggle, logout).
-  - **Tipografi Medis:** Plus Jakarta Sans (Headings), Inter (Body & Form), JetBrains Mono (Data Numerik NIK/BPJS).
+  - **Tipografi Medis:** Plus Jakarta Sans (Headings), Inter (Body & Form), Instrument Serif (Aksen), JetBrains Mono (Data Numerik NIK/BPJS).
 
 ---
 

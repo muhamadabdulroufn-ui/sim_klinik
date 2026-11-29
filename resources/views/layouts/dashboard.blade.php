@@ -7,13 +7,13 @@
     <title>@yield('title', 'Dashboard') — KLIK UNUSA</title>
     <script>
         try {
-            const theme = localStorage.getItem('klik-theme');
-            document.documentElement.classList.toggle('dark', theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+            const theme = localStorage.getItem('klik-theme') || @json(auth()->user()?->preferred_theme ?? 'light');
+            document.documentElement.classList.toggle('dark', theme === 'dark');
         } catch (_) {}
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-full bg-[#f4f8f7] font-sans text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-100" x-data="{ sidebarOpen: false }">
+<body data-authenticated="{{ auth()->check() ? '1' : '0' }}" class="min-h-full bg-[#f4f8f7] font-sans text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-100" x-data="{ sidebarOpen: false }">
     <div class="min-h-screen">
         <button x-show="sidebarOpen" x-cloak @click="sidebarOpen = false" class="fixed inset-0 z-40 bg-slate-950/50 lg:hidden" aria-label="Tutup menu"></button>
         <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'" class="fixed inset-y-0 left-0 z-50 flex w-[272px] flex-col bg-[#073f3d] px-5 py-6 text-white transition-transform duration-200">
@@ -36,7 +36,6 @@
                     @endif
                 @else
                     <a href="{{ route('doctor.dashboard') }}" class="dashboard-link {{ request()->routeIs('doctor.dashboard') ? 'is-active' : '' }}"><x-icon name="home" /> Ringkasan</a>
-                    <a href="{{ route('doctor.queues.index') }}" class="dashboard-link {{ request()->routeIs('doctor.queues.*') ? 'is-active' : '' }}"><x-icon name="list-ordered" /> Antrean Pasien</a>
                     <a href="{{ route('doctor.records.index') }}" class="dashboard-link {{ request()->routeIs('doctor.records.*') ? 'is-active' : '' }}"><x-icon name="clipboard-heart" /> Rekam Medis</a>
                     <a href="{{ route('doctor.schedules.index') }}" class="dashboard-link {{ request()->routeIs('doctor.schedules.*') ? 'is-active' : '' }}"><x-icon name="calendar" /> Jadwal Praktik</a>
                     <a href="{{ route('doctor.reports.index') }}" class="dashboard-link {{ request()->routeIs('doctor.reports.*') ? 'is-active' : '' }}"><x-icon name="bar-chart" /> Laporan & Ekspor</a>

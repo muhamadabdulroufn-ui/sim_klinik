@@ -19,9 +19,6 @@
         <button @click="tab = 'screening'" :class="tab === 'screening' ? 'bg-[#0f8a7e] text-white shadow-lg shadow-[#0f8a7e]/20' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'" class="rounded-lg px-4 py-2.5 text-sm font-extrabold transition">
             <x-icon name="clipboard-heart" class="inline size-4" /> Hasil Skrining
         </button>
-        <button @click="tab = 'queues'" :class="tab === 'queues' ? 'bg-[#0f8a7e] text-white shadow-lg shadow-[#0f8a7e]/20' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'" class="rounded-lg px-4 py-2.5 text-sm font-extrabold transition">
-            <x-icon name="list-ordered" class="inline size-4" /> Kunjungan Pasien
-        </button>
         <button @click="tab = 'records'" :class="tab === 'records' ? 'bg-[#0f8a7e] text-white shadow-lg shadow-[#0f8a7e]/20' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'" class="rounded-lg px-4 py-2.5 text-sm font-extrabold transition">
             <x-icon name="activity" class="inline size-4" /> Rekam Medis
         </button>
@@ -66,27 +63,6 @@
                 </tr>
             @empty
                 <tr><td colspan="5" class="px-5 py-12 text-center text-slate-500">Belum ada data skrining pada periode ini.</td></tr>
-            @endforelse
-        </tbody></table></div>
-    </section>
-
-    {{-- Queue data preview --}}
-    <section x-show="tab === 'queues'" x-cloak class="mt-5 soft-card overflow-hidden">
-        <div class="flex items-center justify-between border-b border-slate-100 px-5 py-5 dark:border-slate-800 sm:px-6">
-            <div><h3 class="font-extrabold">Pratinjau Kunjungan Pasien</h3><p class="mt-1 text-xs text-slate-500">Data antrean dan kunjungan klinik</p></div>
-            <span class="rounded-full bg-teal-50 px-3 py-1.5 text-xs font-extrabold text-[#0f8a7e] dark:bg-teal-950">{{ $queueCount ?? 0 }} data</span>
-        </div>
-        <div class="overflow-x-auto"><table class="w-full min-w-[700px] text-left text-sm"><thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500 dark:bg-slate-900"><tr><th class="px-5 py-4">Tanggal</th><th class="px-5 py-4">No.</th><th class="px-5 py-4">Pasien</th><th class="px-5 py-4">Keluhan</th><th class="px-5 py-4">Status</th></tr></thead><tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-            @forelse ($queues ?? [] as $queue)
-                <tr>
-                    <td class="px-5 py-4 text-slate-500">{{ $queue->date->format('d M Y') }}</td>
-                    <td class="px-5 py-4 font-extrabold text-[#0f8a7e]">{{ $queue->number }}</td>
-                    <td class="px-5 py-4 font-semibold">{{ $queue->patient?->name ?? '—' }}</td>
-                    <td class="max-w-[220px] px-5 py-4 text-slate-500">{{ Str::limit($queue->complaint, 50) }}</td>
-                    <td class="px-5 py-4"><span class="rounded-full px-2.5 py-1 text-xs font-extrabold {{ $queue->status === 'selesai' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' }}">{{ ucfirst($queue->status) }}</span></td>
-                </tr>
-            @empty
-                <tr><td colspan="5" class="px-5 py-12 text-center text-slate-500">Belum ada data kunjungan pada periode ini.</td></tr>
             @endforelse
         </tbody></table></div>
     </section>
