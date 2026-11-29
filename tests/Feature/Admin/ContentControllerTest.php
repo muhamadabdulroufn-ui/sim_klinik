@@ -29,6 +29,8 @@ class ContentControllerTest extends TestCase
             'mission_en' => 'Clinic mission',
             'motto_en' => 'Clinic motto',
             'purpose_description_en' => 'Updated purpose description.',
+            'organization_structure' => "Kepala Klinik | Dr. Contoh\n  Unit Pelayanan Medis | Dr. Medis",
+            'organization_structure_en' => "Clinic Director | Dr. Example\n  Medical Service Unit | Dr. Medical",
             'video_url' => '',
         ]);
 
@@ -37,11 +39,27 @@ class ContentControllerTest extends TestCase
             'key' => 'purpose_description_en',
             'value' => 'Updated purpose description.',
         ]);
+        $this->assertDatabaseHas('settings', [
+            'key' => 'organization_structure',
+            'value' => "Kepala Klinik | Dr. Contoh\n  Unit Pelayanan Medis | Dr. Medis",
+        ]);
+        $this->assertDatabaseHas('settings', [
+            'key' => 'organization_structure_en',
+            'value' => "Clinic Director | Dr. Example\n  Medical Service Unit | Dr. Medical",
+        ]);
 
         $this->get(route('home'))
             ->assertOk()
             ->assertSeeText('Deskripsi tujuan terbaru.')
+            ->assertSeeText('Kepala Klinik')
+            ->assertSeeText('Dr. Contoh')
+            ->assertSeeText('Unit Pelayanan Medis')
+            ->assertSeeText('Dr. Medis')
             ->assertDontSeeText('Mendampingi setiap langkah menuju hidup yang lebih sehat.');
+
+        $this->actingAs($admin)->get(route('admin.content.edit'))
+            ->assertOk()
+            ->assertSee('name="organization_structure"', false);
     }
 
     public function test_admin_content_update_requires_a_purpose_description(): void

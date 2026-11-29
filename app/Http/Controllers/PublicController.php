@@ -25,12 +25,18 @@ class PublicController extends Controller
             ->latest()
             ->get();
 
+        $settings = Setting::query()->pluck('value', 'key');
+        $organizationStructure = (app()->getLocale() === 'en'
+            ? ($settings->get('organization_structure_en') ?: $settings->get('organization_structure'))
+            : $settings->get('organization_structure')) ?: OrganizationChart::defaultText();
+
         return view('index', [
             'services' => Service::query()->where('active', true)->orderBy('sort_order')->orderBy('id')->get(),
             'openingHours' => OpeningHour::query()->orderBy('day_of_week')->get(),
             'facilities' => Facility::query()->orderBy('sort_order')->orderBy('id')->get(),
             'promos' => $promos,
-            'settings' => Setting::query()->pluck('value', 'key'),
+            'settings' => $settings,
+            'organizationChart' => OrganizationChart::parse($organizationStructure),
             'showEmergencyScreening' => $showEmergencyScreening,
         ]);
     }

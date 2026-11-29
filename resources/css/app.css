@@ -217,6 +217,7 @@ body {
     color: #cbd5e1;
 }
 
+<<<<<<< HEAD
 .quick-link {
     display: flex;
     align-items: center;
@@ -254,6 +255,84 @@ body {
     padding: .3rem .65rem;
     font-size: .68rem;
     font-weight: 800;
+=======
+.organization-chart {
+    overflow-x: auto;
+}
+
+.organization-chart ul {
+    display: flex;
+    justify-content: center;
+    min-width: max-content;
+    padding-top: 1.75rem;
+    position: relative;
+}
+
+.organization-chart > ul {
+    padding-top: 0;
+}
+
+.organization-chart li {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    padding: 1.75rem .4rem 0;
+    position: relative;
+}
+
+.organization-chart > ul > li {
+    padding-top: 0;
+}
+
+.organization-chart-root > li::before,
+.organization-chart-root > li::after {
+    display: none;
+}
+
+.organization-chart li::before,
+.organization-chart li::after {
+    border-top: 2px solid #cbd5e1;
+    content: '';
+    height: 1.75rem;
+    position: absolute;
+    right: 50%;
+    top: 0;
+    width: 50%;
+}
+
+.organization-chart li::after {
+    border-left: 2px solid #cbd5e1;
+    border-top: 0;
+    left: 50%;
+    right: auto;
+    width: 0;
+}
+
+.organization-chart li:first-child::before,
+.organization-chart li:last-child::after {
+    border: 0;
+}
+
+.organization-chart ul.organization-chart-children::before {
+    border-left: 2px solid #cbd5e1;
+    content: '';
+    height: 1.75rem;
+    left: 50%;
+    position: absolute;
+    top: 0;
+}
+
+.organization-chart li:only-child::before,
+.organization-chart li:only-child::after {
+    display: none;
+}
+
+.dark .organization-chart li::before,
+.dark .organization-chart li::after,
+.dark .organization-chart ul::before {
+    border-color: #475569;
+>>>>>>> origin/main
 }
 
 @media (prefers-reduced-motion: reduce) {
