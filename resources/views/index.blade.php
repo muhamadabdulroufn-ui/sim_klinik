@@ -1046,14 +1046,14 @@
 
             <div class="relative z-10 max-w-[1240px] mx-auto px-4">
                 
-                <div class="text-center max-w-3xl mx-auto mb-10">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-fern/30 bg-forest/80 text-xs text-bone/90 mb-5 backdrop-blur-md shadow-lg">
-                        <span class="size-2 rounded-full bg-sprout"></span>
-                        <span>{{ $displayHeroDesc }}</span>
-                        <span class="text-sprout font-semibold text-xs">Resmi Sivitas UNUSA</span>
+                <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+                    <div class="inline-flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-2xl sm:rounded-full border border-fern/30 bg-forest/80 text-[11px] sm:text-xs text-bone/90 mb-4 sm:mb-5 backdrop-blur-md shadow-lg">
+                        <span class="size-2 rounded-full bg-sprout shrink-0"></span>
+                        <span class="leading-snug">{{ $displayHeroDesc }}</span>
+                        <span class="text-sprout font-semibold text-[11px] sm:text-xs shrink-0">Resmi Sivitas UNUSA</span>
                     </div>
                     
-                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-display font-black text-white display-tight tracking-tight drop-shadow-md">
+                    <h1 class="text-2xl sm:text-5xl lg:text-7xl font-display font-black text-white display-tight tracking-tight drop-shadow-md">
                         {{ $displayHeroTitle }}
                     </h1>
                 </div>
@@ -2758,7 +2758,7 @@
          ======================================================== -->
     <div 
         id="doctorRoamWrapper"
-        class="fixed bottom-0 right-4 sm:right-10 z-50 pointer-events-auto select-none cursor-pointer will-change-transform"
+        class="fixed bottom-0 right-2 sm:right-10 z-50 pointer-events-auto select-none cursor-pointer will-change-transform scale-75 sm:scale-100 origin-bottom-right"
         style="transform: translate3d(0, 0, 0);"
         onclick="window.toggleDoctorChat(true)"
         title="Klik dr. Nusa untuk Tanya Jawab AI"

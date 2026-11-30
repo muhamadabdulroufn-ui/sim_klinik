@@ -217,7 +217,6 @@ body {
     color: #cbd5e1;
 }
 
-<<<<<<< HEAD
 .quick-link {
     display: flex;
     align-items: center;
@@ -255,7 +254,8 @@ body {
     padding: .3rem .65rem;
     font-size: .68rem;
     font-weight: 800;
-=======
+}
+
 .organization-chart {
     overflow-x: auto;
 }
@@ -332,7 +332,6 @@ body {
 .dark .organization-chart li::after,
 .dark .organization-chart ul::before {
     border-color: #475569;
->>>>>>> origin/main
 }
 
 @media (prefers-reduced-motion: reduce) {
