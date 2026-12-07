@@ -108,7 +108,7 @@
     <div class="absolute -bottom-32 left-1/3 size-96 rounded-full bg-[#e7f9dd]/60 dark:bg-[#273f2b]/30 blur-3xl pointer-events-none"></div>
 
     {{-- CARD UTAMA --}}
-    <div class="auth-card relative w-[96vw] max-w-[1600px] min-h-[740px] rounded-[44px] bg-[#1a2d1d]/95 backdrop-blur-2xl border border-fern/30 shadow-[0_25px_60px_-12px_rgba(10,22,12,0.55),0_12px_28px_-8px_rgba(0,0,0,0.35),0_50px_110px_-20px_rgba(18,35,20,0.38)] p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center overflow-visible z-10 transition-colors duration-300">
+    <div class="auth-card relative w-[96vw] max-w-[1600px] lg:min-h-[740px] rounded-[28px] sm:rounded-[44px] bg-[#1a2d1d]/95 backdrop-blur-2xl border border-fern/30 shadow-[0_25px_60px_-12px_rgba(10,22,12,0.55),0_12px_28px_-8px_rgba(0,0,0,0.35),0_50px_110px_-20px_rgba(18,35,20,0.38)] p-5 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-center overflow-hidden lg:overflow-visible z-10 transition-colors duration-300">
         
         {{-- CONTROLS TOP-RIGHT: BAHASA, TEMA, & TOMBOL TUTUP (X) --}}
         <div class="absolute top-6 right-6 sm:top-8 sm:right-8 flex items-center gap-2.5 z-30">
@@ -173,7 +173,7 @@
             </div>
 
             {{-- LAYER 2: DOKUMEN REKAM MEDIS PORTRAIT --}}
-            <div class="auth-medical-card absolute top-6 sm:top-7 lg:top-8 -right-8 sm:-right-10 lg:-right-12 z-40 w-[148px] sm:w-[162px] rounded-2xl bg-white/98 backdrop-blur-md border border-[#d9deca] p-3 sm:p-3.5 shadow-[0_20px_45px_rgba(0,0,0,0.22)] rotate-[6deg] pointer-events-none select-none transition-colors duration-300">
+            <div class="auth-medical-card absolute top-4 right-2 sm:top-7 sm:-right-6 lg:top-8 lg:-right-12 z-40 w-[140px] sm:w-[162px] rounded-2xl bg-white/98 backdrop-blur-md border border-[#d9deca] p-3 sm:p-3.5 shadow-[0_20px_45px_rgba(0,0,0,0.22)] rotate-[6deg] pointer-events-none select-none transition-colors duration-300">
                 <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-[#f2f5eb] dark:border-fern/20">
                     <div class="flex items-center gap-1.5">
                         <span class="size-4.5 rounded-md bg-[#122314] text-[#68ef3f] flex items-center justify-center text-[10px] font-black">

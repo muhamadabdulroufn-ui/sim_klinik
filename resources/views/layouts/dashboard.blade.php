@@ -35,33 +35,30 @@
                         <a href="{{ route('admin.settings.edit') }}" class="dashboard-link {{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}"><x-icon name="settings" /> Konfigurasi</a>
                     @endif
                 @else
-                    <a href="{{ route('doctor.dashboard') }}" class="dashboard-link {{ request()->routeIs('doctor.dashboard') ? 'is-active' : '' }}"><x-icon name="home" /> Ringkasan</a>
-                    <a href="{{ route('doctor.records.index') }}" class="dashboard-link {{ request()->routeIs('doctor.records.*') ? 'is-active' : '' }}"><x-icon name="clipboard-heart" /> Rekam Medis</a>
-                    <a href="{{ route('doctor.schedules.index') }}" class="dashboard-link {{ request()->routeIs('doctor.schedules.*') ? 'is-active' : '' }}"><x-icon name="calendar" /> Jadwal Praktik</a>
-                    <a href="{{ route('doctor.reports.index') }}" class="dashboard-link {{ request()->routeIs('doctor.reports.*') ? 'is-active' : '' }}"><x-icon name="bar-chart" /> Laporan & Ekspor</a>
+                    <a href="{{ route('doctor.reports.index') }}" class="dashboard-link {{ request()->routeIs('doctor.reports.*') || request()->routeIs('doctor.dashboard') ? 'is-active' : '' }}"><x-icon name="bar-chart" /> Laporan</a>
                 @endif
             </nav>
             <div class="mt-auto rounded-2xl border border-white/10 bg-white/[.06] p-4">
                 <p class="font-bold">{{ auth()->user()->name }}</p>
                 <p class="mt-1 text-xs capitalize text-white/55">{{ str_replace('_', ' ', auth()->user()->role) }}</p>
-                <form method="POST" action="{{ route('logout') }}" class="mt-4">
+                <form method="POST" action="{{ route('logout') }}" class="mt-3">
                     @csrf
-                    <button class="flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-white"><x-icon name="log-out" class="size-4" /> Keluar</button>
+                    <button class="flex min-h-[44px] w-full items-center gap-2 rounded-xl px-2 text-sm font-semibold text-white/80 hover:bg-white/10 hover:text-white"><x-icon name="log-out" class="size-4" /> Keluar</button>
                 </form>
             </div>
         </aside>
 
         <div class="lg:pl-[272px]">
-            <header class="sticky top-0 z-30 flex min-h-[76px] items-center justify-between gap-4 border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/85 sm:px-8">
-                <div class="flex items-center gap-3">
-                    <button @click="sidebarOpen = !sidebarOpen" class="rounded-xl p-2 hover:bg-slate-100 dark:hover:bg-slate-800 lg:hidden" aria-label="Buka menu"><x-icon name="menu" /></button>
-                    <div><h1 class="text-lg font-extrabold tracking-tight sm:text-xl">@yield('title', 'Ringkasan')</h1><p class="hidden text-xs text-slate-500 sm:block">@yield('description', 'Panel pengelolaan KLIK Pratama UNUSA')</p></div>
+            <header class="sticky top-0 z-30 flex min-h-[72px] items-center justify-between gap-3 border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/85 sm:px-8">
+                <div class="flex min-w-0 items-center gap-3">
+                    <button @click="sidebarOpen = !sidebarOpen" class="grid size-11 shrink-0 place-items-center rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 lg:hidden" aria-label="Buka menu"><x-icon name="menu" /></button>
+                    <div class="min-w-0"><h1 class="truncate text-lg font-extrabold tracking-tight sm:text-xl">@yield('title', 'Ringkasan')</h1><p class="hidden truncate text-xs text-slate-500 sm:block">@yield('description', 'Panel pengelolaan KLIK Pratama UNUSA')</p></div>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button @click="$store.theme.toggle()" class="rounded-xl border border-slate-200 p-2.5 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800" aria-label="Ganti tema">
+                <div class="flex shrink-0 items-center gap-2">
+                    <button @click="$store.theme.toggle()" class="grid size-11 place-items-center rounded-xl border border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800" aria-label="Ganti tema">
                         <x-icon name="sun" class="hidden dark:block" /><x-icon name="moon" class="dark:hidden" />
                     </button>
-                    <a href="{{ route('home') }}" class="hidden rounded-xl border border-[#0f8a7e]/20 px-4 py-2.5 text-sm font-bold text-[#0f8a7e] hover:bg-[#0f8a7e]/5 sm:inline-flex">Lihat Website <x-icon name="arrow-up-right" class="ml-2 size-4" /></a>
+                    <a href="{{ route('home') }}" class="hidden min-h-[44px] items-center rounded-xl border border-[#0f8a7e]/20 px-4 py-2.5 text-sm font-bold text-[#0f8a7e] hover:bg-[#0f8a7e]/5 sm:inline-flex">Lihat Website <x-icon name="arrow-up-right" class="ml-2 size-4" /></a>
                 </div>
             </header>
             <main class="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-8">

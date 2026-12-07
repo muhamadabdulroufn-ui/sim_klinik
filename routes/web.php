@@ -74,9 +74,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin,super_ad
 });
 
 Route::prefix('dokter')->name('doctor.')->middleware(['auth', 'role:dokter'])->group(function (): void {
-    Route::get('/', DoctorDashboardController::class)->name('dashboard');
+    Route::get('/', fn () => redirect()->route('doctor.reports.index'))->name('dashboard');
     Route::get('/rekam-medis', [MedicalRecordController::class, 'index'])->name('records.index');
     Route::get('/jadwal', [ScheduleController::class, 'index'])->name('schedules.index');
     Route::get('/laporan', [ReportController::class, 'index'])->name('reports.index');
+    Route::patch('/laporan/konsultasi/{consultation}', [ReportController::class, 'updateConsultationStatus'])->name('reports.consultation.status');
     Route::get('/laporan/export', [ReportController::class, 'export'])->name('reports.export');
 });

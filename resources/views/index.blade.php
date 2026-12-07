@@ -2139,7 +2139,7 @@
                                 <video id="heartVideoSource" src="/videos/gemini_generated_video_c00aa5e8.mp4" autoplay loop muted playsinline crossorigin="anonymous" class="hidden"></video>
                                 
                                 <!-- Canvas Luma-Key Transparan: 100% Bebas Background Hitam! -->
-                                <canvas id="heartCanvas" width="540" height="600" class="heart-beating object-contain filter drop-shadow-[0_0_60px_rgba(104,239,63,0.65)] drop-shadow-[0_25px_40px_rgba(0,0,0,0.4)] scale-x-[1.28] max-w-[520px] max-h-[560px]"></canvas>
+                                <canvas id="heartCanvas" width="540" height="600" class="heart-beating object-contain filter drop-shadow-[0_0_60px_rgba(104,239,63,0.65)] drop-shadow-[0_25px_40px_rgba(0,0,0,0.4)] w-full max-w-[300px] sm:max-w-[420px] lg:max-w-[520px] h-auto lg:scale-x-[1.28]"></canvas>
                             </div>
                         </div>
 
