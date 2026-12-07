@@ -91,7 +91,6 @@ export function initDoctor3D() {
 
     // Anti-cache versioning to force browser to load fresh textured model
     const modelUrl = '/models/doctor-unusa.glb?v=' + Date.now();
-    const modelUrl = '/models/doctor-unusa.glb';
 
     loader.load(
         modelUrl,

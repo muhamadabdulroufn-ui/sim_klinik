@@ -25,6 +25,36 @@ Alpine.store('theme', {
     },
 });
 
+Alpine.data('dashboardLayout', () => {
+    let sidebarCollapsed = false;
+
+    try {
+        sidebarCollapsed = localStorage.getItem('klik-sidebar-collapsed') === 'true';
+    } catch (_) {}
+
+    return {
+        sidebarOpen: false,
+        sidebarCollapsed,
+
+        toggleSidebar() {
+            if (window.matchMedia('(min-width: 1024px)').matches) {
+                this.sidebarCollapsed = !this.sidebarCollapsed;
+
+                try {
+                    localStorage.setItem('klik-sidebar-collapsed', this.sidebarCollapsed ? 'true' : 'false');
+                } catch (_) {
+                    // The sidebar still works when browser storage is unavailable.
+                }
+
+                return;
+            }
+
+            this.sidebarCollapsed = false;
+            this.sidebarOpen = !this.sidebarOpen;
+        },
+    };
+});
+
 Alpine.data('clinicApp', (locale = 'id', showScreening = false, localizedScreeningQuestions = [], localizedScreeningMessages = {}) => ({
     locale,
     mobileMenu: false,

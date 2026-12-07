@@ -26,9 +26,20 @@ class PublicController extends Controller
             ->get();
 
         $settings = Setting::query()->pluck('value', 'key');
-        $organizationStructure = (app()->getLocale() === 'en'
-            ? ($settings->get('organization_structure_en') ?: $settings->get('organization_structure'))
-            : $settings->get('organization_structure')) ?: OrganizationChart::defaultText();
+        $storedMembers = $settings->get('organization_members');
+        if ($storedMembers !== null) {
+            $members = json_decode($storedMembers, true, 512, JSON_THROW_ON_ERROR);
+            if (! is_array($members)) {
+                throw new \UnexpectedValueException('Data anggota organisasi tersimpan dengan format yang tidak valid.');
+            }
+
+            $organizationChart = OrganizationChart::fromMembers($members);
+        } else {
+            $organizationStructure = (app()->getLocale() === 'en'
+                ? ($settings->get('organization_structure_en') ?: $settings->get('organization_structure'))
+                : $settings->get('organization_structure')) ?: OrganizationChart::defaultText();
+            $organizationChart = OrganizationChart::parse($organizationStructure);
+        }
 
         return view('index', [
             'services' => Service::query()->where('active', true)->orderBy('sort_order')->orderBy('id')->get(),
@@ -36,7 +47,7 @@ class PublicController extends Controller
             'facilities' => Facility::query()->orderBy('sort_order')->orderBy('id')->get(),
             'promos' => $promos,
             'settings' => $settings,
-            'organizationChart' => OrganizationChart::parse($organizationStructure),
+            'organizationChart' => $organizationChart,
             'showEmergencyScreening' => $showEmergencyScreening,
         ]);
     }

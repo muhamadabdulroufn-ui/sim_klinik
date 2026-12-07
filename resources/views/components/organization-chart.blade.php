@@ -3,11 +3,24 @@
 <ul @class([$nested ? 'organization-chart-children' : 'organization-chart-root'])>
     @foreach ($nodes as $node)
         <li>
-            <article class="w-56 rounded-xl border border-teal-200 bg-white px-4 py-3 text-center shadow-sm dark:border-teal-900 dark:bg-slate-800">
-                <h3 class="font-extrabold leading-snug text-[#0f766e] dark:text-teal-300">{{ $node['role'] }}</h3>
-                @if ($node['name'] !== '')
-                    <p class="mt-1 whitespace-pre-line text-sm leading-5 text-slate-700 dark:text-slate-200">{{ $node['name'] }}</p>
+            <article @class(['organization-node', 'organization-node--root' => ! $nested])>
+                @if (! empty($node['photo']))
+                    <img
+                        src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($node['photo']) }}"
+                        alt="Foto {{ $node['name'] ?: $node['role'] }}"
+                        class="organization-node__photo"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                @else
+                    <span class="organization-node__avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($node['name'] ?: $node['role'], 0, 1)) }}</span>
                 @endif
+                <div class="organization-node__content">
+                    <p class="organization-node__role">{{ $node['role'] }}</p>
+                    @if ($node['name'] !== '')
+                        <h3 class="organization-node__name">{{ $node['name'] }}</h3>
+                    @endif
+                </div>
             </article>
             @if ($node['children'] !== [])
                 <x-organization-chart :nodes="$node['children']" :nested="true" />

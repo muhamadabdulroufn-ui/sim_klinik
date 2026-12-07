@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Str;
+
 class OrganizationChart
 {
     public static function defaultText(): string
@@ -38,7 +40,51 @@ TEXT;
     }
 
     /**
-     * @return array<int, array{role: string, name: string, children: array}>
+     * @return array<int, array{id: string, level: int, role: string, name: string, photo: ?string}>
+     */
+    public static function membersFromText(string $text): array
+    {
+        $members = [];
+        $flatten = function (array $nodes, int $level = 0) use (&$flatten, &$members): void {
+            foreach ($nodes as $node) {
+                $members[] = [
+                    'id' => (string) Str::uuid(),
+                    'level' => $level,
+                    'role' => $node['role'],
+                    'name' => $node['name'],
+                    'photo' => $node['photo'],
+                ];
+
+                $flatten($node['children'], $level + 1);
+            }
+        };
+
+        $flatten(self::parse($text));
+
+        return $members;
+    }
+
+    /**
+     * @param  array<int, array{level: int|string, role: string, name?: string, photo?: ?string}>  $members
+     * @return array<int, array{role: string, name: string, photo: ?string, children: array}>
+     */
+    public static function fromMembers(array $members): array
+    {
+        $entries = [];
+        foreach ($members as $member) {
+            $entries[] = [
+                'level' => (int) $member['level'],
+                'role' => trim($member['role']),
+                'name' => trim($member['name'] ?? ''),
+                'photo' => $member['photo'] ?? null,
+            ];
+        }
+
+        return self::buildTree($entries);
+    }
+
+    /**
+     * @return array<int, array{role: string, name: string, photo: ?string, children: array}>
      */
     public static function parse(string $text): array
     {
@@ -62,10 +108,20 @@ TEXT;
                 'level' => $level,
                 'role' => trim($parts[0] ?? ''),
                 'name' => trim($parts[1] ?? ''),
+                'photo' => null,
             ];
             $previousLevel = $level;
         }
 
+        return self::buildTree($entries);
+    }
+
+    /**
+     * @param  array<int, array{level: int, role: string, name: string, photo: ?string}>  $entries
+     * @return array<int, array{role: string, name: string, photo: ?string, children: array}>
+     */
+    private static function buildTree(array $entries): array
+    {
         $buildTree = function (int &$index, int $level) use (&$buildTree, $entries): array {
             $nodes = [];
 

@@ -2,8 +2,8 @@
 
 use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\ContentController;
-use App\Http\Controllers\Admin\FacilityController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\FacilityController;
 use App\Http\Controllers\Admin\OpeningHoursController;
 use App\Http\Controllers\Admin\PromoController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
@@ -17,6 +17,7 @@ use App\Http\Controllers\Doctor\ScheduleController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\PublicController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
@@ -39,7 +40,7 @@ Route::middleware('guest')->group(function (): void {
     Route::post('/daftar', [AuthController::class, 'register'])->middleware('throttle:5,1')->name('register.store');
 });
 Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
-Route::post('/preferensi-tema', function (\Illuminate\Http\Request $request) {
+Route::post('/preferensi-tema', function (Request $request) {
     $validated = $request->validate(['theme' => ['required', 'in:light,dark']]);
     $request->user()->update(['preferred_theme' => $validated['theme']]);
 
@@ -74,7 +75,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin,super_ad
 });
 
 Route::prefix('dokter')->name('doctor.')->middleware(['auth', 'role:dokter'])->group(function (): void {
-    Route::get('/', fn () => redirect()->route('doctor.reports.index'))->name('dashboard');
+    Route::get('/', DoctorDashboardController::class)->name('dashboard');
     Route::get('/rekam-medis', [MedicalRecordController::class, 'index'])->name('records.index');
     Route::get('/jadwal', [ScheduleController::class, 'index'])->name('schedules.index');
     Route::get('/laporan', [ReportController::class, 'index'])->name('reports.index');
