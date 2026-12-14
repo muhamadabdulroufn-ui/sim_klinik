@@ -14,6 +14,7 @@ use App\Http\Controllers\Doctor\DashboardController as DoctorDashboardController
 use App\Http\Controllers\Doctor\MedicalRecordController;
 use App\Http\Controllers\Doctor\ReportController;
 use App\Http\Controllers\Doctor\ScheduleController;
+use App\Http\Controllers\Doctor\ScreeningController as DoctorScreeningController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\PublicController;
@@ -28,7 +29,17 @@ Route::get('/media/{path}', function (string $path) {
     return $disk->response($path);
 })->where('path', '.*')->name('media.serve');
 
-Route::get('/', PublicController::class)->name('home');
+Route::get('/', [PublicController::class, 'promo'])->name('home');
+Route::get('/promo', [PublicController::class, 'promo'])->name('public.promo');
+Route::get('/profil', [PublicController::class, 'profil'])->name('public.profil');
+Route::get('/video', [PublicController::class, 'video'])->name('public.video');
+Route::get('/struktur', [PublicController::class, 'struktur'])->name('public.struktur');
+Route::get('/layanan', [PublicController::class, 'layanan'])->name('public.layanan');
+Route::get('/fasilitas', [PublicController::class, 'fasilitas'])->name('public.fasilitas');
+Route::get('/kalkulator', [PublicController::class, 'kalkulator'])->name('public.kalkulator');
+Route::get('/jam-layanan', [PublicController::class, 'jamLayanan'])->name('public.jam-layanan');
+Route::get('/letak-kami', [PublicController::class, 'letakKami'])->name('public.letak-kami');
+Route::get('/ulasan', [PublicController::class, 'ulasan'])->name('public.ulasan');
 Route::post('/locale', [LocaleController::class, 'update'])->name('locale.update');
 Route::get('/lang/{locale}', [LocaleController::class, 'switch'])->name('lang.switch');
 Route::post('/chat', ChatController::class)->middleware('throttle:12,1')->name('chat');
@@ -49,8 +60,11 @@ Route::post('/preferensi-tema', function (Request $request) {
 
 Route::middleware(['auth', 'role:member'])->prefix('akun')->name('member.')->group(function (): void {
     Route::get('/', [MemberController::class, 'index'])->name('dashboard');
+    Route::get('/profil', [MemberController::class, 'profile'])->name('profile');
+    Route::put('/profil', [MemberController::class, 'updateProfile'])->name('profile.update');
     Route::get('/skrining', [MemberController::class, 'screening'])->name('screening');
     Route::post('/skrining', [MemberController::class, 'storeScreening'])->middleware('throttle:10,1')->name('screening.store');
+    Route::get('/skrining/riwayat', [MemberController::class, 'screeningHistory'])->name('screening.history');
     Route::get('/konsultasi', [MemberController::class, 'consultation'])->name('consultation');
     Route::post('/konsultasi', [MemberController::class, 'storeConsultation'])->middleware('throttle:10,1')->name('consultation.store');
     Route::get('/ulasan', [MemberController::class, 'reviews'])->name('reviews');
@@ -76,6 +90,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin,super_ad
 
 Route::prefix('dokter')->name('doctor.')->middleware(['auth', 'role:dokter'])->group(function (): void {
     Route::get('/', DoctorDashboardController::class)->name('dashboard');
+    Route::get('/skrining', [DoctorScreeningController::class, 'index'])->name('screenings.index');
+    Route::get('/skrining/export/preview', [DoctorScreeningController::class, 'preview'])->name('screenings.export.preview');
+    Route::post('/skrining/{screening}/balas-wa', [DoctorScreeningController::class, 'reply'])->name('screenings.reply');
+    Route::post('/skrining/{screening}/selesai', [DoctorScreeningController::class, 'complete'])->name('screenings.complete');
+    Route::get('/skrining/export', [DoctorScreeningController::class, 'export'])->name('screenings.export');
     Route::get('/rekam-medis', [MedicalRecordController::class, 'index'])->name('records.index');
     Route::get('/jadwal', [ScheduleController::class, 'index'])->name('schedules.index');
     Route::get('/laporan', [ReportController::class, 'index'])->name('reports.index');
