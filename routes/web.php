@@ -98,6 +98,7 @@ Route::prefix('dokter')->name('doctor.')->middleware(['auth', 'role:dokter'])->g
     Route::get('/rekam-medis', [MedicalRecordController::class, 'index'])->name('records.index');
     Route::get('/jadwal', [ScheduleController::class, 'index'])->name('schedules.index');
     Route::get('/laporan', [ReportController::class, 'index'])->name('reports.index');
+    Route::post('/laporan/konsultasi/{consultation}/balas-wa', [ReportController::class, 'replyConsultation'])->name('reports.consultation.reply');
     Route::patch('/laporan/konsultasi/{consultation}', [ReportController::class, 'updateConsultationStatus'])->name('reports.consultation.status');
     Route::get('/laporan/export', [ReportController::class, 'export'])->name('reports.export');
 });

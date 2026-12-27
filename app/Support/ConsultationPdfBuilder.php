@@ -18,7 +18,7 @@ class ConsultationPdfBuilder
 
     /**
      * @param  Collection<int, Consultation>  $items
-     * @param  array{period: string, doctor: string, exported_at: string, total: int, completed: int, ongoing: int, rate: string}  $meta
+     * @param  array{period: string, doctor: string, exported_at: string, total: int, completed: int, ongoing: int, rate: string, avg_response?: string, screening_count?: int}  $meta
      */
     public function build(Collection $items, array $meta): string
     {
@@ -33,36 +33,38 @@ class ConsultationPdfBuilder
         $this->textRight(self::PAGE_W - self::MARGIN_X - 16, 48, 'Dicetak: ' . $meta['exported_at'], 9, false, [1, 1, 1]);
         $this->textRight(self::PAGE_W - self::MARGIN_X - 16, 65, 'Dokter: ' . $meta['doctor'] . '  |  Periode: ' . $meta['period'], 9, true, [1, 1, 1]);
 
-        // 4 Summary Cards
+        // 5 Summary Cards
         $cardsY = 94;
-        $gap = 12;
+        $gap = 10;
         $usableW = self::PAGE_W - (self::MARGIN_X * 2);
-        $cardW = ($usableW - ($gap * 3)) / 4;
+        $cardW = ($usableW - ($gap * 4)) / 5;
 
         $summaryCards = [
             ['label' => 'TOTAL KONSULTASI', 'value' => (string) $meta['total'] . ' Pasien', 'bg' => [0.96, 0.97, 0.98], 'border' => [0.82, 0.86, 0.90], 'color' => [0.06, 0.09, 0.16]],
-            ['label' => 'SUDAH SELESAI KONSULTASI', 'value' => (string) $meta['completed'] . ' Pasien', 'bg' => [0.93, 0.99, 0.95], 'border' => [0.65, 0.91, 0.75], 'color' => [0.09, 0.46, 0.24]],
-            ['label' => 'BELUM SELESAI (MASIH KONSULTASI)', 'value' => (string) $meta['ongoing'] . ' Pasien', 'bg' => [1.0, 0.98, 0.92], 'border' => [0.96, 0.82, 0.48], 'color' => [0.70, 0.33, 0.04]],
-            ['label' => 'PERSENTASE SELESAI', 'value' => $meta['rate'], 'bg' => [0.94, 0.99, 0.98], 'border' => [0.60, 0.88, 0.84], 'color' => [0.06, 0.54, 0.49]],
+            ['label' => 'SUDAH SELESAI', 'value' => (string) $meta['completed'] . ' Pasien', 'bg' => [0.93, 0.99, 0.95], 'border' => [0.65, 0.91, 0.75], 'color' => [0.09, 0.46, 0.24]],
+            ['label' => 'MASIH KONSULTASI', 'value' => (string) $meta['ongoing'] . ' Pasien', 'bg' => [1.0, 0.98, 0.92], 'border' => [0.96, 0.82, 0.48], 'color' => [0.70, 0.33, 0.04]],
+            ['label' => 'RATA-RATA BALAS', 'value' => (string) ($meta['avg_response'] ?? '-'), 'bg' => [0.94, 0.99, 0.98], 'border' => [0.60, 0.88, 0.84], 'color' => [0.06, 0.54, 0.49]],
+            ['label' => 'PASIEN SKRINING', 'value' => (string) ($meta['screening_count'] ?? 0) . ' Pasien', 'bg' => [0.95, 0.96, 1.0], 'border' => [0.75, 0.78, 0.96], 'color' => [0.26, 0.22, 0.79]],
         ];
 
         foreach ($summaryCards as $idx => $card) {
             $cx = self::MARGIN_X + ($idx * ($cardW + $gap));
             $this->box($cx, $cardsY, $cardW, 50, $card['bg'], $card['border']);
-            $this->text($cx + 12, $cardsY + 18, $card['label'], 7.5, true, [0.38, 0.45, 0.54]);
-            $this->text($cx + 12, $cardsY + 38, $card['value'], 14, true, $card['color']);
+            $this->text($cx + 10, $cardsY + 18, $card['label'], 7, true, [0.38, 0.45, 0.54]);
+            $this->text($cx + 10, $cardsY + 38, $card['value'], 12, true, $card['color']);
         }
 
         // Table Columns (total = 771 pt)
         $cols = [
-            ['label' => 'No', 'w' => 26],
-            ['label' => 'Waktu Masuk', 'w' => 78],
-            ['label' => 'No. RM / NIK', 'w' => 96],
-            ['label' => 'Nama Pasien', 'w' => 116],
-            ['label' => 'Usia / JK', 'w' => 62],
-            ['label' => 'No. WhatsApp', 'w' => 88],
-            ['label' => 'Keluhan & Durasi', 'w' => 195],
-            ['label' => 'Status Konsultasi', 'w' => 110],
+            ['label' => 'No', 'w' => 24],
+            ['label' => 'Waktu Masuk', 'w' => 74],
+            ['label' => 'No. RM / NIK', 'w' => 86],
+            ['label' => 'Nama Pasien', 'w' => 106],
+            ['label' => 'Usia / JK', 'w' => 54],
+            ['label' => 'No. WhatsApp', 'w' => 82],
+            ['label' => 'Keluhan & Durasi', 'w' => 155],
+            ['label' => 'Waktu Balas', 'w' => 90],
+            ['label' => 'Status', 'w' => 100],
         ];
 
         $cursorY = 158;
@@ -90,8 +92,9 @@ class ConsultationPdfBuilder
                 $age = $patient?->birth_date ? $patient->birth_date->age . ' th' : '-';
                 $gender = $patient?->gender === 'perempuan' ? 'P' : ($patient?->gender === 'laki-laki' ? 'L' : '-');
                 $complaintRaw = trim(($item->duration ? '[' . $item->duration . '] ' : '') . ($item->complaint ?? '-'));
-                $complaintLines = $this->wrapText($complaintRaw, 42, 2);
+                $complaintLines = $this->wrapText($complaintRaw, 34, 2);
                 $isCompleted = $item->status === Consultation::STATUS_COMPLETED;
+                $replyDuration = $item->formattedResponseDuration() ?? 'Belum dibalas';
 
                 $x = self::MARGIN_X;
 
@@ -129,13 +132,17 @@ class ConsultationPdfBuilder
                 }
                 $x += $cols[6]['w'];
 
-                // 8. Status Konsultasi badge
+                // 8. Waktu Balas
+                $this->text($x + 6, $cursorY + 19, $this->truncate($replyDuration, 18), 8, true, $item->replied_at ? [0.06, 0.54, 0.49] : [0.45, 0.50, 0.58]);
+                $x += $cols[7]['w'];
+
+                // 9. Status Konsultasi badge
                 if ($isCompleted) {
-                    $this->box($x + 6, $cursorY + 8, 96, 16, [0.86, 0.98, 0.90], [0.53, 0.90, 0.67]);
-                    $this->text($x + 13, $cursorY + 19, 'Sesi Selesai', 8, true, [0.08, 0.44, 0.22]);
+                    $this->box($x + 6, $cursorY + 8, 88, 16, [0.86, 0.98, 0.90], [0.53, 0.90, 0.67]);
+                    $this->text($x + 12, $cursorY + 19, 'Sesi Selesai', 8, true, [0.08, 0.44, 0.22]);
                 } else {
-                    $this->box($x + 6, $cursorY + 8, 96, 16, [1.0, 0.95, 0.82], [0.96, 0.78, 0.40]);
-                    $this->text($x + 11, $cursorY + 19, 'Masih Konsultasi', 8, true, [0.65, 0.30, 0.04]);
+                    $this->box($x + 6, $cursorY + 8, 88, 16, [1.0, 0.95, 0.82], [0.96, 0.78, 0.40]);
+                    $this->text($x + 10, $cursorY + 19, 'Masih Konsultasi', 7.5, true, [0.65, 0.30, 0.04]);
                 }
 
                 $cursorY += $rowH;

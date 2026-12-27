@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Doctor;
 
 use App\Http\Controllers\Controller;
+use App\Models\Consultation;
 use App\Models\Screening;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
@@ -23,13 +24,36 @@ class ScreeningController extends Controller
             $perPage = 10;
         }
 
-        $screenings = $this->filteredQuery($filters)->latest()->paginate($perPage)->withQueryString();
+        $filteredBaseQuery = $this->filteredQuery($filters);
+        $screenings = (clone $filteredBaseQuery)->latest()->paginate($perPage)->withQueryString();
+
+        $screeningCount = (clone $filteredBaseQuery)->count();
+        $waitingCount = (clone $filteredBaseQuery)->where('status', Screening::STATUS_WAITING)->count();
+        $replyingCount = (clone $filteredBaseQuery)->where('status', Screening::STATUS_REPLYING)->count();
+        $completedCount = (clone $filteredBaseQuery)->where('status', Screening::STATUS_COMPLETED)->count();
+
+        $repliedDurations = (clone $filteredBaseQuery)
+            ->whereNotNull('replied_at')
+            ->get(['id', 'created_at', 'replied_at'])
+            ->map(fn (Screening $s): ?int => $s->responseDurationSeconds())
+            ->filter(fn (?int $sec): bool => $sec !== null);
+
+        $repliedCount = $repliedDurations->count();
+        $averageResponseDuration = $repliedCount > 0
+            ? Consultation::formatDuration((int) round($repliedDurations->avg()))
+            : '—';
 
         return view('doctor.screenings.index', [
             'screenings' => $screenings,
             'filters' => $filters,
             'perPage' => $perPage,
             'allowedPerPage' => $allowedPerPage,
+            'screeningCount' => $screeningCount,
+            'waitingCount' => $waitingCount,
+            'replyingCount' => $replyingCount,
+            'completedCount' => $completedCount,
+            'repliedCount' => $repliedCount,
+            'averageResponseDuration' => $averageResponseDuration,
         ]);
     }
 
@@ -206,6 +230,7 @@ class ScreeningController extends Controller
                 'status_label' => $item->statusLabel(),
                 'replied_by' => $item->repliedBy ? 'dr. ' . $item->repliedBy->name : '—',
                 'replied_at' => $item->replied_at?->format('d M Y H:i') ?? '—',
+                'response_duration' => $item->formattedResponseDuration() ?? 'Belum dibalas',
                 'completed_at' => $item->completed_at?->format('d M Y H:i') ?? '—',
             ];
         });

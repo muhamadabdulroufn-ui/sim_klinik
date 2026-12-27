@@ -33,6 +33,22 @@ class Screening extends Model
         return $this->belongsTo(User::class, 'replied_by');
     }
 
+    public function responseDurationSeconds(): ?int
+    {
+        if (! $this->replied_at || ! $this->created_at) {
+            return null;
+        }
+
+        return max(0, (int) $this->created_at->diffInSeconds($this->replied_at));
+    }
+
+    public function formattedResponseDuration(): ?string
+    {
+        $seconds = $this->responseDurationSeconds();
+
+        return $seconds !== null ? Consultation::formatDuration($seconds) : null;
+    }
+
     public function statusLabel(): string
     {
         return match ($this->status) {

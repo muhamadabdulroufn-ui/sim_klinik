@@ -70,6 +70,30 @@
         </div>
     </div>
 
+    {{-- Ringkasan Jumlah Pasien Skrining & Waktu Balas Dokter --}}
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="rounded-[24px] border border-onyx/10 dark:border-fern/20 bg-white dark:bg-[#1a2d1d] p-5 shadow-sm">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-sage dark:text-fern">{{ __('Jumlah Pasien Skrining') }}</p>
+            <p class="mt-2 text-3xl font-display font-black text-onyx dark:text-white">{{ $screeningCount ?? 0 }}</p>
+            <p class="mt-1 text-xs text-sage dark:text-fern">{{ __('Total pasien skrining sesuai filter') }}</p>
+        </article>
+        <article class="rounded-[24px] border border-onyx/10 dark:border-fern/20 bg-white dark:bg-[#1a2d1d] p-5 shadow-sm">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-300">{{ __('Menunggu Balasan') }}</p>
+            <p class="mt-2 text-3xl font-display font-black text-amber-600 dark:text-amber-300">{{ $waitingCount ?? 0 }}</p>
+            <p class="mt-1 text-xs text-sage dark:text-fern">{{ __('Sedang dibalas:') }} {{ $replyingCount ?? 0 }}</p>
+        </article>
+        <article class="rounded-[24px] border border-onyx/10 dark:border-fern/20 bg-white dark:bg-[#1a2d1d] p-5 shadow-sm">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-verdant dark:text-sprout">{{ __('Skrining Selesai') }}</p>
+            <p class="mt-2 text-3xl font-display font-black text-verdant dark:text-sprout">{{ $completedCount ?? 0 }}</p>
+            <p class="mt-1 text-xs text-sage dark:text-fern">{{ __('Sudah ditindaklanjuti') }}</p>
+        </article>
+        <article class="rounded-[24px] border border-onyx/10 dark:border-fern/20 bg-white dark:bg-[#1a2d1d] p-5 shadow-sm">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-verdant dark:text-sprout">{{ __('Rata-rata Waktu Balas') }}</p>
+            <p class="mt-2 text-2xl font-display font-black text-verdant dark:text-sprout">{{ $averageResponseDuration ?? '—' }}</p>
+            <p class="mt-1 text-xs text-sage dark:text-fern">{{ __('Dari') }} {{ $repliedCount ?? 0 }} {{ __('chat dibalas') }}</p>
+        </article>
+    </div>
+
     {{-- Kartu Terpadu: Filter + Tabel Hasil Skrining --}}
     <section class="rounded-[28px] border border-onyx/10 dark:border-fern/20 bg-white dark:bg-[#1a2d1d] overflow-hidden shadow-sm">
         <form method="GET" action="{{ route('doctor.screenings.index') }}" class="border-b border-onyx/10 dark:border-fern/20 p-4 sm:p-5">
@@ -138,6 +162,7 @@
                         <th class="whitespace-nowrap px-3 py-3">{{ __('No. WhatsApp') }}</th>
                         <th class="whitespace-nowrap px-3 py-3 min-w-[160px]">{{ __('Keluhan') }}</th>
                         <th class="whitespace-nowrap px-3 py-3">{{ __('Durasi') }}</th>
+                        <th class="whitespace-nowrap px-3 py-3">{{ __('Waktu Balas') }}</th>
                         <th class="whitespace-nowrap px-3 py-3">{{ __('Status') }}</th>
                         <th class="whitespace-nowrap px-3 py-3">{{ __('Aksi') }}</th>
                     </tr>
@@ -237,6 +262,23 @@
                             <td class="whitespace-nowrap px-3 py-3.5 align-middle text-xs font-semibold text-sage dark:text-fern">
                                 {{ $durationText ? __($durationText) : '—' }}
                             </td>
+                            <td class="whitespace-nowrap px-3 py-3.5 align-middle text-xs">
+                                @php
+                                    $replyDuration = $screening->formattedResponseDuration();
+                                @endphp
+                                @if ($replyDuration)
+                                    <span class="inline-flex items-center rounded-full bg-emerald-100 dark:bg-moss px-2.5 py-1 text-[11px] font-extrabold text-emerald-700 dark:text-sprout">
+                                        {{ $replyDuration }}
+                                    </span>
+                                    <span class="mt-1 block text-[10px] text-sage dark:text-fern">
+                                        {{ $screening->replied_at->format('d M, H:i') }}
+                                    </span>
+                                @else
+                                    <span class="inline-flex items-center rounded-full bg-bone dark:bg-forest px-2.5 py-1 text-[11px] font-bold text-sage dark:text-fern">
+                                        {{ __('Belum dibalas') }}
+                                    </span>
+                                @endif
+                            </td>
                             <td class="whitespace-nowrap px-3 py-3.5 align-middle">
                                 <span class="status-pill {{ $statusClasses }}">
                                     {{ __($screening->statusLabel()) }}
@@ -287,7 +329,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="9" class="px-6 py-12 text-center">
+                            <td colspan="10" class="px-6 py-12 text-center">
                                 <span class="mx-auto grid size-12 place-items-center rounded-2xl bg-bone dark:bg-forest text-sage dark:text-fern">
                                     <x-icon name="clipboard-heart" class="size-6" />
                                 </span>
