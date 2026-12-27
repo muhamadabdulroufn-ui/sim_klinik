@@ -28,7 +28,7 @@ php artisan storage:link || true
 php artisan migrate --force
 
 # Seed initial demo data if users table is empty
-USER_COUNT=$(php artisan tinker --execute="echo \App\Models\User::count();" 2>/dev/null | tr -dc '0-9' || echo "0")
+USER_COUNT=$(php -r "require 'vendor/autoload.php'; \$app = require 'bootstrap/app.php'; \$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); echo \App\Models\User::count();" 2>/dev/null || echo "0")
 if [ "${USER_COUNT:-0}" = "0" ]; then
     php artisan db:seed --force || true
 fi
