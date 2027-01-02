@@ -3,11 +3,12 @@
 namespace App\Http\Controllers\Doctor;
 
 use App\Http\Controllers\Controller;
-use App\Models\MedicalRecord;
-use App\Models\Screening;
+use App\Models\Consultation;
+use App\Support\ConsultationPdfBuilder;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use Illuminate\Http\Response;
 
 class ReportController extends Controller
 {
@@ -16,77 +17,75 @@ class ReportController extends Controller
         $dateFrom = $request->input('from');
         $dateTo = $request->input('to');
 
-        $screeningQuery = Screening::with('patient')->latest();
-        $recordQuery = MedicalRecord::with('patient', 'doctor')->latest();
+        $consultationQuery = Consultation::with('patient')->latest();
 
         if ($dateFrom) {
-            $screeningQuery->whereDate('created_at', '>=', $dateFrom);
-            $recordQuery->whereDate('created_at', '>=', $dateFrom);
+            $consultationQuery->whereDate('created_at', '>=', $dateFrom);
         }
 
         if ($dateTo) {
-            $screeningQuery->whereDate('created_at', '<=', $dateTo);
-            $recordQuery->whereDate('created_at', '<=', $dateTo);
+            $consultationQuery->whereDate('created_at', '<=', $dateTo);
         }
 
         return view('doctor.reports.index', [
-            'screenings' => $screeningQuery->take(50)->get(),
-            'screeningCount' => $screeningQuery->count(),
-            'records' => $recordQuery->take(50)->get(),
-            'recordCount' => $recordQuery->count(),
+            'consultations' => $consultationQuery->take(50)->get(),
+            'consultationCount' => (clone $consultationQuery)->count(),
+            'ongoingCount' => (clone $consultationQuery)->where('status', Consultation::STATUS_ONGOING)->count(),
+            'completedCount' => (clone $consultationQuery)->where('status', Consultation::STATUS_COMPLETED)->count(),
+            'dateFrom' => $dateFrom,
+            'dateTo' => $dateTo,
         ]);
     }
 
-    public function export(Request $request): StreamedResponse
+    public function updateConsultationStatus(Request $request, Consultation $consultation): RedirectResponse
     {
-        $type = $request->input('type', 'screening');
+        $validated = $request->validate([
+            'status' => ['required', 'in:' . Consultation::STATUS_ONGOING . ',' . Consultation::STATUS_COMPLETED],
+        ]);
+
+        $consultation->update(['status' => $validated['status']]);
+
+        return back()->with('status', $validated['status'] === Consultation::STATUS_COMPLETED
+            ? 'Sesi konsultasi ditandai selesai.'
+            : 'Status diubah menjadi masih konsultasi.');
+    }
+
+    public function export(Request $request, ConsultationPdfBuilder $pdfBuilder): Response
+    {
         $from = $request->input('from');
         $to = $request->input('to');
-        $fileName = "laporan_{$type}_" . now()->format('Ymd_His') . ".csv";
 
-        return response()->streamDownload(function () use ($type, $from, $to) {
-            $handle = fopen('php://output', 'w');
-            // Add UTF-8 BOM
-            fputs($handle, "\xEF\xBB\xBF");
+        $query = Consultation::with('patient')->latest();
+        if ($from) {
+            $query->whereDate('created_at', '>=', $from);
+        }
+        if ($to) {
+            $query->whereDate('created_at', '<=', $to);
+        }
 
-            if ($type === 'screening') {
-                fputcsv($handle, ['ID', 'Tanggal', 'Nama Pasien', 'NIK', 'Status', 'Arahan Rekomendasi']);
-                $query = Screening::with('patient')->latest();
-                if ($from) $query->whereDate('created_at', '>=', $from);
-                if ($to) $query->whereDate('created_at', '<=', $to);
+        $items = $query->get();
+        $total = $items->count();
+        $completed = $items->where('status', Consultation::STATUS_COMPLETED)->count();
+        $ongoing = $items->where('status', Consultation::STATUS_ONGOING)->count();
+        $completionRate = $total > 0 ? round(($completed / $total) * 100, 1) . '%' : '0%';
+        $periodLabel = ($from || $to) ? (($from ?: 'Awal') . ' s/d ' . ($to ?: 'Sekarang')) : 'Semua Periode';
 
-                foreach ($query->lazy() as $item) {
-                    fputcsv($handle, [
-                        $item->id,
-                        $item->created_at->format('Y-m-d H:i'),
-                        $item->patient?->name ?? 'Anonim',
-                        $item->patient?->nik ?? '-',
-                        $item->is_emergency ? 'Darurat (IGD)' : 'Normal',
-                        $item->recommendation ?? '-',
-                    ]);
-                }
-            } else {
-                fputcsv($handle, ['ID', 'Tanggal', 'Nama Pasien', 'Dokter', 'Diagnosis', 'Terapi', 'Catatan']);
-                $query = MedicalRecord::with('patient', 'doctor')->latest();
-                if ($from) $query->whereDate('created_at', '>=', $from);
-                if ($to) $query->whereDate('created_at', '<=', $to);
+        $pdfBinary = $pdfBuilder->build($items, [
+            'period' => $periodLabel,
+            'doctor' => auth()->user()?->name ?? 'Dokter Klinik',
+            'exported_at' => now()->format('d/m/Y H:i') . ' WIB',
+            'total' => $total,
+            'completed' => $completed,
+            'ongoing' => $ongoing,
+            'rate' => $completionRate,
+        ]);
 
-                foreach ($query->lazy() as $item) {
-                    fputcsv($handle, [
-                        $item->id,
-                        $item->created_at->format('Y-m-d H:i'),
-                        $item->patient?->name ?? 'Pasien dihapus',
-                        $item->doctor?->name ?? '-',
-                        $item->diagnosis ?? '-',
-                        $item->therapy ?? '-',
-                        $item->note ?? '-',
-                    ]);
-                }
-            }
+        $fileName = 'laporan_konsultasi_' . now()->format('Ymd_His') . '.pdf';
 
-            fclose($handle);
-        }, $fileName, [
-            'Content-Type' => 'text/csv; charset=UTF-8',
+        return response($pdfBinary, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+            'Content-Length' => strlen($pdfBinary),
         ]);
     }
 }

@@ -42,41 +42,146 @@
         </div>
     </section>
     <section class="soft-card p-5 sm:p-8">
-        <div class="mb-6">
-            <h2 class="text-lg font-extrabold">Susunan organisasi klinik</h2>
-            <p class="mt-1 text-sm text-slate-500">Gunakan format Jabatan | Nama. Untuk posisi bawahan, tambahkan dua spasi di awal baris untuk setiap tingkat. Susunan ini akan ditampilkan sebagai bagan organisasi.</p>
+        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <h2 class="text-lg font-extrabold">Anggota struktur organisasi</h2>
+                <p class="mt-1 max-w-2xl text-sm leading-6 text-slate-500">Atur jabatan, nama, tingkat posisi, dan foto setiap anggota. Foto opsional, JPG/PNG/WebP maksimal 4 MB. Susunan ini langsung digunakan pada bagan website.</p>
+            </div>
+            <button type="button" data-add-organization-member class="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#0f8a7e] px-4 text-sm font-semibold text-white transition hover:bg-[#0b7269]">
+                Tambah anggota
+            </button>
         </div>
-        <div class="grid gap-5 sm:grid-cols-2">
-            <label class="block sm:col-span-2">
-                <span class="form-label">Susunan organisasi (Bahasa Indonesia)</span>
-                <textarea name="organization_structure" rows="24" maxlength="5000" placeholder="Rektor | Nama&#10;  Kepala Klinik | Nama&#10;    Unit | Nama&#10;      Jabatan | Nama" class="form-input font-mono text-sm">{{ old('organization_structure', $settings->get('organization_structure', $organizationStructureDefault)) }}</textarea>
-                @error('organization_structure')<small class="form-error">{{ $message }}</small>@enderror
-            </label>
-            <label class="block sm:col-span-2">
-                <span class="form-label">Organizational structure (English, optional)</span>
-                <textarea name="organization_structure_en" rows="24" maxlength="5000" placeholder="Leave empty to use the Indonesian structure." class="form-input font-mono text-sm">{{ old('organization_structure_en', $settings->get('organization_structure_en')) }}</textarea>
-                @error('organization_structure_en')<small class="form-error">{{ $message }}</small>@enderror
-            </label>
+        @error('organization_members')<small class="form-error">{{ $message }}</small>@enderror
+        <div class="organization-member-list" data-organization-members data-next-index="{{ $organizationMembers === [] ? 0 : max(array_keys($organizationMembers)) + 1 }}">
+            @foreach ($organizationMembers as $index => $member)
+                <article class="organization-member-row" data-organization-member>
+                    <input type="hidden" name="organization_members[{{ $index }}][id]" value="{{ $member['id'] }}">
+                    <div class="organization-member-row__avatar" data-member-photo-preview>
+                        @if (! empty($member['photo']))
+                            <img src="{{ Storage::disk('public')->url($member['photo']) }}" alt="">
+                        @else
+                            {{ mb_strtoupper(mb_substr($member['name'] ?: $member['role'], 0, 1)) }}
+                        @endif
+                    </div>
+                    <div class="organization-member-row__fields">
+                        <label class="organization-member-row__role">
+                            <span class="form-label">Jabatan</span>
+                            <input name="organization_members[{{ $index }}][role]" value="{{ old("organization_members.{$index}.role", $member['role']) }}" maxlength="120" required class="form-input">
+                            @error("organization_members.{$index}.role")<small class="form-error">{{ $message }}</small>@enderror
+                        </label>
+                        <label class="organization-member-row__name">
+                            <span class="form-label">Nama anggota</span>
+                            <input name="organization_members[{{ $index }}][name]" value="{{ old("organization_members.{$index}.name", $member['name']) }}" maxlength="255" placeholder="Nama lengkap (opsional)" class="form-input">
+                            @error("organization_members.{$index}.name")<small class="form-error">{{ $message }}</small>@enderror
+                        </label>
+                        <label class="organization-member-row__level">
+                            <span class="form-label">Tingkat jabatan</span>
+                            <select name="organization_members[{{ $index }}][level]" class="form-input">
+                                @foreach (range(0, 6) as $level)
+                                    <option value="{{ $level }}" @selected((int) $member['level'] === $level)>Tingkat {{ $level + 1 }}</option>
+                                @endforeach
+                            </select>
+                            @error("organization_members.{$index}.level")<small class="form-error">{{ $message }}</small>@enderror
+                        </label>
+                        <div class="organization-member-row__photo">
+                            <label>
+                                <span class="form-label">Foto anggota</span>
+                                <input type="file" name="organization_members[{{ $index }}][photo]" accept="image/jpeg,image/png,image/webp" data-member-photo class="form-input">
+                            </label>
+                            @if (! empty($member['photo']))
+                                <label class="mt-2 inline-flex items-center gap-2 text-xs text-slate-500">
+                                    <input type="checkbox" name="organization_members[{{ $index }}][remove_photo]" value="1" @checked(old("organization_members.{$index}.remove_photo")) class="size-4 rounded border-slate-300 text-red-600">
+                                    Hapus foto saat disimpan
+                                </label>
+                            @endif
+                            @error("organization_members.{$index}.photo")<small class="form-error">{{ $message }}</small>@enderror
+                        </div>
+                    </div>
+                    <button type="button" data-remove-organization-member class="organization-member-row__remove">Hapus</button>
+                </article>
+            @endforeach
         </div>
     </section>
-    <section class="soft-card p-5 sm:p-8">
-        <div class="mb-6">
-            <h2 class="text-lg font-extrabold">Susunan organisasi klinik</h2>
-            <p class="mt-1 text-sm text-slate-500">Gunakan format Jabatan | Nama. Untuk posisi bawahan, tambahkan dua spasi di awal baris untuk setiap tingkat. Susunan ini akan ditampilkan sebagai bagan organisasi.</p>
-        </div>
-        <div class="grid gap-5 sm:grid-cols-2">
-            <label class="block sm:col-span-2">
-                <span class="form-label">Susunan organisasi (Bahasa Indonesia)</span>
-                <textarea name="organization_structure" rows="24" maxlength="5000" placeholder="Rektor | Nama&#10;  Kepala Klinik | Nama&#10;    Unit | Nama&#10;      Jabatan | Nama" class="form-input font-mono text-sm">{{ old('organization_structure', $settings->get('organization_structure', $organizationStructureDefault)) }}</textarea>
-                @error('organization_structure')<small class="form-error">{{ $message }}</small>@enderror
-            </label>
-            <label class="block sm:col-span-2">
-                <span class="form-label">Organizational structure (English, optional)</span>
-                <textarea name="organization_structure_en" rows="24" maxlength="5000" placeholder="Leave empty to use the Indonesian structure." class="form-input font-mono text-sm">{{ old('organization_structure_en', $settings->get('organization_structure_en')) }}</textarea>
-                @error('organization_structure_en')<small class="form-error">{{ $message }}</small>@enderror
-            </label>
-        </div>
-    </section>
+    <template id="organization-member-template">
+        <article class="organization-member-row" data-organization-member>
+            <input type="hidden" name="organization_members[__INDEX__][id]" value="__ID__">
+            <div class="organization-member-row__avatar" data-member-photo-preview>?</div>
+            <div class="organization-member-row__fields">
+                <label class="organization-member-row__role">
+                    <span class="form-label">Jabatan</span>
+                    <input name="organization_members[__INDEX__][role]" maxlength="120" required placeholder="Contoh: Dokter Umum" class="form-input">
+                </label>
+                <label class="organization-member-row__name">
+                    <span class="form-label">Nama anggota</span>
+                    <input name="organization_members[__INDEX__][name]" maxlength="255" placeholder="Nama lengkap (opsional)" class="form-input">
+                </label>
+                <label class="organization-member-row__level">
+                    <span class="form-label">Tingkat jabatan</span>
+                    <select name="organization_members[__INDEX__][level]" class="form-input">
+                        <option value="0">Tingkat 1</option>
+                        <option value="1">Tingkat 2</option>
+                        <option value="2">Tingkat 3</option>
+                        <option value="3">Tingkat 4</option>
+                        <option value="4">Tingkat 5</option>
+                        <option value="5">Tingkat 6</option>
+                        <option value="6">Tingkat 7</option>
+                    </select>
+                </label>
+                <label class="organization-member-row__photo">
+                    <span class="form-label">Foto anggota</span>
+                    <input type="file" name="organization_members[__INDEX__][photo]" accept="image/jpeg,image/png,image/webp" data-member-photo class="form-input">
+                </label>
+            </div>
+            <button type="button" data-remove-organization-member class="organization-member-row__remove">Hapus</button>
+        </article>
+    </template>
+    <script>
+        (() => {
+            const list = document.querySelector('[data-organization-members]');
+            const template = document.getElementById('organization-member-template');
+            const addButton = document.querySelector('[data-add-organization-member]');
+
+            if (!list || !template || !addButton) {
+                return;
+            }
+
+            let nextIndex = Number(list.dataset.nextIndex);
+
+            const createId = () => 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (character) => {
+                const random = Math.random() * 16 | 0;
+                return (character === 'x' ? random : random & 0x3 | 0x8).toString(16);
+            });
+
+            addButton.addEventListener('click', () => {
+                const row = template.innerHTML
+                    .replaceAll('__INDEX__', String(nextIndex++))
+                    .replace('__ID__', createId())
+                    .trim();
+                list.insertAdjacentHTML('beforeend', row);
+            });
+
+            list.addEventListener('click', (event) => {
+                const removeButton = event.target.closest('[data-remove-organization-member]');
+                if (removeButton) {
+                    removeButton.closest('[data-organization-member]').remove();
+                }
+            });
+
+            list.addEventListener('change', (event) => {
+                const input = event.target.closest('[data-member-photo]');
+                const file = input?.files?.[0];
+                if (!file) {
+                    return;
+                }
+
+                const preview = input.closest('[data-organization-member]').querySelector('[data-member-photo-preview]');
+                const image = document.createElement('img');
+                image.src = URL.createObjectURL(file);
+                image.alt = '';
+                preview.replaceChildren(image);
+            });
+        })();
+    </script>
     <section class="soft-card p-5 sm:p-8">
         <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between"><div><h2 class="text-lg font-extrabold">Video profil klinik</h2><p class="mt-1 max-w-2xl text-sm leading-6 text-slate-500">Unggah MP4/WebM maksimal 20 MB atau tempel URL YouTube/berkas video MP4/WebM. Gunakan salah satu sumber.</p></div>@if ($settings->get('hero_video_path') || $settings->get('hero_video_url'))<span class="w-fit rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-extrabold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Aktif</span>@endif</div>
         @if ($settings->get('hero_video_path'))

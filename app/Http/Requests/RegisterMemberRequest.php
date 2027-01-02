@@ -20,7 +20,8 @@ class RegisterMemberRequest extends FormRequest
             'bpjs' => ['nullable', 'digits:13'],
             'birth_place' => ['required', 'string', 'max:120'],
             'birth_date' => ['required', 'date', 'before_or_equal:today'],
-            'gender' => ['nullable', 'in:perempuan,laki-laki'],
+            'gender' => ['required', 'in:perempuan,laki-laki'],
+            'phone' => ['required', 'string', 'regex:/^(\+62|62|0)8[0-9]{7,13}$/'],
             'address' => ['required', 'string', 'max:2000'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
@@ -32,6 +33,8 @@ class RegisterMemberRequest extends FormRequest
         return [
             'nik.digits' => 'NIK harus terdiri dari tepat 16 digit.',
             'bpjs.digits' => 'Nomor BPJS harus terdiri dari tepat 13 digit.',
+            'phone.required' => 'Nomor WhatsApp wajib diisi.',
+            'phone.regex' => 'Format nomor WhatsApp tidak valid. Contoh: 081234567890.',
         ];
     }
 }

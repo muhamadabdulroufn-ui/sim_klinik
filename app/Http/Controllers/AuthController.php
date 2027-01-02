@@ -37,6 +37,10 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
+        if ($request->user()->role === 'member') {
+            session(['show_login_screening_popup' => true]);
+        }
+
         return $this->homeFor($request->user());
     }
 
@@ -49,6 +53,7 @@ class AuthController extends Controller
             'birth_place',
             'birth_date',
             'gender',
+            'phone',
             'address',
             'email',
             'password',

@@ -27,3 +27,5 @@ Homestead.yaml
 Thumbs.db
 /dokumen&referensi
 /.composer_home
+/*.zip
+/.tmp
